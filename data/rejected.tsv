@@ -105,3 +105,5 @@ https://www.mql5.com/en/articles/23917	no_test_results	Symbol Correlation Monito
 https://www.mql5.com/en/articles/24313	title:panel	Working with ONNX Models in MQL5 (Part 2): Drawing the Model Graph on an Interactive Chart Panel	len=45000 edge=1 proof=3 test=14 grid=0
 https://www.mql5.com/en/articles/23867	no_test_results	Building AI-Powered Trading Systems in MQL5 (Part 11): Optimizing the UI with Frame Throttling and Partial Rendering	len=43561 edge=11 proof=0 test=2 grid=0
 https://www.mql5.com/en/articles/23835	no_trading_logic	Building AI-Powered Trading Systems in MQL5 (Part 10): A Resolution-Independent Vector Icon System	len=43320 edge=4 proof=0 test=1 grid=0
+https://www.mql5.com/en/articles/23782	no_trading_logic	Designing a Multi-EA Communication Bus Using Named Pipes in MQL5	len=45000 edge=6 proof=1 test=12 grid=0
+https://www.mql5.com/en/articles/24396	no_trading_logic	Building a Prop-Firm Compliance Monitor in MQL5 (Part 1): Account Rules and Persistent Settings	len=45000 edge=5 proof=101 test=4 grid=0

@@ -1,0 +1,70 @@
+{
+ "url": "https://www.mql5.com/en/articles/23540",
+ "title": "Automating Chart Patterns in MQL5 (Part 2): The Double Top and Double Bottom",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Entry is triggered by a confirmed break of the neckline (price close below neckline for double top, above for double bottom) on the EA's chart timeframe. The neckline is defined as the price of the H4 swing low between two H4 swing highs (double top) or H4 swing high between two H4 swing lows (double bottom). The two same-type swings must satisfy: (1) H4 trend context (TREND_UP for double top, TREND_DOWN for double bottom), (2) at least four confirmed H4 swings exist, (3) exactly one opposite-type swing lies between them in time, (4) absolute price difference ≤ InpPeakTolerance × ATR(H4), (5) pattern height (distance from neckline to higher peak/lower trough) ≥ InpMinPatternHeight × ATR(H4), (6) number of H4 bars between first and second swing (computed from timestamps) ∈ [1, InpMaxPatternBars]. Exit target is deterministic: neckline ± pattern height. Stop loss is placed beyond the extreme point (highest peak for short, lowest trough for long) by InpSLBufferATR × ATR(H4).",
+ "entry_long": "Close above neckline (price of the intervening H4 swing high) on the EA's chart timeframe, provided all six structural conditions for double bottom are satisfied.",
+ "entry_short": "Close below neckline (price of the intervening H4 swing low) on the EA's chart timeframe, provided all six structural conditions for double top are satisfied.",
+ "exit_rule": "Measured move target: neckline ± pattern height (deterministic, rule-based).",
+ "stop_rule": "Stop loss placed beyond the extreme point (highest of two peaks for short, lowest of two troughs for long) by InpSLBufferATR × ATR(H4).",
+ "feature_output": "",
+ "parameters": {
+  "InpSwingTF": "PERIOD_H4",
+  "InpPeakTolerance": 1.5,
+  "InpMinPatternHeight": 1.0,
+  "InpMaxPatternBars": 80,
+  "InpMaxBreakDelayBars": 40,
+  "InpATRPeriod": 14,
+  "InpSLBufferATR": 0.5,
+  "InpMaxSlipATR": 0.5
+ },
+ "timeframes": [
+  "H4"
+ ],
+ "forex_pairs": [],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "All conditions use only confirmed, closed H4 swing points and closed chart-timeframe bars; no future data or recalculation on incomplete bars."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "H4 swing structure is used, but article explicitly states it is configurable via InpSwingTF and always computed on closed bars — this is already implemented correctly."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "No tick volume used in any condition, signal, or filter."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Six conditions for valid pattern",
+   "quote": "The detector enforces six conditions before generating a signal. All six must be satisfied simultaneously. The trend condition, \"CSwingEngine,\" must report \"TREND_UP\" for a double top or \"TREND_DOWN\" for a double bottom. This reads H4 structure regardless of the EA's chart timeframe. If the engine reports \"TREND_RANGE,\" no evaluation proceeds."
+  },
+  {
+   "about": "Neckline break trigger on chart timeframe",
+   "quote": "The neckline break is the trigger. Unlike the trend and the peaks, this check runs on the EA's own chart timeframe. When the price closes below the neckline on a confirmed bar of whatever timeframe the EA is attached to, the pattern is complete and the trade enters."
+  },
+  {
+   "about": "Measured move target definition",
+   "quote": "The measured move target is the height of the pattern—the distance from the neckline to the top of the peaks—projected downward from the neckline. If the peaks are at 1.1000 and the neckline is at 1.0850, the pattern height is 150 pips. The target is 1.0850 minus 150 pips, which equals 1.0700."
+  },
+  {
+   "about": "Pattern height condition using H4-ATR",
+   "quote": "The pattern height condition: the neckline must sit below both points (double top) or above both points (double bottom) by at least \"InpMinPatternHeight\" H4-ATR. This ensures the pattern has meaningful height and prevents trivially flat structures from qualifying."
+  },
+  {
+   "about": "Point equality tolerance using H4-ATR",
+   "quote": "The point equality condition: the two points must be within \"InpPeakTolerance\" H4-ATR of each other. The default tolerance is 1.5 ATR. If they differ by more than this, they are not testing the same level and do not form a valid pattern."
+  },
+  {
+   "about": "Time-and-width condition using H4 timestamps",
+   "quote": "The time-and-width condition: the first point must precede the neckline swing, which must precede the second point, and the number of H4 bars between the two points—measured from their timestamps, not from any array index—must fall between one and \"InpMaxPatternBars.\""
+  }
+ ],
+ "author_oos_metrics": "не указан в статье",
+ "summary": "Статья описывает детерминированное торговое правило для паттернов «двойная вершина» и «двойное дно», основанное на структуре свингов на H4 с входом по пробою шеи на таймфрейме торгуемого графика. Правило требует шести чётко сформулированных и проверяемых условий, включая трендовый контекст, парность свингов, допуск по цене и высоте, измеренные в ATR(H4), и ограничение по ширине паттерна в барах H4. Выход и стоп также задаются строго по формулам на основе структуры паттерна и ATR(H4)."
+}

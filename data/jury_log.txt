@@ -258,3 +258,18 @@
 2026-11-28 02:12:17 [JURY] PASS [Strategy]: Automating Classic Market Methods in MQL5 (Part 8): Ed Seykota's Trend Following System
 2026-11-28 02:12:56 [JURY] REJECT: Position Management: Deriving a Self-Calibrating Exit Ladder From Historical MFE in MQL5
 2026-11-28 02:13:02 [JURY] обработано: 12
+2026-11-28 16:18:59 [JURY] в очереди: 13
+2026-11-28 16:19:41 [JURY] REJECT: Neural Networks in Trading: Generalizing Time Series Without Data-Specific Dependence (Conclusion)
+2026-11-28 16:20:25 [JURY] REJECT: Neural Networks in Trading: Decomposition Instead of Scaling (SSCNN)
+2026-11-28 16:20:52 [JURY] REJECT: Developing a Multi-Currency Expert Advisor (Part 30): From Trading Strategy to Launching a Multi-Currency Expert Advisor
+2026-11-28 16:21:36 [JURY] REJECT: Walsh Functions in Modern Trading
+2026-11-28 16:22:09 [JURY] REJECT: Developing a Multi-Currency Expert Advisor (Part 31): Secrets of the Optimization Project Creation Step (I)
+2026-11-28 16:22:40 [JURY] REJECT: Honest Backtesting of Swing Strategies on Index CFDs: Financing Costs, Swap Modes, and What the Strategy Tester Cannot Model
+2026-11-28 16:23:26 [JURY] PASS [Strategy]: Automating Chart Patterns in MQL5 (Part 2): The Double Top and Double Bottom
+2026-11-28 16:24:05 [JURY] REJECT: Adaptive Position Sizing in MQL5: A Prototype Risk Engine with Generalized Kelly and Bootstrap Calibration
+2026-11-28 16:24:36 [JURY] REJECT: MQL5 Bootstrap (IV): Trailing and Break-even Stop Helpers
+2026-11-28 16:25:10 [JURY] REJECT: Building Your Personal Expert Advisor (Part 3): Risk Management II—Margin and Allowable Risk
+2026-11-28 16:25:58 [JURY] REJECT: Automating Classic Market Methods in MQL5 (Part 6): Jesse Livermore's Pivotal Point System
+2026-11-28 16:26:43 [JURY] REJECT: Automating Classic Market Methods in MQL5 (Part 7): The Nicolas Darvas Box System
+2026-11-28 16:27:16 [JURY] REJECT: Building Your Personal Expert Advisor (Part 6): Risk Management V — Portfolio and Correlated Risk
+2026-11-28 16:27:22 [JURY] обработано: 13
