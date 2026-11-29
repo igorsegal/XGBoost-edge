@@ -1,0 +1,70 @@
+{
+ "url": "https://www.mql5.com/en/articles/23575",
+ "title": "First Fractal Breakout — Intraday Strategy, Expert Advisor and Backtesting",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Вход в лонг при пробое вверх первого подтверждённого ап-фрактала (локального максимума из 5 баров), рассчитанного по закрытым M5-барам с отступом на 3 бара (т.е. по третьему завершённому бару от текущего), при условии, что фрактал сформирован после начала торговой сессии. Вход в шорт — аналогично по первому подтверждённому даун-фракталу (локальному минимуму). Фракталы вычисляются по ценам bid. Условие входа: текущая цена bid >= значение ап-фрактала (лонг) или bid <= значение даун-фрактала (шорт). Стоп-лосс и тейк-профит рассчитываются динамически: SL = ATR(D1, 14) * InpAtrPercent / 100, TP = SL * InpTpMultiplier. Позиция открывается только один раз в день в каждом направлении. Сессия: 09:00–18:45 MSK (UTC+3), поиск фракталов начинается не ранее чем через 15 минут после старта сессии.",
+ "entry_long": "bid >= значение первого подтверждённого ап-фрактала, рассчитанного по M5-барам с shift=3 и временем формирования > startTime",
+ "entry_short": "bid <= значение первого подтверждённого даун-фрактала, рассчитанного по M5-барам с shift=3 и временем формирования > startTime",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "SL = ATR(D1, 14) * InpAtrPercent / 100; для лонга: sl = ask - slDist; для шорта: sl = bid + slDist",
+ "feature_output": "",
+ "parameters": {
+  "FractalTimeframe": "M5",
+  "FractalShift": 3,
+  "ATR_timeframe": "D1",
+  "ATR_period": 14,
+  "InpAtrPercent": "не указано конкретное значение, оптимизируется в диапазоне 5–100",
+  "InpTpMultiplier": "не указано конкретное значение, оптимизируется в диапазоне 0–10",
+  "StartHour": 9,
+  "StartMin": 0,
+  "EndHour": 18,
+  "EndMin": 45,
+  "StartMinOffset": 15
+ },
+ "timeframes": [
+  "M5",
+  "D1"
+ ],
+ "forex_pairs": [],
+ "checks": {
+  "repaint": {
+   "status": "исправимо",
+   "note": "Фракталы требуют двух баров после центрального для подтверждения и поэтому перерисовываются в пределах двух баров; это устраняется использованием shift=3 в iFractals, что гарантирует полную подтверждённость."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "D1 ATR используется по закрытому дневному бару, что корректно и не требует данных будущего."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Стратегия не использует tick volume в расчётах входа, выхода или фильтрации."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "первый подтверждённый фрактал как уровень входа",
+   "quote": "The first up fractal and first down fractal to form after the session opens mark the first confirmed swing high and swing low of the day. Together they define a natural, price-drawn range, which forms the levels for breakout trades."
+  },
+  {
+   "about": "использование M5 и отступа 3 бара для подтверждения",
+   "quote": "We will be using the M5 timeframe... we query the fractal buffer at shift 3 to ensure the fractal is fully confirmed."
+  },
+  {
+   "about": "вход по цене bid и условие пробоя",
+   "quote": "If the up fractal limit is set and a buy position is not opened for the day, check if the current bid price (fractals are based on the bid price) has broken the up fractal limit. If yes, open a market buy trade..."
+  },
+  {
+   "about": "временные рамки сессии и задержка старта",
+   "quote": "For the DAX, we will start at 9:00 and close all positions at 18:45... With the M5 timeframe, we will need to wait at least 15 minutes into the session, which is sufficient time for the opening noise to subside."
+  },
+  {
+   "about": "динамика стопа через ATR",
+   "quote": "We will opt for a dynamic stop-loss distance that adapts to market volatility. We can measure volatility using the Average True Range (ATR). For intraday moves, the D1 ATR gives us a proportional estimate..."
+  }
+ ],
+ "author_oos_metrics": "не указано в статье",
+ "summary": "Статья описывает детерминированное правило входа на основе первых подтверждённых Bill Williams фракталов, рассчитанных по закрытым M5-барам с отступом 3 бара, с чёткими условиями пробоя уровня bid-ценой и динамическим расчётом стоп-лосса через D1 ATR. Стратегия полностью реализуема на закрытых барах без заглядывания в будущее, а все параметры и логика входа строго зафиксированы в тексте и коде."
+}

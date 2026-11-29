@@ -273,3 +273,14 @@
 2026-11-28 16:26:43 [JURY] REJECT: Automating Classic Market Methods in MQL5 (Part 7): The Nicolas Darvas Box System
 2026-11-28 16:27:16 [JURY] REJECT: Building Your Personal Expert Advisor (Part 6): Risk Management V — Portfolio and Correlated Risk
 2026-11-28 16:27:22 [JURY] обработано: 13
+2026-11-29 00:45:25 [JURY] в очереди: 9
+2026-11-29 00:45:57 [JURY] REJECT: Neural Networks in Trading: An End-to-End Multivariate Time Series Forecasting Model (Key Components)
+2026-11-29 00:46:33 [JURY] REJECT: Dendritic Cell Algorithm (DCA)
+2026-11-29 00:47:22 [JURY] REJECT: Combining LLM, CatBoost, and Quantum Computing into a Unified Trading System
+2026-11-29 00:48:02 [JURY] REJECT: Reinforcement Learning Meets MetaTrader 5: A Complete Pipeline for Training, Validating and Honestly Evaluating a Gold Trading Bot
+2026-11-29 00:48:54 [JURY] PASS [Strategy]: First Fractal Breakout — Intraday Strategy, Expert Advisor and Backtesting
+2026-11-29 00:49:29 [JURY] REJECT: Building Your Personal Expert Advisor (Part 2): Risk Management and Dynamic Lot Sizing
+2026-11-29 00:50:16 [JURY] PASS [Feature_Or_Filter]: Isolation Forest: Unsupervised Anomaly Detection, and What It Actually Finds in Price Data
+2026-11-29 00:50:37 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 81): Adding Persistent Historical Bookmarks to an MQL5 Navigator
+2026-11-29 00:51:30 [JURY] REJECT: Decoding Market Intent: Reading Structure, Liquidity, and Price Behavior
+2026-11-29 00:51:36 [JURY] обработано: 9
