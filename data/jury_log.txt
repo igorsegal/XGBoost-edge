@@ -300,3 +300,17 @@
 2026-11-29 09:04:02 [JURY] REJECT: A Reusable Breakeven Manager in MQL5 with Spread Compensation
 2026-11-29 09:04:50 [JURY] REJECT: Network Momentum for MetaTrader5: Trading the Lead-Lag Graph Between Markets
 2026-11-29 09:04:56 [JURY] обработано: 14
+2026-11-29 21:24:43 [JURY] в очереди: 11
+2026-11-29 21:25:28 [JURY] REJECT: Neural Networks in Trading: Adaptive Periodic Segmentation (LightGTS)
+2026-11-29 21:26:07 [JURY] REJECT: Neural Networks in Trading: Adaptive Periodic Segmentation (Conclusion)
+2026-11-29 21:26:50 [JURY] REJECT: Trends and Traditions: Using Rademacher Functions in Trading
+2026-11-29 21:27:37 [JURY] REJECT: Training Neural Networks on Oscillators Without Look-Ahead Bias
+2026-11-29 21:28:02 [JURY] REJECT: Python + LLM API + MetaTrader 5: Real-World Experience Building an Autonomous Trading Bot
+2026-11-29 21:28:51 [JURY] битый JSON от роли prosecutor, повторяю один раз
+2026-11-29 21:29:15 [JURY] REJECT: Low-Frequency Quantitative Strategies in MetaTrader 5 (Part 5): Pre-Backtest Evaluation of Machine-Learning-Generated Signals Through Formulaic Alphas
+2026-11-29 21:29:48 [JURY] REJECT: MQL5 Bootstrap (III): Simplified Functions for Working with News
+2026-11-29 21:30:22 [JURY] REJECT: A Trailing Stop Engine in MQL5 Supporting Five Trail Methods Simultaneously
+2026-11-29 21:30:58 [JURY] REJECT: Institutional-Grade Multi-Currency Portfolio Engine in MQL5 (Part 1): Architecture of a Multi-Currency EA Framework
+2026-11-29 21:31:26 [JURY] REJECT: Building a Basket Order Manager in MQL5 for Correlated Position Groups
+2026-11-29 21:32:21 [JURY] REJECT: Bloch's Relative Moving Average (RMA) Framework Implementation In MQL5
+2026-11-29 21:32:27 [JURY] обработано: 11
