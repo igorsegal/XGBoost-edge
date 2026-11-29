@@ -284,3 +284,19 @@
 2026-11-29 00:50:37 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 81): Adding Persistent Historical Bookmarks to an MQL5 Navigator
 2026-11-29 00:51:30 [JURY] REJECT: Decoding Market Intent: Reading Structure, Liquidity, and Price Behavior
 2026-11-29 00:51:36 [JURY] обработано: 9
+2026-11-29 08:55:34 [JURY] в очереди: 14
+2026-11-29 08:56:17 [JURY] REJECT: Neural Networks in Trading: Probabilistic Time Series Forecasting (Conclusion)
+2026-11-29 08:56:59 [JURY] REJECT: Neural Networks in Trading: An End-to-End Multivariate Time Series Forecasting Model (GinAR)
+2026-11-29 08:57:44 [JURY] PASS [Strategy]: Larry Williams Market Secrets (Part 16): Detecting and Trading the Oops Gap Reversal Pattern
+2026-11-29 08:58:33 [JURY] PASS [Feature_Or_Filter]: Meta-Labeling the Classics (Part 3): Filtering and Sizing Bollinger Band Trades
+2026-11-29 08:59:15 [JURY] PASS [Feature_Or_Filter]: Automating Chart Patterns in MQL5 (Part 1): The Multi-Timeframe Swing Structure Engine
+2026-11-29 08:59:48 [JURY] REJECT: Implementing a Trade Throttle and Rate Limiter in MQL5
+2026-11-29 09:00:38 [JURY] PASS [Strategy]: From Novice to Expert: Candlestick Momentum Confirmation for Classic Crossover Strategies
+2026-11-29 09:01:24 [JURY] REJECT: Measuring Market Efficiency with Lempel-Ziv Complexity
+2026-11-29 09:01:54 [JURY] REJECT: Designing a Partial Close Engine in MQL5 with Configurable Profit Ladders
+2026-11-29 09:02:30 [JURY] REJECT: Implementing a Daily Loss Limit and Drawdown Circuit Breaker in MQL5
+2026-11-29 09:03:02 [JURY] REJECT: Hypothesis Testing for Trading Strategies — Proving Whether Your Edge is Real
+2026-11-29 09:03:32 [JURY] REJECT: Building a Position Lifecycle Manager in MQL5 (Part 1): The Foundation of Reusable Position Management
+2026-11-29 09:04:02 [JURY] REJECT: A Reusable Breakeven Manager in MQL5 with Spread Compensation
+2026-11-29 09:04:50 [JURY] REJECT: Network Momentum for MetaTrader5: Trading the Lead-Lag Graph Between Markets
+2026-11-29 09:04:56 [JURY] обработано: 14

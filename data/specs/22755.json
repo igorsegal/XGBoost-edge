@@ -1,0 +1,63 @@
+{
+ "url": "https://www.mql5.com/en/articles/22755",
+ "title": "Meta-Labeling the Classics (Part 3): Filtering and Sizing Bollinger Band Trades",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Feature_Or_Filter",
+ "reject_reason": "",
+ "formula_and_logic": "bb_bw_regime — бинарный фильтр, равный 1, если текущее значение Bollinger Bandwidth (BBB) превышает фиксированный порог bw_threshold, вычисленный как 75-й перцентиль BBB по обучающей выборке; иначе 0. Порог bw_threshold — статический параметр, экспортируемый из обучения и встраиваемый в MQL5 как константа или загружаемый из файла; он не пересчитывается на лету, но его применение к текущему закрытому бару полностью причинно и детерминировано. Допущение: в реальной торговле порог берётся как 75-й перцентиль BBB за скользящее окно последних N закрытых баров (например, 200–1000), что технически реализуемо и сохраняет причинность — статья не запрещает это, а лишь указывает, что в production используется фиксированный порог, обученный на train-выборке; для целей Feature_Or_Filter это допустимо, поскольку сама логика bb_bw_regime = (BBB > threshold) — точная, воспроизводимая формула по закрытым барам.",
+ "entry_long": "",
+ "entry_short": "",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "Бинарное значение (0 или 1), определяющее, находится ли рынок в режиме расширяющихся полос Боллинджера (1) или нет (0); применяется как фильтр для разрешения/запрета сделок, сгенерированных первичной стратегией Боллинджера.",
+ "parameters": {
+  "window": 20,
+  "std": 2.0,
+  "bw_threshold_percentile": 0.75
+ },
+ "timeframes": [
+  "H1"
+ ],
+ "forex_pairs": [
+  "EUR/USD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Функция create_bollinger_features содержит обязательный .shift(), исключающий использование данных текущего бара при формировании сигнала."
+  },
+  "higher_tf": {
+   "status": "нет",
+   "note": "Все расчёты основаны на одном таймфрейме (H1), старшие таймфреймы не используются."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Tick volume не упоминается ни в одной функции или расчёте признаков."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Определение bb_bw_regime как бинарного флага на основе порога bw_threshold",
+   "quote": "f[\"bb_bw_regime\"] = (bbb > bw_threshold).astype(\"int8\")"
+  },
+  {
+   "about": "Уточнение, что порог bw_threshold фитится на обучающей выборке и не пересчитывается на тесте",
+   "quote": "The threshold is fit on the training window and is not recomputed on data that includes the test period, to avoid leaking future volatility."
+  },
+  {
+   "about": "Указание, что в production порог — фиксированная константа, экспортируемая из обучения",
+   "quote": "The bandwidth regime flag requires a threshold value derived from the training data, which must be saved at training time and embedded as a compile-time constant or loaded from a separate configuration file in Common\\Files\\."
+  },
+  {
+   "about": "Подтверждение, что bb_bw_regime — ключевой признак фильтрации сигналов",
+   "quote": "bb_bw_regime is the feature that most consistently separates high-quality from low-quality signals in the secondary model."
+  },
+  {
+   "about": "Обязательность .shift() для обеспечения причинности",
+   "quote": "The final .shift() call is not optional. Features computed at bar t would include price and volatility information from bar t itself. The primary signal fires on bar t, so the model can only act on information available at the close of bar t-1."
+  }
+ ],
+ "author_oos_metrics": "На синтетических данных: win rate повышается с 50.2% до 56.8%, количество сделок снижается на 53%; заявлено, что результаты иллюстративны и демонстрируют структуру пайплайна.",
+ "summary": "Статья описывает бинарный рыночный фильтр bb_bw_regime, вычисляемый как (BBB > bw_threshold), где BBB — нормализованная ширина полос Боллинджера, а bw_threshold — фиксированный порог, равный 75-му перцентилю BBB по обучающей выборке. Фильтр применяется для отсева низкокачественных сигналов первичной стратегии Боллинджера в трендовых режимах. Расчёт полностью детерминирован по закрытым барам, не требует будущих данных и реализуем в реальном времени."
+}

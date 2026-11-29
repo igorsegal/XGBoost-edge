@@ -1,0 +1,71 @@
+{
+ "url": "https://www.mql5.com/en/articles/23620",
+ "title": "From Novice to Expert: Candlestick Momentum Confirmation for Classic Crossover Strategies",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Правило входа состоит из трёх последовательных условий, проверяемых по закрытым барам: (1) кроссовер скользящих средних — быстрая MA пересекает медленную MA вверх/вниз на двух последовательных закрытых барах (индексы 1 и 2), (2) подтверждение импульса — на одном из баров в окне ≤2 баров после кроссовера (включая индекс 1 текущего бара) закрытие находится в направлении кроссовера и размер тела (|close − open|) ≥ MomentumBodyMinPips × _Point, (3) валидация отката — на *следующем за импульсным баром* закрытом баре (индекс 1 относительно момента импульса) выполняется структура, заданная RetracementMode: для длинных — lower high ИЛИ inside bar (в зависимости от режима), для коротких — higher low ИЛИ inside bar. Вход осуществляется через pending stop-ордер на пробой уровня отката с поправкой +1/_Point.",
+ "entry_long": "Buy Stop на уровне retraceHigh + _Point, если выполнены: (а) быстрая MA[1] > медленная MA[1] и быстрая MA[2] ≤ медленная MA[2]; (б) на баре с индексом ≤2 после кроссовера (включая индекс 1) close > open и |close − open| ≥ MomentumBodyMinPips × _Point; (в) на следующем баре (индекс 1 относительно импульсного) выполняется условие RetracementMode: isLowerHigh == true ИЛИ isInside == true (при MODE_EITHER).",
+ "entry_short": "Sell Stop на уровне retraceLow − _Point, если выполнены: (а) быстрая MA[1] < медленная MA[1] и быстрая MA[2] ≥ медленная MA[2]; (б) на баре с индексом ≤2 после кроссовера (включая индекс 1) close < open и |close − open| ≥ MomentumBodyMinPips × _Point; (в) на следующем баре (индекс 1 относительно импульсного) выполняется условие RetracementMode: isHigherLow == true ИЛИ isInside == true (при MODE_EITHER).",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "SL = momentumLow − StopLossBufferPips × _Point (long); SL = momentumHigh + StopLossBufferPips × _Point (short); не указано, как определяется момент выхода при достижении SL — только что он выставляется при размещении ордера.",
+ "feature_output": "",
+ "parameters": {
+  "FastMAPeriod": 10,
+  "SlowMAPeriod": 30,
+  "MomentumBodyMinPips": 30,
+  "RetracementMode": "MODE_EITHER",
+  "StopLossBufferPips": 10,
+  "RiskRewardRatio": 2.0,
+  "OrderExpiryBars": 5
+ },
+ "timeframes": [
+  "H1"
+ ],
+ "forex_pairs": [
+  "EURUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все условия проверяются строго по закрытым барам: кроссовер — по индексам 1 и 2, импульс — по бару с индексом ≤2 после кроссовера (но только по уже закрытым), откат — по индексу 1 относительно импульсного бара."
+  },
+  "higher_tf": {
+   "status": "нет",
+   "note": "Статья использует только PERIOD_CURRENT и не ссылается на данные старшего таймфрейма."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "В расчётах не используется tick_volume ни в одном этапе правила."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Кроссовер определяется по двум закрытым барам (индексы 1 и 2)",
+   "quote": "A crossover is identified when the fast MA crosses above/below the slow MA on the previous completed bar (index 1) and was opposite on the bar before (index 2)."
+  },
+  {
+   "about": "Импульсный бар должен быть закрытым и находиться в окне ≤2 баров после кроссовера",
+   "quote": "If barsSinceCross > 2, the setup expires. If ≤ 2 and momentum is found on bar index 1, we proceed to retracement."
+  },
+  {
+   "about": "Откат проверяется строго на следующем закрытом баре после импульсного",
+   "quote": "The system does not enter immediately after momentum. It waits for the very next closed bar to confirm a retracement – this is the critical filter."
+  },
+  {
+   "about": "Для длинных — валидный откат: lower high или inside bar",
+   "quote": "For long (bullish) setups, look for lower high or inside bar"
+  },
+  {
+   "about": "Для коротких — валидный откат: higher low или inside bar",
+   "quote": "For short (bearish) setups, look for higher low or inside bar"
+  },
+  {
+   "about": "Вход — pending stop-ордер на пробой уровня отката с поправкой +1/_Point",
+   "quote": "For long trades: Entry = retraceHigh + 1 point"
+  }
+ ],
+ "author_oos_metrics": "не указано в статье",
+ "summary": "Статья описывает детерминированное трёхэтапное правило входа на основе закрытых баров: кроссовер МА → подтверждение импульсной свечи → валидация отката на следующем баре. Правило полностью реализуемо без данных будущего, перерисовки или неприменимых источников. Все параметры и логика входа чётко заданы в коде и тексте, а требования к барам (индексы 1 и 2, строгий порядок) исключают заглядывание вперёд."
+}

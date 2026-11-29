@@ -1,0 +1,64 @@
+{
+ "url": "https://www.mql5.com/en/articles/23538",
+ "title": "Automating Chart Patterns in MQL5 (Part 1): The Multi-Timeframe Swing Structure Engine",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Feature_Or_Filter",
+ "reject_reason": "",
+ "formula_and_logic": "The engine computes a categorical market structure label (TREND_UP, TREND_DOWN, or TREND_RANGE) based solely on the HH/LH/HL/LL labels of the two most recent confirmed H4 swing points. TREND_UP is assigned iff the most recent swing high is labeled 'HH' AND the most recent swing low is labeled 'HL'; TREND_DOWN iff the most recent swing high is 'LH' AND the most recent swing low is 'LL'; otherwise TREND_RANGE. This is a deterministic, time-anchored, closed-bar feature derived exclusively from historical H4 OHLC data and requires no future information. The output is a discrete state used to filter or gate downstream pattern evaluation — it does not itself generate entries.",
+ "entry_long": "",
+ "entry_short": "",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "Categorical market structure state: one of 'TREND_UP', 'TREND_DOWN', or 'TREND_RANGE', computed from the two most recent H4 swing point labels. Used as a binary filter (e.g., only allow double top evaluation when output == 'TREND_UP').",
+ "parameters": {
+  "swing_strength": 3,
+  "lookback": 200,
+  "swing_timeframe": "H4"
+ },
+ "timeframes": [
+  "H4"
+ ],
+ "forex_pairs": [
+  "EURUSD",
+  "GBPUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Swing points are confirmed only after N bars have passed to their right on H4; labels and trend classification depend only on fully closed H4 bars and do not change retroactively."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "All calculations use H4 bars explicitly; the article states 'swings are calculated on H4' and 'market structure is always read from H4', and the code uses iTime(..., PERIOD_H4, 0) and CopyHigh(..., PERIOD_H4, ...), so any reference to higher timeframe is already correctly bound to closed H4 bars."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Swing detection uses only H4 high/low/time arrays — no tick volume, spread, or bid/ask data is referenced or required."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Definition of TREND_UP using HH and HL labels",
+   "quote": "An uptrend is confirmed when the most recently labeled swing high is HH and the most recently labeled swing low is HL. Read literally: the last leg up made a new high, and the last pullback held above the previous low."
+  },
+  {
+   "about": "TREND_RANGE definition for mixed or insufficient labels",
+   "quote": "A ranging market is anything else—an HH paired with an LL, an LH paired with an HL, or insufficient swing history. Mixed labels mean the market made a new extreme in one direction while failing to do so in the other, which is precisely the signature of a transition or a range."
+  },
+  {
+   "about": "Minimum swing count requirement for trend classification",
+   "quote": "if (m_count < 4) { m_trend = TREND_RANGE; return; } // Need at least 4 swings"
+  },
+  {
+   "about": "Swing confirmation delay ensures no look-ahead",
+   "quote": "A swing point can only be confirmed after N bars have passed to its right—on H4, not on the chart timeframe."
+  },
+  {
+   "about": "Output is categorical trend state used for gating",
+   "quote": "The engine must confirm a trend before a reversal pattern can be evaluated. The engine must confirm an impulse before a continuation pattern can be evaluated."
+  }
+ ],
+ "author_oos_metrics": "",
+ "summary": "Статья описывает CSwingEngine — класс для автоматического определения рыночной структуры на старшем таймфрейме (по умолчанию H4), выдающий категориальный признак тренда (TREND_UP/DOWN/RANGE) на основе меток HH/LH/HL/LL последних двух подтверждённых свингов. Этот признак не является торговой стратегией, но служит точным, воспроизводимым фильтром контекста для последующих паттернов. Он вычисляется исключительно по закрытым H4 барам без использования будущих данных, тикового объёма или спреда, и может быть использован как входной фильтр в моделях машинного обучения или как условие разрешения сделок."
+}

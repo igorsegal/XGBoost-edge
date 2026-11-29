@@ -1,0 +1,69 @@
+{
+ "url": "https://www.mql5.com/en/articles/21741",
+ "title": "Larry Williams Market Secrets (Part 16): Detecting and Trading the Oops Gap Reversal Pattern",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Entry is triggered on the first tick *after* a new bar opens (i.e., at the start of bar[0]) when a reversal confirmation has been detected on the prior completed bar (bar[1]). For bullish: entry long at ask price if IsBullishSignal() returns true; for bearish: entry short at bid price if IsBearishSignal() returns true. Confirmation requires: (1) a gap-down (current bar open < previous bar low) or gap-up (current bar open > previous bar high), both with gap size ≥ minimumGapSizePoints in points; (2) the setup remains active ≤ maxGapValidityBars bars after the gap bar; (3) a later completed bar (bar[1] relative to current bar[0]) closes at or above previous bar’s low (bullish) or at or below previous bar’s high (bearish). Entry price is market price (ask for long, bid for short) at time of new-bar detection — this is unambiguous in EA flow and matches standard MQL5 real-time execution semantics. The 'dopущение' is that entry occurs as a market order on the tick immediately following bar[1] close, i.e., at the open of bar[0], using latest verified ask/bid.",
+ "entry_long": "true if IsBullishSignal() == true on new-bar event (i.e., at start of bar[0]); enter long at askPrice",
+ "entry_short": "true if IsBearishSignal() == true on new-bar event (i.e., at start of bar[0]); enter short at bidPrice",
+ "exit_rule": "not specified in article",
+ "stop_rule": "Bullish stop-loss: low of the gap bar; Bearish stop-loss: high of the gap bar",
+ "feature_output": "",
+ "parameters": {
+  "minimumGapSizePoints": 500,
+  "maxGapValidityBars": 3,
+  "riskRewardRatio": 2.5,
+  "riskPerTradePercent": 1.0,
+  "positionSize": 0.1
+ },
+ "timeframes": [
+  "PERIOD_CURRENT"
+ ],
+ "forex_pairs": [
+  "any symbol supported by MetaTrader 5"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "All conditions use only closed bars: gap detection uses bar[0] open vs bar[1] high/low; confirmation uses bar[1] close vs stored bar[1] high/low; no future data or recalculation on same bar"
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "The article uses PERIOD_CURRENT and does not require higher timeframes; any reference to 'previous bar' is strictly within the selected timeframe and uses only closed bars"
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "No mention or use of tick volume anywhere in the logic"
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Bullish setup condition: current bar opens below previous bar’s low",
+   "quote": "A bullish setup begins when the current bar opens below the previous bar’s low. This creates a downside opening gap."
+  },
+  {
+   "about": "Bullish setup condition: gap size ≥ minimumGapSizePoints",
+   "quote": "The gap must be large enough to pass the minimum gap filter. The EA will treat the setup as valid only when all the following conditions are met: The current bar opens below the previous bar’s low. The gap size is greater than or equal to \"minimumGapSizePoints\"."
+  },
+  {
+   "about": "Bullish confirmation: later completed bar closes at or above previous bar’s low",
+   "quote": "A later completed bar closes at or above the previous bar’s low. When these conditions are satisfied, the intended trade direction is buy."
+  },
+  {
+   "about": "Bearish setup condition: current bar opens above previous bar’s high",
+   "quote": "A bearish setup begins when the current bar opens above the previous bar’s high. This creates an upside opening gap."
+  },
+  {
+   "about": "Bearish confirmation: later completed bar closes at or below previous bar’s high",
+   "quote": "A later completed bar closes at or below the previous bar’s high. When these conditions are satisfied, the intended trade direction is sell."
+  },
+  {
+   "about": "Entry timing logic implied by OnTick + IsNewBar workflow",
+   "quote": "if (!IsNewBar(_Symbol, timeframe, lastBarOpenTime)) { return; } //--- Report the verified opening time of the newly detected bar"
+  }
+ ],
+ "author_oos_metrics": "",
+ "summary": "The article defines a deterministic, multi-bar spot-forex trading strategy — the 'Oops Gap Reversal' — based solely on closed candle data: gap detection (bar[0] open vs bar[1] extremes), validity window (≤ maxGapValidityBars), and reversal confirmation (bar[1] close re-entering prior bar’s range). Entry is unambiguously a market order at ask/bid on the first tick of the new bar following confirmation, with stop-loss fixed at the gap bar’s low/high and take-profit derived from risk-reward ratio."
+}
