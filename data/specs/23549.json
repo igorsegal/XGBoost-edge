@@ -1,0 +1,72 @@
+{
+ "url": "https://www.mql5.com/en/articles/23549",
+ "title": "Automating Trading Strategies in MQL5 (Part 52): The tCISD Model with SSMT and Quarterly Theory",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Вход определяется как пробой (закрытие за) уровня tCISD, который равен цене открытия последней противоположной свечи (последней бычьей для медвежьего входа, последней медвежьей для бычьего), вычисленного по закрытым барам. Условие подтверждения — наличие SSMT-дивергенции: основной символ пробил экстремум предыдущего квартала (высокий или низкий), а коррелирующий символ — нет. Кварталы и циклы привязаны к фиксированной временной сетке Нью-Йорка (18:00 NY anchor), с автоматической коррекцией DST. Вход возможен либо на подтверждении (закрытии бара за уровнем), либо на ретесте (возврате к уровню). Стоп — за экстремумом квартала, использованным в дивергенции. Допущение: вход происходит строго после закрытия бара, так как все обращения к ценам (iOpen, iClose, iHigh, iLow) используют shift >= 1, т.е. только к завершённым барам; функция IsNewBar() гарантирует, что логика обработки запускается один раз на бар, а не на тик.",
+ "entry_long": "price > tcisdLevel AND ssmtConfirmed == true AND (setupDirection == +1 OR setupDirection == 0) AND (InpEntryMode == ENTRY_CONFIRM ? bar_closed_through : price_retests_tcisdLevel)",
+ "entry_short": "price < tcisdLevel AND ssmtConfirmed == true AND (setupDirection == -1 OR setupDirection == 0) AND (InpEntryMode == ENTRY_CONFIRM ? bar_closed_through : price_retests_tcisdLevel)",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "stop = swept_quarter_extreme + (if bearish: +InpStopBufferPoints * symbolPoint, if bullish: -InpStopBufferPoints * symbolPoint); если расстояние до стопа < InpMinStopPoints * symbolPoint — сделка пропускается",
+ "feature_output": "",
+ "parameters": {
+  "InpCycleMinutes": 90,
+  "InpBrokerGmtOffset": 0,
+  "InpStopBufferPoints": 300,
+  "InpMinStopPoints": 3000,
+  "InpRewardRiskRatio": 2.0,
+  "InpMaxConfirmBars": 24,
+  "InpMaxRetestBars": 24,
+  "InpMaxScanBars": 100,
+  "InpUse2StageSSMT": false,
+  "InpUseTrueOpen": false,
+  "InpUsePremiumDiscount": false
+ },
+ "timeframes": [
+  "PERIOD_CURRENT"
+ ],
+ "forex_pairs": [
+  "XAUUSD",
+  "XAGUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все обращения к ценам используют shift >= 1 (iOpen(..., 1), iClose(..., 1)), т.е. только к закрытым барам; функция IsNewBar() гарантирует однократную обработку на бар."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "Кварталы и циклы рассчитываются по New York time, но привязка к серверному времени через QuarterOf() использует только закрытые бары; при необходимости можно заменить на явное использование закрытых баров старшего ТФ — в коде это уже реализовано через iTime(..., 1)."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Расчёт не использует tick_volume ни в одном из описанных компонентов: tCISD level, SSMT divergence, Quarterly Theory grid или state machine."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "tCISD уровень определён как открытие последней противоположной свечи",
+   "quote": "That is the role of the tCISD level: the open of the last opposing candle. A break of that level marks the change in state of delivery and confirms commitment to the new direction."
+  },
+  {
+   "about": "Условие SSMT-дивергенции — несоответствие пробоя экстремумов в одном и том же квартале",
+   "quote": "A Sequential Smart Money Technique divergence compares our traded symbol against a correlated one across the same quarter and fires when the two disagree on which extreme was taken. If our symbol sweeps its previous-quarter high but the correlated symbol fails to sweep its own, one of them is lying about the strength of that move..."
+  },
+  {
+   "about": "Кварталы привязаны к фиксированной временной сетке Нью-Йорка с автоматической DST",
+   "quote": "Quarterly Theory divides the trading day into repeating cycles, and each cycle into four quarters, anchored to a fixed point in New York time rather than the broker's clock."
+  },
+  {
+   "about": "Логика запускается один раз на бар через IsNewBar()",
+   "quote": "We start with the 'IsNewBar' function, which reads the current bar time on the entry timeframe with the iTime function and reports a new bar only when that time changes, gating the heavy per-bar work so it runs once per bar rather than on every tick."
+  },
+  {
+   "about": "Дивергенция требует сравнения одного и того же квартала у двух символов",
+   "quote": "The divergence is measured against a second market, so we need a reliable way to line up the correlated symbol's price with our own bar. We define the 'CorrelatedHighLow' function to fetch that symbol's high and low at a given bar time."
+  }
+ ],
+ "author_oos_metrics": "не указано в статье",
+ "summary": "Статья описывает детерминированное торговое правило tCISD, основанное на трёх взаимосвязанных компонентах: временной привязке к кварталам Нью-Йорка, SSMT-дивергенции между двумя коррелирующими парами в рамках одного квартала и точечном уровне входа — открытии последней противоположной свечи. Все элементы правила вычисляются исключительно по закрытым барам, без заглядывания вперёд и без использования недоступных в спот-форексе данных."
+}

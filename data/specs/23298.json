@@ -1,0 +1,60 @@
+{
+ "url": "https://www.mql5.com/en/articles/23298",
+ "title": "From Novice to Expert: Systematic Profit Conservation Using Candle Range Theory",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Feature_Or_Filter",
+ "reject_reason": "",
+ "formula_and_logic": "CRT structural levels (range high, range low, signal high, signal low) are computed from closed higher-timeframe OHLC bars using a deterministic algorithm: scan the last m_crtBars+5 HTF candles; for each candidate range candle i (index i in series order, i.e., i-th most recent), compute its range = high[i] - low[i]; skip if range < 10 * point; then search backward in time (j from i-1 down to 0) for the first candle j whose close breaks the range of candle i (close[j] > high[i] for sell setup, close[j] < low[i] for buy setup); if found, set rangeHigh = high[i], rangeLow = low[i], signalHigh = high[j], signalLow = low[j]. This yields four price-based structural anchors derived solely from past closed bars.",
+ "entry_long": "",
+ "entry_short": "",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "Четыре ценовых уровня: rangeHigh, rangeLow, signalHigh, signalLow. Все значения — в пунктах/ценах, в пределах текущего рыночного диапазона. Применяются как фиксированные структурные анкеры для частичного закрытия (Level 1 = rangeHigh для лонгов / rangeLow для шортов), трейлинга (стоп устанавливается на rangeLow для лонгов / rangeHigh для шортов с буфером) и финального выхода (Level 2 = signalHigh для лонгов / signalLow для шортов).",
+ "parameters": {
+  "m_crtBars": "не указан",
+  "min_range_points": 10
+ },
+ "timeframes": [
+  "H1"
+ ],
+ "forex_pairs": [],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все уровни вычисляются только по закрытым барам высшего таймфрейма, загрузка через CopyHigh/CopyLow/CopyClose с индексом 0 (последний закрытый бар), перерисовки нет."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "В коде используется InpHigherTF = PERIOD_H1, и все расчёты ведутся строго по закрытым барам этого таймфрейма — это корректное применение старшего ТФ."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Расчёт основан исключительно на OHLC, tick_volume не используется."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "определение CRT паттерна",
+   "quote": "The reference candle becomes the range candle; the breaking candle becomes the signal candle. The function stores the extremes of both and returns true if a valid pattern is found."
+  },
+  {
+   "about": "алгоритм поиска паттерна",
+   "quote": "scans back m_crtBars candles, looking for a reference candle whose range is later broken (a close above the high or below the low) and then closes back inside that range."
+  },
+  {
+   "about": "фильтр по размеру свечи",
+   "quote": "The algorithm ignores tiny candles (less than 10 points) to filter out noise."
+  },
+  {
+   "about": "источник данных для уровней",
+   "quote": "It loads higher‑timeframe OHLC data using CopyHigh, CopyLow, and CopyClose."
+  },
+  {
+   "about": "структура выходных уровней",
+   "quote": "The function stores the extremes of both and returns true if a valid pattern is found. The algorithm ignores tiny candles (less than 10 points) to filter out noise."
+  }
+ ],
+ "author_oos_metrics": "",
+ "summary": "Статья описывает детерминированный алгоритм вычисления четырёх структурных ценовых уровней (rangeHigh, rangeLow, signalHigh, signalLow) по закрытым барам высшего таймфрейма на основе Candle Range Theory. Эти уровни являются объективными, воспроизводимыми рыночными признаками, применимыми как фильтры или анкеры для систем управления позицией. Алгоритм не использует данные будущего, не требует tick volume и применим на спот-форексе."
+}
