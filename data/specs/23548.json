@@ -1,0 +1,61 @@
+{
+ "url": "https://www.mql5.com/en/articles/23548",
+ "title": "Path Signatures for Lead-Lag Detection",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Entry is triggered when the Levy area crosses up through a fixed positive threshold (InpThreshold) AND the net price-channel move (Level1[0]) is positive; symmetrically, short entry when Levy area crosses down through the negative threshold AND Level1[0] is negative. The Levy area is computed from a rolling window of N closed bars (bars 1 to N, excluding the forming bar at index 0) of two aligned series (e.g., EURUSD close and GBPUSD close), after optional normalization and optional Flint-Hambly-Lyons staircase embedding, using the exact incremental Chen's identity update: S2_new[i][j] = S2[i][j] + S1[i]*d[j] + 0.5*d[i]*d[j], with S2 updated before S1. The sign of the Levy area indicates lead-lag direction; crossing zero marks a flip in who moves first.",
+ "entry_long": "crossUp = (g_prevLevy <= T) && (levy > T) AND s1p > 0.0",
+ "entry_short": "crossDn = (g_prevLevy >= -T) && (levy < -T) AND s1p < 0.0",
+ "exit_rule": "fixed take profit or stop loss; not specified in article beyond input parameters",
+ "stop_rule": "fixed stop loss in points; not specified in article beyond input parameters",
+ "feature_output": "",
+ "parameters": {
+  "InpWindow": 60,
+  "InpThreshold": 0.02,
+  "InpNormalize": true,
+  "InpUseLeadLag": false
+ },
+ "timeframes": [
+  "H1"
+ ],
+ "forex_pairs": [
+  "EURUSD",
+  "GBPUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Window uses only closed bars (bars 1 to InpWindow), skipping the forming bar at index 0 — no repainting."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "No higher timeframes used; all computation is on PERIOD_CURRENT with temporal alignment via timestamps."
+  },
+  "tick_volume": {
+   "status": "нужен",
+   "note": "Tick volume is used as second channel in LL_PRICE_VOLUME mode and is available for spot forex in MQL5."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Entry condition for long",
+   "quote": "buy when the Levy area crosses up through the positive threshold with the net price move up"
+  },
+  {
+   "about": "Use of closed bars only",
+   "quote": "The window is filled from closed bars only. CopyClose pulls bars 1 to W, skipping the forming bar at index 0, and the arrays are flipped to oldest-first so the path runs forward in time."
+  },
+  {
+   "about": "Levy area definition and sign interpretation",
+   "quote": "A positive value means the first channel tends to lead the second over the window; a zero-line cross marks a flip in who moves first."
+  },
+  {
+   "about": "Core computation method",
+   "quote": "Computing level 2 by evaluating a double integral for every window would be wasteful. Chen's identity gives an incremental update instead. When you extend a path by one straight segment with increment delta, the running signature updates like this: S2_new[i][j] = S2[i][j] + S1[i] * delta[j] + 0.5 * delta[i] * delta[j]"
+  }
+ ],
+ "author_oos_metrics": "No out-of-sample metrics reported; backtests are in-sample on fixed 2026 periods.",
+ "summary": "The article delivers a deterministic, closed-bar-only trading strategy based on the Levy area — a geometric, lag-free, nonlinear lead-lag indicator derived from rough-path theory. Entry is defined by a threshold-crossing condition on the Levy area combined with confirmation from the net price move (Level1[0]), using exact incremental computation via Chen's identity and robust temporal alignment for multi-symbol cases. It is fully implementable on spot forex with standard MQL5 functions including tick volume."
+}

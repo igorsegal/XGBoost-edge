@@ -1,0 +1,68 @@
+{
+ "url": "https://www.mql5.com/en/articles/23539",
+ "title": "Building a Modular Fair Value Gap (FVG) Detection Engine in MQL5",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Стратегия основана на детектировании Fair Value Gap (FVG) как трёхсвечного структурного паттерна с чётким условием входа: для длинной позиции — наличие бычьего FVG (Low(Bar1) > High(Bar3)) и последующего отката цены к верхней границе зоны с подтверждением закрытия внутри зоны (prev_low <= FVG_top && prev_close >= FVG_bottom); для короткой — медвежий FVG (High(Bar1) < Low(Bar3)) и откат к нижней границе с подтверждением закрытия внутри зоны (prev_high >= FVG_bottom && prev_close <= FVG_top). Условие входа детерминировано, проверяемо по закрытым барам, не зависит от будущих данных. Параметры фильтрации (период TR, множитель) и режима аннулирования (Wick Touch / Close Through) заданы явно. Допущение: при наличии нескольких непогашенных FVG движок возвращает только самый недавний по порядку сканирования (i=1, затем i=2 и т.д.), что эквивалентно выбору самого свежего по времени подтверждения (т.к. rates[i] соответствует Bar1, а creation_time = rates[i].time — времени закрытия подтверждающей свечи), что делает правило детерминированным.",
+ "entry_long": "Наличие бычьего FVG (Low(Bar1) > High(Bar3)), удовлетворяющего порогу волатильности (FVG_Height >= Simple_TR_Average(m_tr_period) * m_tr_multiplier), и откат предыдущей свечи: её Low <= FVG_top И её Close >= FVG_bottom.",
+ "entry_short": "Наличие медвежьего FVG (High(Bar1) < Low(Bar3)), удовлетворяющего порогу волатильности (FVG_Height >= Simple_TR_Average(m_tr_period) * m_tr_multiplier), и откат предыдущей свечи: её High >= FVG_bottom И её Close <= FVG_top.",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "",
+ "parameters": {
+  "m_tr_period": 14,
+  "m_tr_multiplier": 0.5,
+  "m_mitigation_mode": "0 или 1 (Wick Touch или Close Through)",
+  "m_max_bars": 150
+ },
+ "timeframes": [
+  "любой, указанный в параметре m_timeframe"
+ ],
+ "forex_pairs": [
+  "любая, указанная в параметре m_symbol"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Расчёт строго по закрытым барам с shift ≥ 1 и индексацией rates[i], rates[i+1], rates[i+2] гарантирует отсутствие перерисовки."
+  },
+  "higher_tf": {
+   "status": "нет",
+   "note": "Статья не использует данные старшего таймфрейма."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Расчёт не зависит от tick_volume; используется только OHLC и close предыдущей свечи для TR."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Условие бычьего FVG",
+   "quote": "For a Bullish FVG (Buying Imbalance): A bullish FVG occurs when the Low of the bar following the expansion is strictly higher than the High of the bar preceding the expansion: Low(Bar 1) > High(Bar 3)"
+  },
+  {
+   "about": "Условие медвежьего FVG",
+   "quote": "For a Bearish FVG (Selling Imbalance): A bearish FVG occurs when the High of the bar following the expansion is strictly lower than the Low of the bar preceding the expansion: High(Bar 1) < Low(Bar 3)."
+  },
+  {
+   "about": "Фильтр по волатильности",
+   "quote": "To filter out tiny, insignificant gaps formed during quiet trading sessions, we integrate a Simple True Range average volatility filter... The engine records an FVG only if its height meets the volatility threshold: FVG Height (Top - Bottom) >= Simple_TR_Average(Period) * Multiplier"
+  },
+  {
+   "about": "Условие входа в EA для длинной позиции",
+   "quote": "if (active_gap.direction == 1 && prev_low <= active_gap.top && prev_close >= active_gap.bottom)"
+  },
+  {
+   "about": "Условие входа в EA для короткой позиции",
+   "quote": "else if (active_gap.direction == -1 && prev_high >= active_gap.bottom && prev_close <= active_gap.top)"
+  },
+  {
+   "about": "Гарантия расчёта по закрытым барам",
+   "quote": "To prevent price repainting, our engine enforces a closed-bar evaluation contract. Calculations evaluate only fully closed candlesticks with a minimum shift offset of 1."
+  }
+ ],
+ "author_oos_metrics": "В статье не приведены метрики вне выборки; описаны только функциональные тесты и базовый запуск в Strategy Tester как архитектурная проверка.",
+ "summary": "Статья описывает детерминированное торговое правило на основе Fair Value Gap: вход в длинную позицию при обнаружении бычьего FVG и подтверждённом откате к его верхней границе, вход в короткую — при медвежьем FVG и откате к нижней границе. Все условия строго формулируются через цены закрытых свечей, включая фильтр по среднему истинному диапазону и два режима аннулирования зоны. Статья не содержит фатальных пороков: нет заглядывания вперёд, все расчёты воспроизводимы по историческим OHLC, мартингейл и сетка отсутствуют."
+}

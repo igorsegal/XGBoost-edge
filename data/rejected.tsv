@@ -123,3 +123,6 @@ https://www.mql5.com/en/articles/23440	no_test_results	Measuring What Matters (P
 https://www.mql5.com/en/articles/18527	no_test_results	Neural Networks in Trading: An Intelligent Forecast Pipeline (Sparse Mixture of Experts)	len=45000 edge=36 proof=0 test=0 grid=0
 https://www.mql5.com/en/articles/20185	no_trading_logic	Quick Integration of a Large Language Model into MetaTrader 5 (Part I): Building the Model	len=3526 edge=3 proof=0 test=0 grid=0
 https://www.mql5.com/en/articles/23544	title:panel	Price Action Analysis Toolkit Development (Part 77): Building a Searchable Indicator Panel for MetaTrader 5	len=45000 edge=267 proof=0 test=1 grid=0
+https://www.mql5.com/en/articles/23527	title:http	Streaming MetaTrader 5 Trade Events to a Local HTTP Server Using WinINet in MQL5	len=45000 edge=32 proof=11 test=0 grid=0
+https://www.mql5.com/en/articles/20018	martingale_grid	Mathematical Models in Grid Strategies	len=3062 edge=20 proof=7 test=2 grid=6
+https://www.mql5.com/en/articles/19861	no_trading_logic	Artificial Coronary Circulation Algorithm (ACCS)	len=44166 edge=4 proof=4 test=23 grid=0

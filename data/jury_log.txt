@@ -327,3 +327,17 @@
 2026-11-30 10:07:22 [JURY] REJECT: Building a Position Sizing Engine in MQL5 with Multiple Risk Models
 2026-11-30 10:08:04 [JURY] REJECT: From Novice to Expert: Weekend Gap Size Effect Research Using MQL5 and Python
 2026-11-30 10:08:10 [JURY] обработано: 10
+2026-12-01 04:00:22 [JURY] в очереди: 12
+2026-12-01 04:01:05 [JURY] REJECT: Neural Networks in Trading: Effective Feature Extraction for Accurate Classification (Final Part)
+2026-12-01 04:01:39 [JURY] REJECT: Neural Networks in Trading: A Cross-Domain Time Series Forecasting Framework (TimeFound)
+2026-12-01 04:02:24 [JURY] REJECT: Neural Networks in Trading: A Cross-Domain Time Series Forecasting Framework (Conclusion)
+2026-12-01 04:02:55 [JURY] REJECT: Neural Networks in Trading: An Intelligent Forecast Pipeline (Time-MoE)
+2026-12-01 04:03:30 [JURY] REJECT: Crystal Structure Algorithm (CryStAl)
+2026-12-01 04:04:11 [JURY] REJECT: A Team of AI Agents with Profit-Based Rotation: The Evolution of a Living Trading System in MQL5
+2026-12-01 04:04:57 [JURY] REJECT: A Reinforcement Learning System for Algorithmic Trading in MQL5
+2026-12-01 04:05:32 [JURY] REJECT: Hierarchical Risk Parity: A Robust Portfolio Allocator and Expert Advisor
+2026-12-01 04:06:15 [JURY] REJECT: Automating Trading Strategies in MQL5 (Part 51): The Bread and Butter Judas Swing Model with Premium and Discount
+2026-12-01 04:07:03 [JURY] PASS [Strategy]: Building a Modular Fair Value Gap (FVG) Detection Engine in MQL5
+2026-12-01 04:07:49 [JURY] REJECT: Building a Divergence System (Part III): The Adaptive SuperTrend EA
+2026-12-01 04:08:45 [JURY] PASS [Strategy]: Path Signatures for Lead-Lag Detection
+2026-12-01 04:08:51 [JURY] обработано: 12
