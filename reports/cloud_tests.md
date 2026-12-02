@@ -1,6 +1,6 @@
 # Облачная сборка и тесты
 
-Запуск: 2026-12-02 04:57 UTC, версия программ: e50a69c.
+Запуск: 2026-12-02 05:10 UTC, версия программ: 3d014d1.
 Экзамен (с 2025 года) в облаке не открывается.
 
 ## База: сверка с локальной
@@ -60,9 +60,13 @@
 | Продолжение в Нью-Йорк, GBPUSD | пройдена |
 | Продолжение в Нью-Йорк, USDJPY | пройдена |
 | Охота за стопами, EURUSD | пройдена |
+| Охота за стопами 2, EURUSD | пройдена |
 | Охота за стопами, GBPUSD | пройдена |
+| Охота за стопами 2, GBPUSD | пройдена |
 | Охота за стопами, USDJPY | пройдена |
+| Охота за стопами 2, USDJPY | пройдена |
 | Охота за стопами, AUDUSD | пройдена |
+| Охота за стопами 2, AUDUSD | пройдена |
 
 ## Тесты, разработка 2020–2024
 
@@ -98,6 +102,10 @@
 | savgol_EURUSD_H1 | SAVGOL_01 | 1012 | -1900.1 | 0.846 | FAIL | совпал |
 | savgol_GBPUSD_M15 | SAVGOL_01 | 4227 | -11592.0 | 0.657 | FAIL | совпал |
 | savgol_XAUUSD_M5 | SAVGOL_01 | 12002 | -550423.1 | 0.628 | FAIL | совпал |
+| stophunt2_AUDUSD_M15 | STOPHUNT_02 | 336 | -44.1 | 0.982 | FAIL | локального результата нет |
+| stophunt2_EURUSD_M15 | STOPHUNT_02 | 374 | -207.4 | 0.922 | FAIL | локального результата нет |
+| stophunt2_GBPUSD_M15 | STOPHUNT_02 | 334 | -602.3 | 0.808 | FAIL | локального результата нет |
+| stophunt2_USDJPY_M15 | STOPHUNT_02 | 246 | -466.0 | 0.77 | FAIL | локального результата нет |
 | stophunt_AUDUSD_M15 | STOPHUNT_01 | 4 | 122.0 | 5.403 | FAIL | локального результата нет |
 | stophunt_EURUSD_M15 | STOPHUNT_01 | 8 | -59.2 | 0.371 | FAIL | локального результата нет |
 | stophunt_GBPUSD_M15 | STOPHUNT_01 | 10 | 57.1 | 1.382 | FAIL | локального результата нет |
@@ -119,6 +127,10 @@
 - savgol_EURUSD_H1: entries 1012, exit_stop 71, exit_target 21, exit_signal 920
 - savgol_GBPUSD_M15: entries 4227, exit_stop 78, exit_target 28, exit_signal 4121
 - savgol_XAUUSD_M5: entries 12002, exit_stop 659, exit_target 361, exit_signal 10982
+- stophunt2_AUDUSD_M15: sweeps 1822, true_breakouts 617, too_deep 6, too_shallow 862, returns 337, rej_busy 1, rej_gap 0, rej_risk 0, entries 336, exit_stop 212, exit_target 93, exit_time 31, exit_end 0
+- stophunt2_EURUSD_M15: sweeps 1708, true_breakouts 510, too_deep 11, too_shallow 810, returns 377, rej_busy 3, rej_gap 0, rej_risk 0, entries 374, exit_stop 222, exit_target 119, exit_time 33, exit_end 0
+- stophunt2_GBPUSD_M15: sweeps 1139, true_breakouts 321, too_deep 12, too_shallow 469, returns 337, rej_busy 3, rej_gap 0, rej_risk 0, entries 334, exit_stop 219, exit_target 86, exit_time 29, exit_end 0
+- stophunt2_USDJPY_M15: sweeps 1247, true_breakouts 433, too_deep 5, too_shallow 561, returns 248, rej_busy 1, rej_gap 1, rej_risk 0, entries 246, exit_stop 161, exit_target 74, exit_time 11, exit_end 0
 - stophunt_AUDUSD_M15: sweeps 1822, true_breakouts 617, too_deep 6, too_shallow 1195, returns 4, rej_busy 0, rej_gap 0, rej_risk 0, entries 4, exit_stop 0, exit_target 1, exit_time 3, exit_end 0
 - stophunt_EURUSD_M15: sweeps 1708, true_breakouts 510, too_deep 11, too_shallow 1179, returns 8, rej_busy 0, rej_gap 0, rej_risk 0, entries 8, exit_stop 2, exit_target 0, exit_time 6, exit_end 0
 - stophunt_GBPUSD_M15: sweeps 1139, true_breakouts 321, too_deep 12, too_shallow 796, returns 10, rej_busy 0, rej_gap 0, rej_risk 0, entries 10, exit_stop 4, exit_target 1, exit_time 5, exit_end 0
