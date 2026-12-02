@@ -1,0 +1,29 @@
+name: Dukascopy probe
+# Вручную: пробная загрузка недели тиков одного инструмента с Dukascopy.
+on:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        default: 'GBPJPY'
+      monday:
+        default: '2024-03-04'
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Probe
+        run: python tools/dukascopy_probe.py "${{ inputs.symbol }}" "${{ inputs.monday }}" "reports/probe_${{ inputs.symbol }}.md"
+      - name: Commit report
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add reports/probe_${{ inputs.symbol }}.md
+          git commit -m "Dukascopy probe ${{ inputs.symbol }} [skip ci]" || exit 0
+          git pull --rebase origin main
+          git push
