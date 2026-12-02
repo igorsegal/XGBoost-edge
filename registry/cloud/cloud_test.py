@@ -75,6 +75,7 @@ def run_tests(base, lines):
     lines += ["", "## Тесты, разработка 2020–2024", "",
               "| Тест | Правило | Сделок | Пунктов | Профит-фактор | Критерии | Сверка с локальным |",
               "|---|---|---|---|---|---|---|"]
+    funnels = []
     for cfg_path in sorted((REG / "configs").glob("*.json")):
         cfg = json.loads(cfg_path.read_text(encoding="utf-8-sig"))
         name = cfg["test_name"]
@@ -102,7 +103,11 @@ def run_tests(base, lines):
             s = rule["segments"][0]
             lines.append(f"| {name} | {rule['id']} | {s['trades']} | {s['net_pips']} | {s['profit_factor']} "
                          f"| {rule['verdict']} | {match} |")
+            if rule.get("funnel"):
+                funnels.append(f"- {name}: " + ", ".join(f"{k} {v}" for k, v in rule["funnel"].items()))
     lines.append("")
+    if funnels:
+        lines += ["### Воронка отбора сигналов (разработка)", ""] + funnels + [""]
     return bad
 
 
