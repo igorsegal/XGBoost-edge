@@ -3902,7 +3902,7 @@
     "year": 2018,
     "spec_file": "registry/specs/STOPHUNT_01.md"
    },
-   "status": "implemented_untested",
+   "status": "tested_fail",
    "enabled_by_default": false,
    "direction": "both",
    "timeframes": [
@@ -4018,9 +4018,92 @@
     "lookahead": "ok",
     "duplicate_of": null,
     "constitution_ok": true,
-    "notes": []
+    "notes": [
+     "Облачный прогон 2026-12-02: 4-10 сделок на пару за 4,5 года при требовании не меньше 100; вердикт по критериям - не прошло из-за малого числа сделок, не из-за убытка."
+    ]
    },
-   "results": []
+   "results": [
+    {
+     "date": "2026-12-02",
+     "test": "stophunt_AUDUSD_M15",
+     "mode": "dev",
+     "role": "primary",
+     "pair": "AUDUSD",
+     "timeframe": "M15",
+     "scheme": "6+2",
+     "overrides": "",
+     "dev": {
+      "segment": "dev",
+      "from": "2020-07-01",
+      "to": "2024-12-31",
+      "trades": 4,
+      "net_pips": 122.0,
+      "profit_factor": 5.403
+     },
+     "verdict": "FAIL",
+     "tester": "tester 2.0 (облако)"
+    },
+    {
+     "date": "2026-12-02",
+     "test": "stophunt_EURUSD_M15",
+     "mode": "dev",
+     "role": "primary",
+     "pair": "EURUSD",
+     "timeframe": "M15",
+     "scheme": "6+2",
+     "overrides": "",
+     "dev": {
+      "segment": "dev",
+      "from": "2020-07-01",
+      "to": "2024-12-31",
+      "trades": 8,
+      "net_pips": -59.2,
+      "profit_factor": 0.371
+     },
+     "verdict": "FAIL",
+     "tester": "tester 2.0 (облако)"
+    },
+    {
+     "date": "2026-12-02",
+     "test": "stophunt_GBPUSD_M15",
+     "mode": "dev",
+     "role": "primary",
+     "pair": "GBPUSD",
+     "timeframe": "M15",
+     "scheme": "6+2",
+     "overrides": "",
+     "dev": {
+      "segment": "dev",
+      "from": "2020-07-01",
+      "to": "2024-12-31",
+      "trades": 10,
+      "net_pips": 57.1,
+      "profit_factor": 1.382
+     },
+     "verdict": "FAIL",
+     "tester": "tester 2.0 (облако)"
+    },
+    {
+     "date": "2026-12-02",
+     "test": "stophunt_USDJPY_M15",
+     "mode": "dev",
+     "role": "primary",
+     "pair": "USDJPY",
+     "timeframe": "M15",
+     "scheme": "6+2",
+     "overrides": "",
+     "dev": {
+      "segment": "dev",
+      "from": "2020-07-01",
+      "to": "2024-12-31",
+      "trades": 6,
+      "net_pips": 59.4,
+      "profit_factor": 1.735
+     },
+     "verdict": "FAIL",
+     "tester": "tester 2.0 (облако)"
+    }
+   ]
   }
  ]
 }
