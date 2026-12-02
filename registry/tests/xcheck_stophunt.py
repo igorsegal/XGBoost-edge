@@ -9,9 +9,10 @@ cfg = json.load(open(cfg_path, encoding='utf-8-sig'))
 if len(sys.argv) > 3: cfg['data']['bars_dir'] = sys.argv[3]
 here = os.path.dirname(os.path.abspath(__file__))
 reg = json.load(open(os.path.join(here, '..', 'rules_registry.json'), encoding='utf-8-sig'))
-rule = next(r for r in reg['rules'] if r['id'] == 'STOPHUNT_01')
+RID = next(iter(cfg['rules']))
+rule = next(r for r in reg['rules'] if r['id'] == RID)
 P = {k: v['default'] for k, v in rule['params'].items()}
-P.update(cfg['rules']['STOPHUNT_01'].get('params', {}))
+P.update(cfg['rules'][RID].get('params', {}))
 pair, bdir = cfg['data']['pair'], cfg['data']['bars_dir']
 
 with tempfile.TemporaryDirectory(dir=here) as tmp:      # папка проекта: путь без нелатинских букв
