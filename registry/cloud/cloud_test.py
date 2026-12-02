@@ -65,6 +65,9 @@ def run_tests(base, lines):
         for pair in ("EURUSD", "GBPUSD", "USDJPY"):
             checks.append((f"{title}, {pair}", [sys.executable, f"tests/{script}", tester,
                                                 f"configs/{prefix}_{pair}_M5.json", base]))
+    for pair in ("EURUSD", "GBPUSD", "USDJPY", "AUDUSD"):
+        checks.append((f"Охота за стопами, {pair}", [sys.executable, "tests/xcheck_stophunt.py", tester,
+                                                    f"configs/stophunt_{pair}_M15.json", base]))
     for title, cmd in checks:
         code = run(cmd)
         bad += code != 0

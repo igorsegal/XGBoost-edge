@@ -3892,6 +3892,135 @@
      "tester": "tester 2.0"
     }
    ]
+  },
+  {
+   "id": "STOPHUNT_01",
+   "name": "Охота за стопами: вынос многократно тронутого уровня и возврат (книга М. Инглиша)",
+   "source": {
+    "type": "book",
+    "title": "Охота за стопами (Mark English, Stop Hunt Mastery), русский перевод",
+    "year": 2018,
+    "spec_file": "registry/specs/STOPHUNT_01.md"
+   },
+   "status": "implemented_untested",
+   "enabled_by_default": false,
+   "direction": "both",
+   "timeframes": [
+    "M15"
+   ],
+   "pairs": [
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY",
+    "AUDUSD"
+   ],
+   "entry_long": "вынос поддержки (3+ касаний за 96 свечей) на 20-50 пунктов и закрытие обратно над уровнем не позже 3-й свечи; вход по открытию следующей",
+   "entry_short": "зеркально: вынос сопротивления и возврат под уровень",
+   "exit_rule": "цель 2 x расстояние до стопа; выход по времени через 48 свечей",
+   "stop_rule": "за экстремум выноса + спред + 0,15 x ATR(14)",
+   "description": "Полный текст правил и допущений: registry/specs/STOPHUNT_01.md",
+   "params": {
+    "lookback_bars": {
+     "type": "int",
+     "default": 96,
+     "min": 10,
+     "max": 1000,
+     "note": "окно уровня, свечи"
+    },
+    "touch_tol_pips": {
+     "type": "float",
+     "default": 3,
+     "min": 0,
+     "max": 100,
+     "note": "допуск касания, пункты (1 пункт = 10 минимальных шагов цены)"
+    },
+    "min_touches": {
+     "type": "int",
+     "default": 3,
+     "min": 1,
+     "max": 50,
+     "note": "касаний уровня не меньше"
+    },
+    "touch_gap_bars": {
+     "type": "int",
+     "default": 4,
+     "min": 1,
+     "max": 100,
+     "note": "между засчитанными касаниями не меньше свечей"
+    },
+    "min_depth_pips": {
+     "type": "float",
+     "default": 20,
+     "min": 0,
+     "max": 1000,
+     "note": "глубина выноса не меньше, пункты"
+    },
+    "max_depth_pips": {
+     "type": "float",
+     "default": 50,
+     "min": 1,
+     "max": 1000,
+     "note": "глубже - истинный пробой, пункты"
+    },
+    "max_return_bars": {
+     "type": "int",
+     "default": 3,
+     "min": 1,
+     "max": 50,
+     "note": "возврат не позже этой свечи выноса"
+    },
+    "atr_period": {
+     "type": "int",
+     "default": 14,
+     "min": 2,
+     "max": 100,
+     "note": "период ATR"
+    },
+    "sl_buffer_atr": {
+     "type": "float",
+     "default": 0.15,
+     "min": 0,
+     "max": 5,
+     "note": "запас стопа в ATR"
+    },
+    "rr": {
+     "type": "float",
+     "default": 2.0,
+     "min": 0.1,
+     "max": 20,
+     "note": "цель в расстояниях до стопа"
+    },
+    "max_bars": {
+     "type": "int",
+     "default": 48,
+     "min": 1,
+     "max": 1000,
+     "note": "выход по времени, свечи"
+    },
+    "max_entry_gap_min": {
+     "type": "int",
+     "default": 30,
+     "min": 0,
+     "max": 1440,
+     "note": "вход не позже этого числа минут после возвратной свечи"
+    }
+   },
+   "assumptions": [
+    "Книга даёт только картинки и числа выноса 22-25 (до 50) пунктов; уровень, касания, цель и стоп - допущения, записанные до прогона.",
+    "Записано в registry/specs/STOPHUNT_01.md до первого прогона (2026-12-02)."
+   ],
+   "implementation": {
+    "language": "cpp",
+    "kind": "strategy",
+    "file": "tester/rules/stophunt.h"
+   },
+   "audit": {
+    "lookahead": "ok",
+    "duplicate_of": null,
+    "constitution_ok": true,
+    "notes": []
+   },
+   "results": []
   }
  ]
 }

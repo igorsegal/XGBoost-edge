@@ -12,6 +12,7 @@
 #include "rules/classic_trace.h"
 #include "rules/ny_continuation.h"
 #include "rules/tokyo_break.h"
+#include "rules/stophunt.h"
 #include "rules/savgol.h"
 #include "rules/iso_pnn.h"
 #include <cstdio>
@@ -166,7 +167,7 @@ static int dump_indicator(int argc, char** argv) {
 
 // ---- стратегии со своими выходами ----
 struct Strat { std::vector<LtTrade> trades; std::vector<int> sigs, lim; std::string fjson, ftext; };
-static bool has_strategy(const std::string& id) { return id == "LONDON_TRAP_01" || id == "CLASSIC_TRACE_01" || id == "NY_CONTINUATION_01" || id == "TOKYO_BREAK_01" || id == "SAVGOL_01"; }
+static bool has_strategy(const std::string& id) { return id == "LONDON_TRAP_01" || id == "CLASSIC_TRACE_01" || id == "NY_CONTINUATION_01" || id == "TOKYO_BREAK_01" || id == "SAVGOL_01" || id == "STOPHUNT_01"; }
 static std::string funnel_str(std::initializer_list<std::pair<const char*, long>> v, bool json) {
     std::string r; for (const auto& kv : v) { if (!r.empty()) r += json ? "," : ", "; r += json ? "\"" + std::string(kv.first) + "\":" + std::to_string(kv.second) : std::string(kv.first) + " " + std::to_string(kv.second); }
     return json ? "{" + r + "}" : r;
@@ -185,8 +186,8 @@ static Strat run_strategy(const std::string& id, const Params& P, const Bars& m,
         auto text = [&](bool json) { return funnel_str({{"days", f.days}, {"days_bias", f.bias}, {"days_impulse", f.impulse}, {"days_pullback", f.pullback}, {"days_too_deep", f.too_deep}, {"signals", f.signals},
             {"rej_spread", f.rej_spread}, {"rej_busy", f.rej_busy}, {"rej_losses", f.rej_losses}, {"rej_gap", f.rej_gap}, {"rej_target", f.rej_target}, {"rej_rr", f.rej_rr}, {"entries", f.entries}}, json); };
         s.fjson = text(true); s.ftext = text(false);
-    } else if (id == "TOKYO_BREAK_01" || id == "SAVGOL_01") {
-        OwnResult r = id == "SAVGOL_01" ? sg_run(P, m, start, comm, by_price) : tk_run(P, m, start, comm, by_price);
+    } else if (id == "TOKYO_BREAK_01" || id == "SAVGOL_01" || id == "STOPHUNT_01") {
+        OwnResult r = id == "SAVGOL_01" ? sg_run(P, m, start, comm, by_price) : id == "STOPHUNT_01" ? sh_run(P, m, start, comm, by_price) : tk_run(P, m, start, comm, by_price);
         s.trades = r.trades; s.sigs = r.sigs; s.lim.assign(r.trades.size(), 0);
         for (const auto& kv : r.f) { const std::string c = s.ftext.empty() ? "" : ", "; s.ftext += c + kv.first + " " + std::to_string(kv.second); s.fjson += (s.fjson.empty() ? "{" : ",") + std::string("\"") + kv.first + "\":" + std::to_string(kv.second); }
         s.fjson += "}";
