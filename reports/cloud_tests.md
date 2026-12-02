@@ -1,6 +1,6 @@
 # Облачная сборка и тесты
 
-Запуск: 2026-12-02 03:58 UTC, версия программ: 49ed8c0.
+Запуск: 2026-12-02 04:57 UTC, версия программ: e50a69c.
 Экзамен (с 2025 года) в облаке не открывается.
 
 ## База: сверка с локальной
@@ -104,6 +104,27 @@
 | stophunt_USDJPY_M15 | STOPHUNT_01 | 6 | 59.4 | 1.735 | FAIL | локального результата нет |
 | tokyo_break_EURUSD_M15 | TOKYO_BREAK_01 | 164 | -73.1 | 0.941 | FAIL | совпал |
 | tokyo_break_GBPUSD_M15 | TOKYO_BREAK_01 | 141 | 80.6 | 1.063 | FAIL | совпал |
+
+### Воронка отбора сигналов (разработка)
+
+- classic_trace_EURUSD_M5_wf: breakouts 4935, true_moves 1531, returns 2280, rej_spread 5, rej_busy 563, rej_losses 419, landmark 119, rej_gap 0, rej_target 176, rej_rr 26, limit_placed 993, limit_dropped 143, entries_market 98, entries_limit 850
+- classic_trace_GBPUSD_M5_wf: breakouts 5278, true_moves 1589, returns 2424, rej_spread 7, rej_busy 524, rej_losses 407, landmark 165, rej_gap 0, rej_target 291, rej_rr 48, limit_placed 1019, limit_dropped 190, entries_market 128, entries_limit 829
+- classic_trace_USDJPY_M5_wf: breakouts 5715, true_moves 1793, returns 2658, rej_spread 12, rej_busy 748, rej_losses 386, landmark 120, rej_gap 0, rej_target 372, rej_rr 19, limit_placed 1033, limit_dropped 175, entries_market 88, entries_limit 858
+- london_trap_EURUSD_M5_wf: days 1173, days_bias 844, days_asia_ok 954, days_ready 710, days_swept 412, true_moves 305, returns 466, rej_spread 4, rej_busy 98, rej_gap 0, rej_losses 10, rej_rr 129, entries 225
+- london_trap_GBPUSD_M5_wf: days 1172, days_bias 847, days_asia_ok 933, days_ready 678, days_swept 382, true_moves 300, returns 444, rej_spread 7, rej_busy 93, rej_gap 0, rej_losses 8, rej_rr 134, entries 202
+- london_trap_USDJPY_M5_wf: days 1173, days_bias 865, days_asia_ok 639, days_ready 495, days_swept 205, true_moves 155, returns 197, rej_spread 2, rej_busy 70, rej_gap 0, rej_losses 2, rej_rr 16, entries 107
+- ny_continuation_EURUSD_M5_wf: days 1170, days_bias 705, days_impulse 496, days_pullback 137, days_too_deep 253, signals 53, rej_spread 0, rej_busy 1, rej_losses 0, rej_gap 0, rej_target 8, rej_rr 18, entries 26
+- ny_continuation_GBPUSD_M5_wf: days 1170, days_bias 762, days_impulse 526, days_pullback 146, days_too_deep 251, signals 69, rej_spread 0, rej_busy 7, rej_losses 0, rej_gap 0, rej_target 4, rej_rr 23, entries 35
+- ny_continuation_USDJPY_M5_wf: days 1169, days_bias 846, days_impulse 566, days_pullback 152, days_too_deep 247, signals 64, rej_spread 0, rej_busy 0, rej_losses 0, rej_gap 0, rej_target 12, rej_rr 28, entries 24
+- savgol_EURUSD_H1: entries 1012, exit_stop 71, exit_target 21, exit_signal 920
+- savgol_GBPUSD_M15: entries 4227, exit_stop 78, exit_target 28, exit_signal 4121
+- savgol_XAUUSD_M5: entries 12002, exit_stop 659, exit_target 361, exit_signal 10982
+- stophunt_AUDUSD_M15: sweeps 1822, true_breakouts 617, too_deep 6, too_shallow 1195, returns 4, rej_busy 0, rej_gap 0, rej_risk 0, entries 4, exit_stop 0, exit_target 1, exit_time 3, exit_end 0
+- stophunt_EURUSD_M15: sweeps 1708, true_breakouts 510, too_deep 11, too_shallow 1179, returns 8, rej_busy 0, rej_gap 0, rej_risk 0, entries 8, exit_stop 2, exit_target 0, exit_time 6, exit_end 0
+- stophunt_GBPUSD_M15: sweeps 1139, true_breakouts 321, too_deep 12, too_shallow 796, returns 10, rej_busy 0, rej_gap 0, rej_risk 0, entries 10, exit_stop 4, exit_target 1, exit_time 5, exit_end 0
+- stophunt_USDJPY_M15: sweeps 1247, true_breakouts 433, too_deep 5, too_shallow 803, returns 6, rej_busy 0, rej_gap 0, rej_risk 0, entries 6, exit_stop 3, exit_target 1, exit_time 2, exit_end 0
+- tokyo_break_EURUSD_M15: ranges 1173, breakouts 1474, rej_location 1018, rej_body 292, rej_stop_passed 0, rej_target_reached 0, entries 164
+- tokyo_break_GBPUSD_M15: ranges 1173, breakouts 1500, rej_location 1045, rej_body 314, rej_stop_passed 0, rej_target_reached 0, entries 141
 
 ## XGBoost (XGB_WF_01), разработка 2020–2024
 
