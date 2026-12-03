@@ -391,3 +391,14 @@
 2026-12-03 13:32:09 [JURY] REJECT: MQL5 Bootstrap (II): Essential Validators for Robust Trading Systems
 2026-12-03 13:32:32 [JURY] REJECT: Low-Frequency Quantitative Strategies in MetaTrader 5 (Part 4): A Volatility-Adjusted Momentum-Based Intraday System
 2026-12-03 13:32:38 [JURY] обработано: 11
+2026-12-03 17:46:54 [JURY] в очереди: 8
+2026-12-03 17:47:20 [JURY] REJECT: Developing a Neural Network Trading Robot Based on Mamba with Selective State Space Models
+2026-12-03 17:48:03 [JURY] PASS [Strategy]: Meta-Labeling the Classics (Part 2): Filtering and Sizing ADX Trades
+2026-12-03 17:48:30 [JURY] REJECT: Feature Engineering for ML (Part 7): Entropy Features in Python
+2026-12-03 17:48:56 [JURY] REJECT: MetaTrader 5 Machine Learning Blueprint (Part 18): Sequential Bootstrap, Corrected — Clone, Class Erasure, and the Comparison Toolkit
+2026-12-03 17:49:24 [JURY] REJECT: Designing a Strategy State Machine in MQL5: Replacing Nested If-Else Logic with Formal States
+2026-12-03 17:49:51 [JURY] REJECT: Engineering Trading Discipline into Code (Part 8): Building a Setup Confirmation and Trade Authorization Layer in MQL5
+2026-12-03 17:50:27 [JURY] битый JSON от роли prosecutor, повторяю один раз
+2026-12-03 17:50:52 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 98): Using an Unscented Kalman Filter and a Capsule Network in a Custom Signal Class
+2026-12-03 17:51:25 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 99): Using a KD-Tree and an Echo State Network in a Custom Money Management Class
+2026-12-03 17:51:31 [JURY] обработано: 8

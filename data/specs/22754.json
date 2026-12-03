@@ -1,0 +1,63 @@
+{
+ "url": "https://www.mql5.com/en/articles/22754",
+ "title": "Meta-Labeling the Classics (Part 2): Filtering and Sizing ADX Trades",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Entry is triggered on a closed H1 bar when: (1) +DI14 crosses above -DI14 (long) or -DI14 crosses above +DI14 (short), detected via shift(1) comparison; (2) ADXR at the same bar ≥ adxr_threshold; (3) |+DI14 − -DI14| at the same bar ≥ min_di_separation. The DI crossover logic uses Wilder’s exact smoothing (accumulation recurrence, not EMA), and ADXR is computed as (ADX[t] + ADX[t−14]) / 2. All inputs are from fully closed bars; no future data is used. The gate parameters (adxr_threshold, di_period, min_di_separation) are optimized via Bayesian HPO to maximize signal precision on a time-ordered hold-out validation window — but the *rule itself* is deterministic once parameters are fixed. Direction is unambiguous from the crossover condition.",
+ "entry_long": "+DI14 crosses above -DI14 AND ADXR ≥ adxr_threshold AND |+DI14 − -DI14| ≥ min_di_separation",
+ "entry_short": "-DI14 crosses above +DI14 AND ADXR ≥ adxr_threshold AND |+DI14 − -DI14| ≥ min_di_separation",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "",
+ "parameters": {
+  "adxr_threshold": "оптимизируется Optuna в диапазоне [15.0, 50.0], значение не указано в тексте",
+  "di_period": "оптимизируется Optuna в диапазоне [7, 28], значение не указано в тексте",
+  "min_di_separation": "оптимизируется Optuna в диапазоне [0.0, 15.0], значение не указано в тексте"
+ },
+ "timeframes": [
+  "H1"
+ ],
+ "forex_pairs": [
+  "EURUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все вычисления ADX, ADXR, DI и кроссоверов основаны только на закрытых барах с использованием shift(1) и рекуррентных формул Уайлдера — перерисовки и заглядывания вперёд нет."
+  },
+  "higher_tf": {
+   "status": "нет",
+   "note": "Статья не использует данные старшего таймфрейма."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "В расчётах не используется tick volume — только OHLC и время."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Условие входа long: +DI14 пересекает -DI14 сверху при выполнении фильтров",
+   "quote": "Long: +DI14 crosses above -DI14 while gate conditions are met."
+  },
+  {
+   "about": "Условие входа short: -DI14 пересекает +DI14 сверху при выполнении фильтров",
+   "quote": "Short: -DI14 crosses above +DI14 while gate conditions are met."
+  },
+  {
+   "about": "Кроссовер определяется строго по закрытым барам через сравнение с предыдущим значением",
+   "quote": "long_cross  = (pdi > mdi) & (pdi.shift(1) <= mdi.shift(1))"
+  },
+  {
+   "about": "ADXR вычисляется как среднее ADX[t] и ADX[t−14], оба значения — по закрытым барам",
+   "quote": "ADXR = (ADX today + ADX 14 days ago) / 2"
+  },
+  {
+   "about": "Все вычисления ADX-системы используют только прошлые закрытые бары без будущих данных",
+   "quote": "Wilder's smoothing recurrence for period p: S_t = S_{t-1} - S_{t-1} / p + r_t where the first value S_p = sum(r[1] ... r[p]). Applied independently to +DM, -DM, and TR."
+  }
+ ],
+ "author_oos_metrics": "Track 3: 29 сигналов, win rate 51.7%, avg P&L/trade −0.4 pips, max drawdown −44 pips (36-месяцев OOS, EURUSD H1)",
+ "summary": "Статья описывает детерминированное торговое правило входа на основе DI-кроссовера с трёхпараметрическим фильтром (ADX threshold, DI lookback, DI separation), вычисленным строго по закрытым H1-барам EURUSD. Правило полностью воспроизводимо: все формулы, включая рекуррентное сглаживание Уайлдера и ADXR, приведены точно и не требуют будущих данных. Выход и стоп не описаны, но это не является основанием для отказа."
+}

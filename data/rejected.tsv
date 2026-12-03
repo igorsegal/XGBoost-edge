@@ -146,3 +146,10 @@ https://www.mql5.com/en/articles/18116	no_test_results	Neural Networks in Tradin
 https://www.mql5.com/en/articles/23159	martingale_grid	Feature Engineering for ML (Part 10): Structural Break Tests in MQL5	len=30386 edge=56 proof=1 test=23 grid=4
 https://www.mql5.com/en/articles/23158	martingale_grid	Feature Engineering for ML (Part 9): Structural Break Tests in Python	len=26128 edge=85 proof=3 test=50 grid=5
 https://www.mql5.com/en/articles/22927	no_test_results	Creating an EMA Crossover Forward Simulation (Culmination): Interactive Synthetic Candles	len=43825 edge=136 proof=1 test=3 grid=0
+https://www.mql5.com/en/articles/23077	no_test_results	Feature Engineering for ML (Part 8): Entropy Features in MQL5	len=27770 edge=76 proof=1 test=2 grid=0
+https://www.mql5.com/en/articles/23156	title:database	Persistent Key-Value Store in MQL5: Using Flat Files as a Lightweight Database for EA State	len=45000 edge=33 proof=2 test=3 grid=0
+https://www.mql5.com/en/articles/18918	martingale_grid	Risk Manager for Trading Robots (Part I): Risk Control Include File for Expert Advisors	len=16036 edge=15 proof=54 test=13 grid=5
+https://www.mql5.com/en/articles/22955	no_test_results	Lazy-Loading Indicator Handles in MQL5: A Resource Manager Pattern for Multi-Timeframe EAs	len=35707 edge=131 proof=1 test=0 grid=0
+https://www.mql5.com/en/articles/22990	no_test_results	Building an Object-Oriented Session VWAP Engine in MQL5	len=4185 edge=17 proof=0 test=3 grid=0
+https://www.mql5.com/en/articles/22977	no_trading_logic	MQL5 Trading Tools (Part 38): Adding a Tabbed Settings Window for Editing Object Properties	len=45000 edge=6 proof=0 test=21 grid=0
+https://www.mql5.com/en/articles/18958	no_trading_logic	Artificial Atom Algorithm (A3)	len=37543 edge=5 proof=4 test=18 grid=0
