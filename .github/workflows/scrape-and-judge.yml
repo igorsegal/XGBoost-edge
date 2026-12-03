@@ -53,6 +53,11 @@ jobs:
           JURY_LIMIT: ${{ github.event.inputs.jury_limit || '20' }}
           PYTHONUTF8: '1'
         run: python -u -m src.main
+      - name: Rebuild ideas journal
+        if: always()
+        env:
+          PYTHONUTF8: '1'
+        run: python tools/build_journal.py
       - name: Commit data
         if: always()
         run: |
