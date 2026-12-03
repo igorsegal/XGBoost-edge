@@ -137,3 +137,7 @@ https://www.mql5.com/en/articles/23352	title:panel	Price Action Analysis Toolkit
 https://www.mql5.com/en/articles/23388	no_trading_logic	A Symbol Metadata and Trading Hours Cache in MQL5: Eliminating Redundant SymbolInfo Calls in Multi-Symbol EAs	len=45000 edge=7 proof=18 test=8 grid=0
 https://www.mql5.com/en/articles/23327	no_trading_logic	Broker Reality Check (Part 1): Why Your EA Works on a Demo and Breaks on a Client's Broker	len=21365 edge=4 proof=9 test=4 grid=0
 https://www.mql5.com/en/articles/23410	no_trading_logic	Mapping Dealer Gamma Exposure (GEX) in MetaTrader 5: Walls, the Zero-Gamma Flip, and a Chart Overlay	len=4606 edge=0 proof=3 test=4 grid=0
+https://www.mql5.com/en/articles/23322	no_test_results	Exponentially Weighted Covariance Matrix in MQL5: Building an Adaptive Correlation Monitor for Multi-Symbol EAs	len=45000 edge=80 proof=1 test=3 grid=0
+https://www.mql5.com/en/articles/23120	title:canvas	MQL5 Trading Tools (Part 40): Adding SQLite Persistence and Per-Timeframe Visibility to the Canvas Drawing Layer	len=45000 edge=6 proof=0 test=1 grid=0
+https://www.mql5.com/en/articles/23314	no_test_results	Measuring What Matters (Part 2): Building the Covariance Matrix: Eigenvalue Decomposition and Risk Factor Analysis in MQL5	len=33878 edge=12 proof=0 test=4 grid=0
+https://www.mql5.com/en/articles/23320	title:files	Strategy Configuration via External JSON Files in MQL5: Replacing Input Parameters with a Runtime Config Loader	len=45000 edge=57 proof=25 test=13 grid=0

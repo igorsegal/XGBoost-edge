@@ -364,3 +364,17 @@
 2026-12-03 07:26:06 [JURY] REJECT: How to Test and Customize Built-in MQL5 Programs: Custom BullishBearish MeetingLines Stoch Expert Advisor
 2026-12-03 07:26:46 [JURY] REJECT: Defining your Edge (Part 1): Using a Discrete Fourier Transform and a Spiking Neural Network in a Trading Robot
 2026-12-03 07:26:52 [JURY] обработано: 8
+2026-12-03 09:37:20 [JURY] в очереди: 11
+2026-12-03 09:37:44 [JURY] REJECT: Analyzing the Hourly Movement of Trading Symbols and Their Spreads in MetaTrader 5
+2026-12-03 09:38:15 [JURY] REJECT: Neural network trading EA based on PatchTST
+2026-12-03 09:38:46 [JURY] REJECT: N-BEATS Network-Based Forex EA
+2026-12-03 09:39:19 [JURY] REJECT: Trading Robot Based on a GPT Language Model
+2026-12-03 09:39:50 [JURY] REJECT: Beyond GARCH (Part VIII): The MMAR Library And Putting it to Work in an Expert Advisor
+2026-12-03 09:40:23 [JURY] битый JSON от роли prosecutor, повторяю один раз
+2026-12-03 09:40:46 [JURY] сбой на https://www.mql5.com/en/articles/23155: Unterminated string starting at: line 3 column 5 (char 21) - останется в очереди
+2026-12-03 09:41:08 [JURY] REJECT: Building a Divergence System (Part II): Adaptive SuperTrend Custom Indicator
+2026-12-03 09:41:44 [JURY] REJECT: Reimagining Classic Strategies (Part 22): Ensemble Mean Reverting Strategy
+2026-12-03 09:42:13 [JURY] REJECT: Encoding Candlestick Patterns (Part 4): Frequency Analysis for Double-Candlestick Structures
+2026-12-03 09:42:38 [JURY] REJECT: OrderSend retries and circuit breaker in MQL5
+2026-12-03 09:43:09 [JURY] REJECT: Building an Object-Oriented Order Block Engine in MQL5
+2026-12-03 09:43:15 [JURY] обработано: 10
