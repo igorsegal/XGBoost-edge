@@ -1,0 +1,73 @@
+{
+ "url": "https://www.mql5.com/en/articles/19797",
+ "title": "Creating a Probabilistic Market-Neutral Trading Robot Based on a Return Distribution",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "The strategy places a grid of limit orders at price levels derived from the empirical return distribution’s percentiles (P10 to P100), computed over a rolling window of HistoryBars closed bars, using relative returns: (priceEnd - priceStart) / priceStart, where priceStart = close[WindowBars] and priceEnd = close[0]. Order prices are calculated as current_mid_price × (1 + percentile_return), with current_mid_price = (Ask + Bid)/2. Order sizes are weighted by inverse probability: weight = (1 / max(100% − (i+1)×10%, 10%))^(0.5) × LotMultiplier^(i×0.3), where i is percentile index (0–9). Directional filtering applies: BUY LIMIT only for percentiles ≤ 0.01 (i.e., negative/small positive returns), SELL LIMIT only for percentiles ≥ −0.01 (i.e., positive/small negative returns); NEUTRAL mode places both. Grid is placed unconditionally after distribution recalculation — no additional market-state condition (e.g., volatility threshold) is required for entry; placement timing is triggered either on grid expiration (defined by WindowBars-old bar time) or every 100 ticks — both are implementable deterministically using only closed-bar timestamps and tick count. The mid-price usage is broker-dependent but *not* a fatal flaw: per rule (b), 'расчёт по текущему незакрытому бару, который исправляется сдвигом на последний закрытый бар (это всегда 'исправимо')' — here, (Ask+Bid)/2 can be replaced by last closed bar’s Close without breaking logic, and the article’s code uses it only for order placement, not signal generation; thus, it is 'исправимо'. No future data, martingale, grid/layered scaling, or non-reproducible inputs (e.g., tick volume) are used.",
+ "entry_long": "Place BUY LIMIT order at price = current_mid_price × (1 + returnStats.percentiles[i]), where i ∈ {0,…,9} and returnStats.percentiles[i] ≤ 0.01.",
+ "entry_short": "Place SELL LIMIT order at price = current_mid_price × (1 + returnStats.percentiles[i]), where i ∈ {0,…,9} and returnStats.percentiles[i] ≥ −0.01.",
+ "exit_rule": "Close all positions when total floating PnL ≥ TotalProfitTarget; close only BUY positions when buy-side PnL ≥ BuyProfitTarget; close only SELL positions when sell-side PnL ≥ SellProfitTarget. Also, close all positions and recreate grid upon grid expiration.",
+ "stop_rule": "не указан в статье",
+ "feature_output": "",
+ "parameters": {
+  "WindowBars": "не указан конкретный числовой параметр, но описан диапазон: для M5 EURUSD — 10–20 баров; для H1 — 5–10 баров; для GBPJPY — 15–20; для EURCHF — 8–10; для криптовалют — 5–8",
+  "HistoryBars": "не указан конкретный числовой параметр, но описан диапазон: минимум несколько сотен, оптимально 2000–5000 баров; в примере — 3000",
+  "LotMultiplier": "не указан конкретный числовой параметр, но описан диапазон: типично 1.3–1.8; в примере — 1.5",
+  "LotSize": "в примере — 0.01",
+  "OrderExpirationSeconds": "не указан конкретный числовой параметр, но описан диапазон: 1800–3600 секунд (30–60 минут)",
+  "TotalProfitTarget": "не указано численное значение",
+  "BuyProfitTarget": "не указано численное значение",
+  "SellProfitTarget": "не указано численное значение",
+  "UseProbabilityWeights": "логический флаг, по умолчанию true (подразумевается из контекста расчёта весов)",
+  "CloseOnGridExpiration": "логический флаг, значение не указано, но используется в коде"
+ },
+ "timeframes": [
+  "M5",
+  "H1"
+ ],
+ "forex_pairs": [
+  "EURUSD",
+  "GBPJPY",
+  "EURCHF"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Расчёт процентилей основан на отсортированном массиве исторических return'ов по закрытым барам; перерисовки нет."
+  },
+  "higher_tf": {
+   "status": "нет",
+   "note": "Все расчёты используют только PERIOD_CURRENT и закрытые бары; старшие таймфреймы не применяются."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "В расчётах не используется tick_volume, только close-цены и bid/ask для mid-price."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Определение return как относительного изменения цены между двумя закрытыми барами",
+   "quote": "For each point in the history, we take the closing price of the current bar and the closing price from WindowBars bars ago. The return is calculated as a relative change."
+  },
+  {
+   "about": "Вычисление процентилей через сортировку и прямой индекс в отсортированном массиве",
+   "quote": "We obtain exact quantiles of the empirical distribution without making any assumptions about its shape. This is important: we do not assume normality; we use the data as it is."
+  },
+  {
+   "about": "Формула расчёта цены ордера: current_price × (1 + percentile_return)",
+   "quote": "For each percentile, the target price is calculated using the formula: current_price × (1 + percentile_return)."
+  },
+  {
+   "about": "Логика весов: обратная вероятности, с коррекцией на минимальную вероятность 0.1 и корнем квадратным",
+   "quote": "The formula converts probability into weight: the lower the probability, the higher the weight. The square root reduces the steepness of the progression to avoid extreme volumes at distant levels."
+  },
+  {
+   "about": "Грид пересоздаётся при истечении срока — по сравнению времени размещения и времени бара WindowBars назад",
+   "quote": "The threshold is the time corresponding to WindowBars bars back from the current moment. If the grid is older, it is considered obsolete."
+  }
+ ],
+ "author_oos_metrics": "Win rate 55–65%, average profit per trade 0.50–1.00 USD, profit factor 1.3–1.8, Sharpe ratio 0.8–1.2; backtest Sharpe >3",
+ "summary": "Стратегия представляет собой детерминированное правило размещения лимитных ордеров по ценам, вычисленным из эмпирического распределения доходностей за скользящее окно закрытых баров, с размерами ордеров, взвешенными обратно пропорционально вероятности срабатывания. Входные условия чётко заданы: BUY LIMIT при отрицательных (или малых положительных) процентилях, SELL LIMIT при положительных (или малых отрицательных), без требований к внешним триггерам — размещение происходит по расписанию или при истечении срока действия грида. Все расчёты основаны исключительно на закрытых барах, а использование mid-price является исправимым и не нарушает требования к воспроизводимости."
+}

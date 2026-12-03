@@ -126,3 +126,7 @@ https://www.mql5.com/en/articles/23544	title:panel	Price Action Analysis Toolkit
 https://www.mql5.com/en/articles/23527	title:http	Streaming MetaTrader 5 Trade Events to a Local HTTP Server Using WinINet in MQL5	len=45000 edge=32 proof=11 test=0 grid=0
 https://www.mql5.com/en/articles/20018	martingale_grid	Mathematical Models in Grid Strategies	len=3062 edge=20 proof=7 test=2 grid=6
 https://www.mql5.com/en/articles/19861	no_trading_logic	Artificial Coronary Circulation Algorithm (ACCS)	len=44166 edge=4 proof=4 test=23 grid=0
+https://www.mql5.com/en/articles/23459	title:sqlite	Real-Time Trade Event Logger to SQLite via MQL5 DLL Bridge	len=45000 edge=39 proof=31 test=40 grid=0
+https://www.mql5.com/en/articles/18138	no_test_results	Neural Networks in Trading: Generalizing Time Series Without Data-Specific Dependence (Core Model Modules)	len=43610 edge=52 proof=0 test=2 grid=0
+https://www.mql5.com/en/articles/23500	title:dashboard	Price Action Analysis Toolkit Development (Part 76): One-Click Symbol Dashboard for Centralized Multi-Chart Management in MQL5	len=45000 edge=75 proof=0 test=5 grid=0
+https://www.mql5.com/en/articles/23415	title:dashboard	Exporting MetaTrader 5 Open Positions to a Live-Refreshing HTML Dashboard	len=45000 edge=23 proof=66 test=1 grid=0

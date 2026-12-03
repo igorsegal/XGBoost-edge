@@ -1,0 +1,70 @@
+{
+ "url": "https://www.mql5.com/en/articles/22790",
+ "title": "Automating Classic Market Methods in MQL5 (Part 4): Mark Minervini's Trend Template",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Entry long is triggered when all eight conditions are simultaneously satisfied AND a breakout occurs: price closes above the highest high of the prior 20 bars (excluding current bar) AND current tick volume exceeds 1.5× the average tick volume of the prior 20 bars. Entry short is triggered when all eight conditions are inverted AND a breakdown occurs: price closes below the lowest low of the prior 20 bars AND current tick volume exceeds 1.5× the prior 20-bar average tick volume. The eight conditions are: (1) price > MA150 AND price > MA200; (2) MA150 > MA200; (3) MA200 > MA200_20_bars_ago; (4) MA50 > MA150 AND MA50 > MA200; (5) price > MA50; (6) (price − year_low)/year_low ≥ 0.25; (7) (year_high − price)/year_high ≤ 0.25; (8) RSI(14) ≥ 50. For shorts, all inequalities are reversed and RSI condition becomes RSI(14) ≤ 50. The rule is deterministic and computable solely from closed daily bars (OHLC, tick volume, RSI).",
+ "entry_long": "All eight conditions true AND close[1] > max(high[2..21]) AND tick_volume[1] > 1.5 × avg(tick_volume[2..21])",
+ "entry_short": "All eight conditions inverted AND close[1] < min(low[2..21]) AND tick_volume[1] > 1.5 × avg(tick_volume[2..21])",
+ "exit_rule": "Close long position when close[1] < MA50; close short position when close[1] > MA50 — as implemented in CheckExit() function.",
+ "stop_rule": "Stop loss placed at ATR(14) × 2.0 distance from entry price — as defined in OpenLong()/OpenShort().",
+ "feature_output": "",
+ "parameters": {
+  "InpMA50Period": 50,
+  "InpMA150Period": 150,
+  "InpMA200Period": 200,
+  "InpMA200SlopeBars": 20,
+  "InpYearBars": 250,
+  "InpMinAboveLowPct": 25.0,
+  "InpMaxBelowHighPct": 25.0,
+  "InpBreakoutBars": 20,
+  "InpVolBreakoutMult": 1.5,
+  "InpVolAvgPeriod": 20,
+  "InpRSIPeriod": 14,
+  "InpRSIMin": 50.0,
+  "InpATRPeriod": 14,
+  "InpATRMult": 2.0
+ },
+ "timeframes": [
+  "D1"
+ ],
+ "forex_pairs": [
+  "EURUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "All conditions use only closed bars: moving averages, highs/lows, RSI, and volume are copied from historical buffers with proper indexing (e.g., CopyHigh(..., 2, InpBreakoutBars, ...) excludes current bar; ma200_past uses index InpMA200SlopeBars; volume uses vol_buf[0] for breakout bar — which is closed by definition when OnTick processes a new bar after g_last_bar update via iTime(0)."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "No higher timeframe data is used — all calculations are on PERIOD_CURRENT (daily), and no reference is made to weekly or monthly bars."
+  },
+  "tick_volume": {
+   "status": "нужен",
+   "note": "Volume confirmation explicitly requires tick volume: 'CopyTickVolume(..., 1, InpVolAvgPeriod+1, vol_buf)' and 'breakout_vol = vol_buf[0]' — tick volume is mandatory for the breakout filter."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Condition 1 definition",
+   "quote": "Condition 1: Price above the 150-day and 200-day moving averages. Price must be trading above both the 150-day simple moving average and the 200-day simple moving average simultaneously."
+  },
+  {
+   "about": "Condition 3 definition and parameter",
+   "quote": "Condition 3: The 200-day moving average is trending upward for at least one month. The 200-day moving average must be higher today than it was 20 trading days ago."
+  },
+  {
+   "about": "Entry trigger definition",
+   "quote": "The entry trigger is simplified to a close above the 20-bar high with volume at least 1.5× the 20-bar average. This captures the breakout aspect of a VCP without swing-count detection."
+  },
+  {
+   "about": "Combinatorial requirement",
+   "quote": "All eight conditions must pass simultaneously. Minervini is explicit: a market failing any single condition is not a candidate, regardless of how strongly it passes the other seven."
+  }
+ ],
+ "author_oos_metrics": "Not reported — but absence is not a fatal flaw per instructions.",
+ "summary": "The article describes a fully deterministic, bar-closed, multi-condition trend filter for daily forex data, requiring eight simultaneous technical criteria plus a volume-confirmed breakout for long entries (and mirrored inverse logic for shorts). Every parameter, threshold, and logical relation is explicitly defined and implemented in MQL5 using only historical OHLC, tick volume, and RSI — all computable from closed daily bars without lookahead or future data."
+}

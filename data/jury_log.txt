@@ -341,3 +341,16 @@
 2026-12-01 04:07:49 [JURY] REJECT: Building a Divergence System (Part III): The Adaptive SuperTrend EA
 2026-12-01 04:08:45 [JURY] PASS [Strategy]: Path Signatures for Lead-Lag Detection
 2026-12-01 04:08:51 [JURY] обработано: 12
+2026-12-03 04:07:42 [JURY] в очереди: 11
+2026-12-03 04:07:57 [JURY] REJECT: Developing a Multi-Currency Expert Advisor (Part 29): Improving the Conveyor
+2026-12-03 04:08:29 [JURY] REJECT: Neural Networks in Trading: Effective Feature Extraction for Accurate Classification (Mantis)
+2026-12-03 04:09:02 [JURY] REJECT: Neural Networks in Trading: Effective Feature Extraction for Accurate Classification (Building Objects)
+2026-12-03 04:09:27 [JURY] REJECT: Trading Options Without Options (Part 3): Complex Option Strategies
+2026-12-03 04:10:23 [JURY] PASS [Strategy]: Creating a Probabilistic Market-Neutral Trading Robot Based on a Return Distribution
+2026-12-03 04:10:56 [JURY] PASS [Strategy]: Automating Classic Market Methods in MQL5 (Part 4): Mark Minervini's Trend Template
+2026-12-03 04:11:26 [JURY] REJECT: How to Detect and Normalize Chart Objects in MQL5 (Part 4): Fully Automated Analytical Objects System
+2026-12-03 04:11:50 [JURY] REJECT: Building Your Personal Expert Advisor (Part 1): From Fragile Script to Working EA
+2026-12-03 04:12:18 [JURY] PASS [Strategy]: Automating Classic Market Methods in MQL5 (Part 5): The Original Turtle Trading Rules
+2026-12-03 04:12:55 [JURY] REJECT: Defining your Edge (Part 2): Using Divergence Mapping and a Temporal Fusion Transformer in a Trading Robot
+2026-12-03 04:13:24 [JURY] PASS [Feature_Or_Filter]: Formulating Dynamic Multi-Pair EA (Part 10): Asymmetric Stop-Loss Logic Based on Pair-Specific Volatility Signatures
+2026-12-03 04:13:30 [JURY] обработано: 11

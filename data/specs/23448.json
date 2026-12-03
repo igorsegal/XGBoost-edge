@@ -1,0 +1,73 @@
+{
+ "url": "https://www.mql5.com/en/articles/23448",
+ "title": "Automating Classic Market Methods in MQL5 (Part 5): The Original Turtle Trading Rules",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Entry is determined by price breakout above the highest high (long) or below the lowest low (short) of a fixed lookback window on closed bars. System 1 uses 20-day lookback with skip rule: new long entry is blocked if last System 1 long trade closed with profit; same for short. System 2 uses 55-day lookback with no skip rule. All signals are evaluated on the most recently closed bar (bar index 1), not the current open bar. Exit is defined as price crossing below lowest low (longs) or above highest high (shorts) of fixed lookback windows: 10 days for System 1, 20 days for System 2. Stop loss is placed at exactly 2N from each entry, where N is Wilder-smoothed 20-day True Range computed from historical closed bars only. Pyramid additions occur deterministically at intervals of N/2 from previous entry price.",
+ "entry_long": "System 1: bar1_high > GetHighest(2, 20) AND NOT g_long.last_s1_winner; System 2: bar1_high > GetHighest(2, 55)",
+ "entry_short": "System 1: bar1_low < GetLowest(2, 20) AND NOT g_short.last_s1_winner; System 2: bar1_low < GetLowest(2, 55)",
+ "exit_rule": "System 1 long: bar1_close < GetLowest(2, 10); System 1 short: bar1_close > GetHighest(2, 10); System 2 long: bar1_close < GetLowest(2, 20); System 2 short: bar1_close > GetHighest(2, 20)",
+ "stop_rule": "2N below entry price for longs, 2N above entry price for shorts, where N is Wilder-smoothed 20-day True Range — value computed solely from prior closed bars; stop is updated on each pyramid addition to 2N from newest entry",
+ "feature_output": "",
+ "parameters": {
+  "System 1 entry lookback": 20,
+  "System 1 exit lookback": 10,
+  "System 2 entry lookback": 55,
+  "System 2 exit lookback": 20,
+  "ATR period for N": 20,
+  "Risk per unit (% equity)": 1.0,
+  "Max units per direction": 4,
+  "Pyramid interval": "N/2",
+  "Stop distance": "2N"
+ },
+ "timeframes": [
+  "D1"
+ ],
+ "forex_pairs": [
+  "EURUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "All signals use bar index 1 (last closed bar) and historical arrays copied with ArraySetAsSeries(true); no reference to current open bar (bar 0) in logic."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "The article recommends daily timeframe but does not require higher TF data; all calculations use PERIOD_CURRENT and closed bars only — any TF is valid if sufficient history exists for N initialization."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Article explicitly states 'this does not affect any calculation in the EA—the rules use only price and ATR'."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "System 1 long entry condition",
+   "quote": "A long signal fires when the current bar's high exceeds the highest high of the previous 20 bars. A short signal fires when the current bar's low falls below the lowest low of the previous 20 bars."
+  },
+  {
+   "about": "System 1 skip rule logic",
+   "quote": "The skip rule: if the previous System 1 breakout in the same direction was a profitable trade—meaning the price moved favorably before the stop or exit fired—the current breakout is skipped."
+  },
+  {
+   "about": "System 2 entry condition",
+   "quote": "A long signal fires when the current bar's high exceeds the highest high of the previous 55 bars. A short signal fires when the current bar's low falls below the lowest low of the previous 55 bars. Every signal is taken."
+  },
+  {
+   "about": "System 1 exit rule",
+   "quote": "System 1 longs exit when the price crosses below the lowest low of the previous 10 bars, while system 1 shorts exit when the price crosses above the highest high of the previous 10 bars."
+  },
+  {
+   "about": "N definition and computation",
+   "quote": "N is the 20-day exponential average of True Range, computed using Wilder's smoothing. True Range for a bar is the maximum of three values: the current high minus the current low, the current high minus the previous close, and the previous close minus the current low."
+  },
+  {
+   "about": "Pyramid interval",
+   "quote": "After the initial entry, the EA adds one unit each time the price moves N/2 in the direction of the trade from the previous entry price."
+  }
+ ],
+ "author_oos_metrics": "Not provided — but absence is not a fatal flaw per instructions.",
+ "summary": "This article describes a fully deterministic, mechanically executable trading strategy based on the original Turtle Trading Rules, with precise entry, exit, stop, and position-sizing logic all defined on closed bars. The rules are parameterized, volatility-adjusted via Wilder-smoothed ATR (N), and implement two parallel systems (20-day and 55-day breakouts) with distinct filters and exits."
+}
