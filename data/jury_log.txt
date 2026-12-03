@@ -402,3 +402,16 @@
 2026-12-03 17:50:52 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 98): Using an Unscented Kalman Filter and a Capsule Network in a Custom Signal Class
 2026-12-03 17:51:25 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 99): Using a KD-Tree and an Echo State Network in a Custom Money Management Class
 2026-12-03 17:51:31 [JURY] обработано: 8
+2026-12-03 21:53:59 [JURY] в очереди: 11
+2026-12-03 21:54:21 [JURY] REJECT: Neural Networks in Trading: LSTM Optimization for Multivariate Time Series Forecasting (DA-CG-LSTM)
+2026-12-03 21:54:53 [JURY] REJECT: Neural Networks in Trading: LSTM Optimization for Multivariate Time Series Forecasting (Final Part)
+2026-12-03 21:55:17 [JURY] REJECT: Beyond GARCH (Part VI): Fractional Brownian Motion And The Multiplicative Cascade in MQL5
+2026-12-03 21:55:48 [JURY] REJECT: AI Trading Platform: Why MetaTrader 5 Is the Best Choice for Algorithmic Trading with Python, ONNX, and AI Assistant
+2026-12-03 21:56:31 [JURY] PASS [Feature_Or_Filter]: Feature Engineering for ML (Part 6): Microstructural Features in MQL5
+2026-12-03 21:57:00 [JURY] REJECT: Graph Theory: Network Flow of Commodities (Ford-Fulkerson Algorithm), Used as a Liquidity-Capacity Engine
+2026-12-03 21:57:20 [JURY] REJECT: Implementing the Decorator Pattern in MQL5: Adding Logging, Timing, and Filtering to Any Indicator Non-Invasively
+2026-12-03 21:57:44 [JURY] REJECT: Encoding Candlestick Patterns (Part 3): Frequency Analysis for Single Candlestick Type Structure
+2026-12-03 21:58:17 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 96): Using Wavelet Thresholding and LSTM Network in a Custom Money Management Class
+2026-12-03 21:58:43 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 74): Building an MQL5 Expert Advisor from Indicator Buffers
+2026-12-03 21:59:15 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 97): Using Convex Hull and a miniature GRU Network in a Custom Trailing Stop Class
+2026-12-03 21:59:21 [JURY] обработано: 11

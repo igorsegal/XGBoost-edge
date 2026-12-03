@@ -1,0 +1,62 @@
+{
+ "url": "https://www.mql5.com/en/articles/22734",
+ "title": "Feature Engineering for ML (Part 6): Microstructural Features in MQL5",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Feature_Or_Filter",
+ "reject_reason": "",
+ "formula_and_logic": "Статья описывает семь детерминированных рыночных признаков, вычисляемых строго по закрытым барам OHLCV (и tick_volume как часть OHLCV в MT5). Все признаки — это скалярные величины на бар, рассчитываемые в скользящем окне. Ни один из признаков не является правилом входа: нет условий направления сделки, нет логики активации сигнала. Признаки предназначены для фильтрации сигналов или подачи в модель ML. Для каждого признака приведена точная формула расчёта, включая обработку граничных случаев (MICRO_EMPTY), порядок индексов и требования к данным. Статья чётко разделяет признаки, основанные только на OHLC (Roll, Corwin-Schultz), и те, что требуют tick_volume (остальные), но во всех случаях данные доступны по закрытым барам. Допущение: использование bar-close tick rule (b_t = sign(close_t − close_{t−1})) и tick_volume вместо истинного объёма торгов — это намеренная, документированная аппроксимация, сохраняющая детерминированность расчёта и применимость как признака.",
+ "entry_long": "",
+ "entry_short": "",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "Семь независимых скалярных признаков: RollMeasure (эффективный спред, >0, в ценах), RollImpact (нормализованный спред, безразмерный), CSSpread (спред Корвина–Шульца, в долях цены, ∈ (0, 0.05]), CSSigma (внутрибаровая волатильность по Паркинсону, >0), KyleLambda (OLS-наклон регрессии изменения цены на signed volume, может быть отрицательным, интерпретируется ординально), AmihudLambda (среднее |log-доходности| / (цена × tick_volume), ≥0), HasbrouckLambda (OLS-наклон регрессии изменения цены на signed sqrt(цена × tick_volume), ординально). Все значения — числа с плавающей точкой; недопустимые значения кодируются как MICRO_EMPTY (−1e38).",
+ "parameters": {
+  "rolling_window_size": "не указано конкретное значение в тексте статьи, но в примерах кода используется 20 (inp_window = 20; m_window = 20); в описании класса сказано: 'Instantiate the class with a symbol, timeframe, and rolling window size'",
+  "MICRO_EMPTY": "-1e38"
+ },
+ "timeframes": [
+  "любой, поддерживаемый MetaTrader 5"
+ ],
+ "forex_pairs": [
+  "любая валютная пара с полной историей OHLCV"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все расчёты выполняются только по полностью закрытым барам: Calculate() вызывается с start_bar = 1 (самый последний завершённый бар), циклы используют только индексы i, i+1, i+2, гарантированно находящиеся в пределах массива закрытых цен."
+  },
+  "higher_tf": {
+   "status": "нет",
+   "note": "Статья не использует данные старшего таймфрейма; все признаки вычисляются исключительно по текущему таймфрейму, указанному при инициализации класса."
+  },
+  "tick_volume": {
+   "status": "нужен",
+   "note": "Tick volume необходим для расчёта RollImpact, KyleLambda, AmihudLambda и HasbrouckLambda; он получается через CopyTickVolume() по закрытым барам."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Corwin-Schultz spread вычисляется только по high и low двух соседних баров, без объёма",
+   "quote": "The Corwin-Schultz (2012) estimator works on adjacent high-low pairs, requiring no volume or tick data. It is the cleanest estimator in the suite for MT5 use because every data element it needs — high and low for each bar — is available identically across all brokers."
+  },
+  {
+   "about": "Kyle's Lambda — это OLS-наклон регрессии изменения цены на signed volume (bar-close tick rule × tick_volume)",
+   "quote": "Kyle's Lambda is the OLS slope from regressing price changes on signed volume. In MQL5, signed volume is the product of the bar-close tick rule and the tick volume count. Both elements are approximations of their Python counterparts..."
+  },
+  {
+   "about": "Amihud's ILLIQ — это скользящее среднее |dp| / (close × tick_volume)",
+   "quote": "Amihud's ILLIQ does not require a direction classifier. It divides the absolute log return by dollar volume and averages over the window: //--- Amihud: rolling mean of |dp| / (close * tick_volume)"
+  },
+  {
+   "about": "Hasbrouck's Lambda использует signed square-root of dollar volume в той же OLS-регрессии",
+   "quote": "Hasbrouck's Lambda substitutes the signed square-root of dollar volume for the linear signed volume used by Kyle. This compresses outliers and produces a better fit to the theoretical price-impact curve from inventory models:"
+  },
+  {
+   "about": "Все признаки вычисляются в скользящем окне и доступны как скаляры на бар",
+   "quote": "Instantiate the class with a symbol, timeframe, and rolling window size. Call Calculate(start_bar, n_bars) once per new bar. All computation happens inside Calculate(); the accessor methods are read-only."
+  }
+ ],
+ "author_oos_metrics": "не указано в статье",
+ "summary": "Статья представляет собой реализацию семи детерминированных микроструктурных признаков (Roll spread/impact, Corwin-Schultz spread/sigma, Kyle/Amihud/Hasbrouck Lambdas), вычисляемых строго по закрытым барам OHLCV и tick_volume в MetaTrader 5. Все признаки заданы точными, воспроизводимыми формулами с явной обработкой граничных случаев и не требуют данных будущего. Статья не содержит торгового правила входа, а предоставляет только рыночные признаки для последующего использования в моделях или фильтрах."
+}

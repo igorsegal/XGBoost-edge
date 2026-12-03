@@ -153,3 +153,7 @@ https://www.mql5.com/en/articles/22955	no_test_results	Lazy-Loading Indicator Ha
 https://www.mql5.com/en/articles/22990	no_test_results	Building an Object-Oriented Session VWAP Engine in MQL5	len=4185 edge=17 proof=0 test=3 grid=0
 https://www.mql5.com/en/articles/22977	no_trading_logic	MQL5 Trading Tools (Part 38): Adding a Tabbed Settings Window for Editing Object Properties	len=45000 edge=6 proof=0 test=21 grid=0
 https://www.mql5.com/en/articles/18958	no_trading_logic	Artificial Atom Algorithm (A3)	len=37543 edge=5 proof=4 test=18 grid=0
+https://www.mql5.com/en/articles/18363	no_trading_logic	Trading Options Without Options (Part 2): Use in Real Trading	len=3615 edge=5 proof=7 test=0 grid=0
+https://www.mql5.com/en/articles/22681	no_test_results	Beyond the Clock (Part 3): Building an Indicator Window for Alternative Bars in MQL5	len=28244 edge=33 proof=1 test=1 grid=0
+https://www.mql5.com/en/articles/13110	no_trading_logic	Market Simulation: Getting started with SQL in MQL5 (IV)	len=28980 edge=7 proof=0 test=3 grid=0
+https://www.mql5.com/en/articles/22923	title:canvas	MQL5 Trading Tools (Part 37): Adding a Per-Object Property-Editing Ribbon to the Canvas Drawing Layer	len=45000 edge=18 proof=0 test=5 grid=0
