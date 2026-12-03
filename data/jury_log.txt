@@ -378,3 +378,16 @@
 2026-12-03 09:42:38 [JURY] REJECT: OrderSend retries and circuit breaker in MQL5
 2026-12-03 09:43:09 [JURY] REJECT: Building an Object-Oriented Order Block Engine in MQL5
 2026-12-03 09:43:15 [JURY] обработано: 10
+2026-12-03 13:27:20 [JURY] в очереди: 11
+2026-12-03 13:27:39 [JURY] REJECT: Neural Networks in Trading: Time Series Forecasting Using Adaptive Modal Decomposition (ACEFormer)
+2026-12-03 13:28:05 [JURY] REJECT: Neural Networks in Trading: Time Series Forecasting Using Adaptive Modal Decomposition (Final Part)
+2026-12-03 13:28:32 [JURY] REJECT: Implementation of the Quantum Reservoir Computing (QRC) circuit
+2026-12-03 13:28:54 [JURY] REJECT: Beyond GARCH (Part VII): Monte Carlo Volatility Forecasting in MQL5
+2026-12-03 13:29:30 [JURY] PASS [Strategy]: Automating Trading Strategies in MQL5 (Part 49): The Quasimodo (QM) Reversal Pattern
+2026-12-03 13:30:05 [JURY] PASS [Feature_Or_Filter]: Digital Signal Processing for Traders: Building Ehlers' Filter Library in MQL5
+2026-12-03 13:30:38 [JURY] PASS [Strategy]: Automating Trading Strategies in MQL5 (Part 50): Turtle Soup Liquidity Sweeps
+2026-12-03 13:31:00 [JURY] REJECT: Building a Broker-Agnostic Symbol Resolution Layer in MQL5
+2026-12-03 13:31:39 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 100): Sliding Window Median and Bidirectional LSTM for a Custom Trailing Stop
+2026-12-03 13:32:09 [JURY] REJECT: MQL5 Bootstrap (II): Essential Validators for Robust Trading Systems
+2026-12-03 13:32:32 [JURY] REJECT: Low-Frequency Quantitative Strategies in MetaTrader 5 (Part 4): A Volatility-Adjusted Momentum-Based Intraday System
+2026-12-03 13:32:38 [JURY] обработано: 11

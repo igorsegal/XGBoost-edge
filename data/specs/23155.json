@@ -1,0 +1,63 @@
+{
+ "url": "https://www.mql5.com/en/articles/23155",
+ "title": "Automating Trading Strategies in MQL5 (Part 50): Turtle Soup Liquidity Sweeps",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "formula_and_logic": "Entry long when: (1) the lowest low over the last N bars (refLowPrice) is at least InpMinExtremeAgeBars bars old; (2) price sweeps below refLowPrice by at least InpMinSweepDepthPoints points AND by at least InpMinSweepDepthPctRange % of the lookback range (refHighPrice - refLowPrice); (3) the sweep occurs within InpSweepWindowBars bars starting from bar index 1 (i.e., the first closed bar back); (4) the most recent closed bar (bar index 1) closes above refLowPrice; (5) optionally, that same bar has a bullish body (close > open); (6) no duplicate signal at same bar time; (7) no active buy position exceeds InpMaxPositionsPerDirection. Entry short when symmetric conditions hold for the N-bar high: sweep above refHighPrice with same depth filters, followed by close below refHighPrice (and optionally bearish body). All inputs and logic are deterministic and computed exclusively from closed bars.",
+ "entry_long": "buyLowSwept && buyClosedAbove && buyBullishBody && buyExtremeOldEnough && buyDepthPasses && g_lastBuySignalTime != signalBarTime && CountActivePositions(POSITION_TYPE_BUY) < InpMaxPositionsPerDirection",
+ "entry_short": "sellHighSwept && sellClosedBelow && sellBearishBody && sellExtremeOldEnough && sellDepthPasses && g_lastSellSignalTime != signalBarTime && CountActivePositions(POSITION_TYPE_SELL) < InpMaxPositionsPerDirection",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "",
+ "parameters": {
+  "InpLookbackBars": 20,
+  "InpMinExtremeAgeBars": 4,
+  "InpSweepWindowBars": 1,
+  "InpConfirmCloseBars": 1,
+  "InpRequireBearBullBody": true,
+  "InpUseSweepDepthFilter": true,
+  "InpMinSweepDepthPoints": 30.0,
+  "InpMinSweepDepthPctRange": 2.0
+ },
+ "timeframes": [
+  "any"
+ ],
+ "forex_pairs": [
+  "any"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "All detection uses iHighest/iLowest/iClose with bar indices ≥1 — only prior closed bars; no recalculation on current bar."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "All iHighest/iLowest/iClose calls use InpSignalTimeframe explicitly and shift from bar index 1 — values depend only on closed bars of specified timeframe."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "No tick volume or real volume used; only OHLC and time from MQL5 built-ins."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "definition of long entry condition: sweep below N-bar low + close back above + age filter",
+   "quote": "when price sweeps below the N-bar low and closes back above it, we buy. A general setup looks as follows."
+  },
+  {
+   "about": "minimum sweep depth in points and % of range",
+   "quote": "A real sweep should push a meaningful distance beyond the level, not merely tag it, so we require a minimum sweep depth measured both in absolute points and as a share of the range."
+  },
+  {
+   "about": "minimum age of swept extreme",
+   "quote": "The swept extreme should also be old enough to matter; a level only a bar or two back is not a meaningful pool, so we require a minimum age."
+  },
+  {
+   "about": "confirmation via consecutive closes back inside",
+   "quote": "Most importantly, we wait for confirmation: one or more bars that close back inside the level, optionally with a reversal candle body in our trade direction, so we are fading a rejection rather than guessing mid-sweep."
+  }
+ ],
+ "author_oos_metrics": "",
+ "summary": "Статья описывает детерминированную торговую стратегию Turtle Soup, основанную на фейловых пробоях N-барных экстремумов с чёткими условиями входа: глубина свипа в пунктах и процентах от диапазона, минимальный возраст уровня, подтверждение закрытием баров внутри диапазона и опциональное тело разворотной свечи. Все расчёты выполняются исключительно по закрытым барам без заглядывания вперёд."
+}

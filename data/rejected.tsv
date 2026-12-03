@@ -141,3 +141,8 @@ https://www.mql5.com/en/articles/23322	no_test_results	Exponentially Weighted Co
 https://www.mql5.com/en/articles/23120	title:canvas	MQL5 Trading Tools (Part 40): Adding SQLite Persistence and Per-Timeframe Visibility to the Canvas Drawing Layer	len=45000 edge=6 proof=0 test=1 grid=0
 https://www.mql5.com/en/articles/23314	no_test_results	Measuring What Matters (Part 2): Building the Covariance Matrix: Eigenvalue Decomposition and Risk Factor Analysis in MQL5	len=33878 edge=12 proof=0 test=4 grid=0
 https://www.mql5.com/en/articles/23320	title:files	Strategy Configuration via External JSON Files in MQL5: Replacing Input Parameters with a Runtime Config Loader	len=45000 edge=57 proof=25 test=13 grid=0
+https://www.mql5.com/en/articles/22992	no_trading_logic	MQL5 Trading Tools (Part 39): Adding a Pinned-Tools Ribbon for Quick Access to Favorite Tools	len=45000 edge=5 proof=0 test=26 grid=0
+https://www.mql5.com/en/articles/18116	no_test_results	Neural Networks in Trading: Generalizing Time Series Without Data-Specific Dependence (Mamba4Cast)	len=30372 edge=59 proof=1 test=2 grid=0
+https://www.mql5.com/en/articles/23159	martingale_grid	Feature Engineering for ML (Part 10): Structural Break Tests in MQL5	len=30386 edge=56 proof=1 test=23 grid=4
+https://www.mql5.com/en/articles/23158	martingale_grid	Feature Engineering for ML (Part 9): Structural Break Tests in Python	len=26128 edge=85 proof=3 test=50 grid=5
+https://www.mql5.com/en/articles/22927	no_test_results	Creating an EMA Crossover Forward Simulation (Culmination): Interactive Synthetic Candles	len=43825 edge=136 proof=1 test=3 grid=0

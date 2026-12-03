@@ -1,0 +1,69 @@
+{
+ "url": "https://www.mql5.com/en/articles/23141",
+ "title": "Automating Trading Strategies in MQL5 (Part 49): The Quasimodo (QM) Reversal Pattern",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Правило входа состоит из трёх последовательных условий, проверяемых по закрытым барам: (1) наличие подтверждённого чередующегося зигзага из четырёх свинг-пивотов (H-L-H-L или L-H-L-H), где первые два — левое плечо и нога, третий — голова, четвёртый — подтверждение разрушения структуры (BOS); (2) для медвежьего QM: голова > левое плечо и цена пробивает вниз уровень ноги (BOS); для бычьего QM: голова < левое плечо и цена пробивает вверх уровень ноги; (3) после подтверждения BOS — ожидание ретрейса к уровню левого плеча (QM line), с возможным дополнительным фильтром: закрытие бара за пределами QM line и обратное закрытие через неё (если InpWaitForRejectionClose=true). Вход происходит при достижении цены уровня левого плеча (qmLinePrice) после выполнения условий (1) и (2), при этом входной уровень фиксируется как цена левого плеча на момент его формирования. Допущение: направление сделки однозначно определяется типом пивота (высокий/низкий) и порядком их следования в зигзаге — это стандартная интерпретация свинг-структуры.",
+ "entry_long": "Цена достигает уровня левого плеча (shoulderPrice) после подтверждения бычьего Quasimodo: голова < левое плечо И цена закрывается выше уровня ноги (legPrice), и при этом соблюдены фильтры (приоритетный тренд, reward-to-risk ≥ InpMinRewardRisk, отсутствие повторного использования плеча).",
+ "entry_short": "Цена достигает уровня левого плеча (shoulderPrice) после подтверждения медвежьего Quasimodo: голова > левое плечо И цена закрывается ниже уровня ноги (legPrice), и при этом соблюдены фильтры (приоритетный тренд, reward-to-risk ≥ InpMinRewardRisk, отсутствие повторного использования плеча).",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "Стоп-лосс устанавливается выше головы (для шортов) или ниже головы (для лонгов) с буфером в InpStopBufferPoints пунктов; дополнительно может быть расширен до минимального расстояния, равного InpAtrStopMultiplier × ATR(InpAtrPeriod), если структурный стоп слишком тесен.",
+ "feature_output": "",
+ "parameters": {
+  "InpSwingLookback": 5,
+  "InpRequirePriorTrend": true,
+  "InpTrendPivots": 2,
+  "InpMinRewardRisk": 1.0,
+  "InpWaitForRejectionClose": false,
+  "InpEntryBufferPoints": 0,
+  "InpStopBufferPoints": 200,
+  "InpAtrPeriod": 14,
+  "InpAtrStopMultiplier": 1.0
+ },
+ "timeframes": [
+  "любой, но реализовано для текущего таймфрейма _Period"
+ ],
+ "forex_pairs": [
+  "любая валютная пара, торгуемая в MetaTrader 5"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все пивоты подтверждаются только после закрытия фиксированного числа баров по обе стороны (InpSwingLookback=5), что исключает перерисовку."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "Статья не использует данные старшего ТФ; все расчёты выполняются по текущему таймфрейму (_Period), и при необходимости переход на старший ТФ возможен без изменения логики — достаточно заменить _Period на нужный период в вызовах iTime/iHigh/iLow."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Расчёт не зависит от объёма, используется только цена и время баров."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Условие входа для медвежьего QM: голова выше плеча и пробой вниз уровня ноги",
+   "quote": "For a bearish Quasimodo, wait for the Head to sweep above the Left Shoulder and for the price to break down through the Leg low, then sell the retrace back up into the QM line, with the stop above the Head and the target at the broken Leg level."
+  },
+  {
+   "about": "Условие входа для бычьего QM: голова ниже плеча и пробой вверх уровня ноги",
+   "quote": "For a bullish Quasimodo, the reverse applies: wait for the Head to sweep below the Left Shoulder, look for a break above the Leg high, and buy the retrace down to the QM line."
+  },
+  {
+   "about": "Подтверждение пивотов — только по закрытым барам с фиксированным лукбэком",
+   "quote": "Reliable detection requires consistent swing reading. We confirm a pivot only after a fixed number of bars close on both sides, then connect confirmed pivots into an alternating zig-zag of highs and lows."
+  },
+  {
+   "about": "Фильтр по reward-to-risk и запрет повторного использования плеча",
+   "quote": "Favor setups that follow a clear prior trend, since a reversal needs something to reverse, and skip setups whose reward-to-risk falls below your threshold. If you prefer confirmation over aggression, wait for the price to pierce the QM line and then close back through it before entering, which filters out retraces that run straight through your level."
+  },
+  {
+   "about": "Вход по уровню левого плеча (QM line) как точечному ценовому уровню",
+   "quote": "Once the structure is confirmed, the pattern hands us three precise levels without guesswork. The entry sits at the left shoulder price, which becomes the QM line, on the expectation that price retraces back to that level before the reversal extends;"
+  }
+ ],
+ "author_oos_metrics": "Статья содержит описание backtesting в разделе 'Backtesting', но конкретные метрики (Sharpe, profit factor, max drawdown) не приведены.",
+ "summary": "Статья описывает детерминированное правило автоматического входа на основе Quasimodo-паттерна, основанное на чётко определённых свинг-пивотах, подтверждённых по закрытым барам, с обязательными условиями структурного пробоя и ретрейса к уровню левого плеча. Правило полностью воспроизводимо: вход определяется по цене и последовательности пивотов, параметры заданы явно, а все вычисления (включая ATR и фильтрацию тренда) выполняются исключительно по прошлым данным без заглядывания вперёд."
+}
