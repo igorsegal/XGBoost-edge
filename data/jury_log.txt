@@ -354,3 +354,13 @@
 2026-12-03 04:12:55 [JURY] REJECT: Defining your Edge (Part 2): Using Divergence Mapping and a Temporal Fusion Transformer in a Trading Robot
 2026-12-03 04:13:24 [JURY] PASS [Feature_Or_Filter]: Formulating Dynamic Multi-Pair EA (Part 10): Asymmetric Stop-Loss Logic Based on Pair-Specific Volatility Signatures
 2026-12-03 04:13:30 [JURY] обработано: 11
+2026-12-03 07:22:52 [JURY] в очереди: 8
+2026-12-03 07:23:15 [JURY] REJECT: Monochronic Trading (Part 1): How to Detect Broker Timezone and DST in MQL5
+2026-12-03 07:23:39 [JURY] REJECT: Dingo Optimization Algorithm Modification (DOAm)
+2026-12-03 07:24:14 [JURY] REJECT: Multi-Threaded Trading Robot with Machine Learning: From Concept to Implementation
+2026-12-03 07:24:39 [JURY] REJECT: MetaTrader 5 Machine Learning Blueprint (Part 19): Bagging Regimes
+2026-12-03 07:25:10 [JURY] REJECT: The MQL5 Standard Library Explorer (Part 14): Building a Dynamic Hedge EA with the ALGLIB Port (ap.mqh)
+2026-12-03 07:25:38 [JURY] REJECT: Foundation Models for Trading (Part I): Porting Kronos to Native MQL5
+2026-12-03 07:26:06 [JURY] REJECT: How to Test and Customize Built-in MQL5 Programs: Custom BullishBearish MeetingLines Stoch Expert Advisor
+2026-12-03 07:26:46 [JURY] REJECT: Defining your Edge (Part 1): Using a Discrete Fourier Transform and a Spiking Neural Network in a Trading Robot
+2026-12-03 07:26:52 [JURY] обработано: 8

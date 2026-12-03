@@ -130,3 +130,10 @@ https://www.mql5.com/en/articles/23459	title:sqlite	Real-Time Trade Event Logger
 https://www.mql5.com/en/articles/18138	no_test_results	Neural Networks in Trading: Generalizing Time Series Without Data-Specific Dependence (Core Model Modules)	len=43610 edge=52 proof=0 test=2 grid=0
 https://www.mql5.com/en/articles/23500	title:dashboard	Price Action Analysis Toolkit Development (Part 76): One-Click Symbol Dashboard for Centralized Multi-Chart Management in MQL5	len=45000 edge=75 proof=0 test=5 grid=0
 https://www.mql5.com/en/articles/23415	title:dashboard	Exporting MetaTrader 5 Open Positions to a Live-Refreshing HTML Dashboard	len=45000 edge=23 proof=66 test=1 grid=0
+https://www.mql5.com/en/articles/23449	no_test_results	Mapping the Shape of Price: The Mapper Lens and Cover in MQL5	len=31918 edge=45 proof=0 test=4 grid=0
+https://www.mql5.com/en/articles/23403	title:json	Building a JSON Trade Report Exporter in Pure MQL5	len=45000 edge=101 proof=90 test=8 grid=0
+https://www.mql5.com/en/articles/23355	no_trading_logic	Adaptive Spread Monitoring and Order Gating in MQL5	len=45000 edge=7 proof=3 test=1 grid=0
+https://www.mql5.com/en/articles/23352	title:panel	Price Action Analysis Toolkit Development (Part 75): Building a Modular Multi-Symbol Trading Panel in MQL5	len=45000 edge=8 proof=76 test=2 grid=0
+https://www.mql5.com/en/articles/23388	no_trading_logic	A Symbol Metadata and Trading Hours Cache in MQL5: Eliminating Redundant SymbolInfo Calls in Multi-Symbol EAs	len=45000 edge=7 proof=18 test=8 grid=0
+https://www.mql5.com/en/articles/23327	no_trading_logic	Broker Reality Check (Part 1): Why Your EA Works on a Demo and Breaks on a Client's Broker	len=21365 edge=4 proof=9 test=4 grid=0
+https://www.mql5.com/en/articles/23410	no_trading_logic	Mapping Dealer Gamma Exposure (GEX) in MetaTrader 5: Walls, the Zero-Gamma Flip, and a Chart Overlay	len=4606 edge=0 proof=3 test=4 grid=0
