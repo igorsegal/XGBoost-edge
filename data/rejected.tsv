@@ -161,3 +161,9 @@ https://www.mql5.com/en/articles/22856	title:canvas	MQL5 Trading Tools (Part 36)
 https://www.mql5.com/en/articles/22947	no_test_results	A Generic Object Pool in MQL5: Eliminating Heap Fragmentation in High-Frequency Indicators	len=25717 edge=53 proof=0 test=0 grid=0
 https://www.mql5.com/en/articles/18755	no_trading_logic	Extremal Optimization (EO)	len=41879 edge=5 proof=3 test=19 grid=0
 https://www.mql5.com/en/articles/22838	title:canvas	MQL5 Trading Tools (Part 35): Adding Channel, Pitchfork, Gann, and Fibonacci Tools to the Canvas Drawing Layer	len=45000 edge=4 proof=0 test=50 grid=0
+https://www.mql5.com/en/articles/17729	no_test_results	Neural Networks in Trading: Hierarchical Skill Discovery for Adaptive Agent Behavior (HiSSD)	len=31459 edge=20 proof=0 test=3 grid=0
+https://www.mql5.com/en/articles/22519	no_trading_logic	Beyond GARCH (Part V): Fitting the Multifractal Spectrum in MQL5	len=32992 edge=2 proof=0 test=11 grid=0
+https://www.mql5.com/en/articles/18605	no_trading_logic	Exchange Market Algorithm (EMA)	len=34677 edge=4 proof=6 test=18 grid=0
+https://www.mql5.com/en/articles/17675	no_test_results	Neural Networks in Trading: Anomaly Detection in the Frequency Domain (Final Part)	len=45000 edge=12 proof=0 test=0 grid=0
+https://www.mql5.com/en/articles/22786	title:canvas	MQL5 Trading Tools (Part 34): Replacing Native Chart Objects with an Interactive Canvas Drawing Layer	len=45000 edge=20 proof=0 test=15 grid=0
+https://www.mql5.com/en/articles/18672	no_test_results	Seasonality Indicator by Hours, Days of the Week, and Days of the Month	len=19866 edge=135 proof=4 test=0 grid=0

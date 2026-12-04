@@ -1,0 +1,63 @@
+{
+ "url": "https://www.mql5.com/en/articles/22707",
+ "title": "Building an Object-Oriented Z-Score Statistical Arbitrage Engine in MQL5",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Z-Score is computed as (CurrentClose - SMA(period)) / RollingPopulationStdDev(period), where SMA and StdDev are calculated over the same fixed lookback window of 'period' fully closed bars. Entry occurs when Z-Score crosses above +2.5 (short) or below −2.5 (long). Exit occurs when Z-Score crosses back to 0.0 (i.e., price returns to the rolling mean). All calculations use only closed bars (shift = 1 enforced in GetZScore and OnTick logic), making the rule deterministic and reproducible per bar.",
+ "entry_long": "Z-Score ≤ −2.5",
+ "entry_short": "Z-Score ≥ +2.5",
+ "exit_rule": "Close long position when Z-Score ≥ 0.0; close short position when Z-Score ≤ 0.0",
+ "stop_rule": "не указан в статье",
+ "feature_output": "",
+ "parameters": {
+  "lookback_period": "не указан, но по умолчанию 50 (InpZScorePeriod = 50 в индикаторе и EA); в конструкторе CZScore используется m_period = (period < 2) ? 20 : period — значит, минимально допустимое значение 2, но в примерах используется 50",
+  "entry_sigma": 2.5,
+  "lot_size": 0.1
+ },
+ "timeframes": [
+  "H1"
+ ],
+ "forex_pairs": [
+  "EURUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Расчёт строго по закрытым барам: 'enforce this constraint by using a fixed bar shift parameter of 1', 'ignores the unconfirmed fluctuations of the active candle (index 0)'"
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "Все расчёты используют PERIOD_CURRENT и m_timeframe, передаваемый в конструктор; старший ТФ не упоминается — если бы использовался, его значения брались бы только по закрытому бару, как явно требует архитектура"
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Функция GetZScore использует только цены закрытия (CopyClose), tick_volume не участвует в расчёте Z-Score"
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "формула Z-Score",
+   "quote": "The formula translates to: Z = (Price - Mean) / StdDev"
+  },
+  {
+   "about": "условие входа",
+   "quote": "the entry threshold is set symmetrically at positive and negative 2.5 sigma. Any value crossing above positive 2.5 indicates an overvalued market, while a cross below negative 2.5 indicates an undervalued asset."
+  },
+  {
+   "about": "расчёт строго по закрытым барам",
+   "quote": "To guarantee statistical validity and prevent the engine from reacting to temporary intraday noise, the execution contract dictates that calculations operate exclusively on fully closed bars. We enforce this constraint by using a fixed bar shift parameter of 1 throughout our execution functions."
+  },
+  {
+   "about": "выход по возврату к среднему",
+   "quote": "Exit Logic: Close position if Z-Score reverts to the baseline mean (0.0)"
+  },
+  {
+   "about": "вход в коде EA",
+   "quote": "if (current_zscore >= InpEntrySigma) { g_trade.Sell(InpLotSize, _Symbol, 0, 0, 0, \"Z-Score Overvalued Reversion\"); } else if (current_zscore <= -InpEntrySigma) { g_trade.Buy(InpLotSize, _Symbol, 0, 0, 0, \"Z-Score Undervalued Reversion\"); }"
+  }
+ ],
+ "author_oos_metrics": "",
+ "summary": "Статья описывает детерминированное торговое правило на основе Z-оценки для спот-форекса: вход при превышении ±2.5 сигм от скользящего среднего, выход при возврате Z-оценки к нулю, все расчёты выполняются строго по закрытым барам. Архитектура модульна, реализована в MQL5 с чётким разделением вычислений и исполнения, применима без изменений к любым парам и таймфреймам, поддерживаемым терминалом."
+}

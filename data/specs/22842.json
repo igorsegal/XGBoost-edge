@@ -1,0 +1,64 @@
+{
+ "url": "https://www.mql5.com/en/articles/22842",
+ "title": "MQL5 Wizard Techniques you should know (Part 93): Using Suffix Automation and an Auto Encoder in a Custom Money Management Class",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Feature_Or_Filter",
+ "reject_reason": "",
+ "formula_and_logic": "Статья описывает два детерминированных рыночных признака, вычисляемых строго по закрытым барам: (1) dna_score = (double)longest_match / (double)m_dna_window — нормализованная мера знакомства текущей дискретной последовательности цен (U/D/F) с историей; (2) ae_coefficient = 1 / (1 + MSE), где MSE = (1/n) × Σ(x_i − x′_i)² — коэффициент доверия, основанный на ошибке реконструкции автокодировщика, применяемый как фильтр для масштабирования лота. Оба признака вычисляются исключительно по массиву Close[] из CopyClose() за PERIOD_CURRENT, без использования будущих данных, спреда, тикового объёма или открытых баров. Направление сделки не определяется — это чистые фильтры риска.",
+ "entry_long": "",
+ "entry_short": "",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "dna_score — вещественное число в [0.0, 1.0], отражающее долю совпадения текущей U/D/F-последовательности длины m_dna_window с историей; используется как вход для линейного/нелинейного масштабирования лота (например, AlgorithmMode1_Linear: 0.8 + 1.2 * score). ae_coefficient — вещественное число в (0.0, 1.0], вычисляемое как C = 1 / (1 + MSE); применяется мультипликативно после dna_score для подавления лота при структурном разрушении рынка.",
+ "parameters": {
+  "m_dna_window": "не указано в статье",
+  "m_history_length": "не указано в статье",
+  "m_algo_mode": "не указано в статье",
+  "m_use_ae": "не указано в статье"
+ },
+ "timeframes": [
+  "PERIOD_CURRENT"
+ ],
+ "forex_pairs": [
+  "GBPUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все расчёты используют только закрытые бары: closes[i] и closes[i+1] при ArraySetAsSeries(closes, true) и CopyClose(..., 0, m_history_length + m_dna_window, closes) дают доступ только к уже завершённым барам."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "Используется только PERIOD_CURRENT — старший ТФ не задействован; если бы требовался, его значения брались бы по последнему закрытому бару, что технически реализуемо."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "В статье не упоминается tick_volume, все расчёты основаны исключительно на ценах Close."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Определение dna_score как нормализованного отношения longest_match к m_dna_window",
+   "quote": "int longest_match = m_sa.GetLongestMatch(recent_dna); double dna_score = (double)longest_match / (double)m_dna_window;"
+  },
+  {
+   "about": "Источник данных — только закрытые бары через CopyClose()",
+   "quote": "if (CopyClose(m_symbol.Name(), PERIOD_CURRENT, 0, m_history_length + m_dna_window, closes) == m_history_length + m_dna_window)"
+  },
+  {
+   "about": "Дискретизация цен: U/D/F кодируется по разнице между двумя закрытыми барами",
+   "quote": "int char_code = (diff > 0) ? 0 : ((diff < 0) ? 1 : 2); // 0=U, 1=D, 2=F"
+  },
+  {
+   "about": "Нормализация входа автокодировщика по min/max закрытых цен",
+   "quote": "double norm_range = (max_price - min_price == 0) ? 1.0 : (max_price - min_price); for (int i = 0; i < m_dna_window; i++) recent_raw[i] = (recent_raw[i] - min_price) / norm_range;"
+  },
+  {
+   "about": "Явное указание, что признаки вычисляются по структуре рынка, а не по истории сделок",
+   "quote": "The lot size is no longer adjusted according to the account’s last few closed deals. Instead, the class reads the current symbol’s price structure directly."
+  }
+ ],
+ "author_oos_metrics": "Тест на GBPUSD H4: период оптимизации — 2025 г., форвард-тест — 2026.01.01–2026.05.01; при использовании только Suffix Automaton — drawdown ~11%, с добавлением Autoencoder — drawdown почти вдвое меньше.",
+ "summary": "Статья представляет два строго детерминированных рыночных признака для money management: dna_score (мера знакомства дискретной последовательности цен) и ae_coefficient (коэффициент доверия по ошибке реконструкции автокодировщика), оба вычисляются исключительно по закрытым барам. Эти признаки применимы как фильтры в моделях типа XGBoost или для прямого мультипликативного масштабирования лота, не требуя входа в позицию и не используя данные будущего, спреда или тикового объёма."
+}

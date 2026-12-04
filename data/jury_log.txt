@@ -428,3 +428,14 @@
 2026-12-04 01:54:28 [JURY] REJECT: Implementing a Fluent Interface Builder Pattern for MQL5 Order Construction
 2026-12-04 01:55:03 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 95): Using Disjoint Set Union and Deep Belief Network in a Custom Signal Class
 2026-12-04 01:55:09 [JURY] обработано: 11
+2026-12-04 05:50:54 [JURY] в очереди: 9
+2026-12-04 05:51:10 [JURY] REJECT: Implementing a Breakeven Mechanism in MQL5 (Part 2): ATR- and RRR-Based Breakeven
+2026-12-04 05:51:34 [JURY] REJECT: Backtracking Search Algorithm (BSA)
+2026-12-04 05:52:02 [JURY] REJECT: Analyzing Price Time Gaps in MQL5 (Part I): Building a Basic Indicator
+2026-12-04 05:52:27 [JURY] REJECT: Carry Trade Logic in MQL5: Building an EA That Factors Swap Rates Into Position Sizing and Holding Decisions
+2026-12-04 05:52:55 [JURY] REJECT: Automating Classic Market Methods in MQL5 (Part 1): Wyckoff Accumulation and Distribution
+2026-12-04 05:53:19 [JURY] PASS [Strategy]: Building an Object-Oriented Z-Score Statistical Arbitrage Engine in MQL5
+2026-12-04 05:53:52 [JURY] REJECT: Low-Frequency Quantitative Strategies in MetaTrader 5 (Part 3): A Regime-Adaptive Mean-Reversion Swing Trading System
+2026-12-04 05:54:22 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 71): Weekend Gap Structure Mapping in MQL5
+2026-12-04 05:55:02 [JURY] PASS [Feature_Or_Filter]: MQL5 Wizard Techniques you should know (Part 93): Using Suffix Automation and an Auto Encoder in a Custom Money Management Class
+2026-12-04 05:55:08 [JURY] обработано: 9
