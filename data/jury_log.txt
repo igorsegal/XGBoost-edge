@@ -477,3 +477,15 @@
 2026-12-04 17:59:29 [JURY] REJECT: From Matrices to Models: How to Build an ML Pipeline in MQL5 and Export It to ONNX
 2026-12-04 17:59:57 [JURY] REJECT: Feature Engineering for ML (Part 3): Session-Aware Time Features for Forex Machine Learning
 2026-12-04 18:00:03 [JURY] обработано: 12
+2026-12-04 21:45:42 [JURY] в очереди: 10
+2026-12-04 21:46:03 [JURY] REJECT: Neural Networks in Trading: Adaptive Detection of Market Anomalies (Final Part)
+2026-12-04 21:46:45 [JURY] REJECT: Mining Central Bank Balance Sheet Data to Get a Picture of Global Liquidity
+2026-12-04 21:47:16 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 67): Automating Support and Resistance Monitoring in MQL5
+2026-12-04 21:47:43 [JURY] REJECT: Engineering Trading Discipline into Code (Part 5): Account-Level Risk Enforcement in MQL5
+2026-12-04 21:48:14 [JURY] REJECT: Automating Trading Strategies in MQL5 (Part 48): Order Blocks, Inducement, Break of Structure
+2026-12-04 21:48:41 [JURY] REJECT: Graph Theory: Heuristic Search Algorithm (A-Star) Applied in Trading
+2026-12-04 21:49:27 [JURY] PASS [Feature_Or_Filter]: Building an Object-Oriented FVG Scanner in MQL5
+2026-12-04 21:49:50 [JURY] REJECT: Stress Testing Trade Sequences with Monte Carlo in MQL5
+2026-12-04 21:50:21 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 87): Volatility-Scaled Money Management with Monotonic Queue in MQL5
+2026-12-04 21:50:54 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 88): Using Blooms Filter with a Custom Trailing Class
+2026-12-04 21:51:00 [JURY] обработано: 10

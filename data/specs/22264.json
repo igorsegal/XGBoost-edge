@@ -1,0 +1,62 @@
+{
+ "url": "https://www.mql5.com/en/articles/22264",
+ "title": "Building an Object-Oriented FVG Scanner in MQL5",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Feature_Or_Filter",
+ "reject_reason": "",
+ "formula_and_logic": "Бычий FVG — это бинарный признак, равный true тогда и только тогда, когда high[i] < low[i-2], где i — индекс «origin candle» (самой старой из трёх свечей в последовательности), а индексы отсчитываются от начала массива rates[], отформатированного через ArraySetAsSeries(rates, true), так что rates[0] — текущая незакрытая свеча, rates[1] — последняя закрытая, rates[i] — свеча с временной меткой, более ранней, чем rates[i-1]. Медвежий FVG — это бинарный признак, равный true тогда и только тогда, когда low[i] > high[i-2]. Оба признака вычисляются строго по закрытым барам: для любого допустимого i ≥ 3 все используемые элементы rates[i], rates[i-2] — гарантированно закрытые свечи. Признак не является правилом входа сам по себе, но служит фильтром для зон интереса: он разрешает дальнейшую обработку (визуализацию, объединение с другими фильтрами) только при условии, что зона не заполнена (mitigated) — проверка заполнения выполняется отдельным циклом по уже закрытым свечам j ∈ [1, i-3]. Допущение: признак используется как входной фильтр для последующих решений (например, подтверждение на младшем ТФ или объёмная валидация), но сам по себе не определяет направление сделки — его значение — бинарное условие наличия структурного дисбаланса.",
+ "entry_long": "",
+ "entry_short": "",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "Бинарный признак (true/false) наличия незаполненного (unmitigated) Fair Value Gap: бычий — при условии rates[i].high < rates[i-2].low; медвежий — при условии rates[i].low > rates[i-2].high. Применяется как фильтр: если признак = true, зона считается активной и может использоваться как потенциальная зона интереса для последующих слоёв логики (подтверждение, объём, младший ТФ).",
+ "parameters": {
+  "history_depth": "не указан в статье, но в коде EA задан как InpHistoryDepth = 100",
+  "mitigation_lookahead_depth": "не указан в статье, но в коде реализован как цикл j от i-3 до 1 включительно"
+ },
+ "timeframes": [
+  "любой, поддерживаемый MQL5"
+ ],
+ "forex_pairs": [
+  "любая пара, доступная в терминале"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все расчёты основаны исключительно на закрытых барах из массива rates[], полученного через CopyRates и отформатированного ArraySetAsSeries; текущая свеча (rates[0]) не участвует в логике определения FVG или его заполнения."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "Многоуровневая валидация описана концептуально, но в базовой реализации не используется; однако её можно добавить без изменения основного признака — это внешний фильтр, а не часть формулы FVG."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Объём упомянут как опциональное расширение, но не входит в базовую логику FVG; признак вычисляется только по OHLC."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Определение бычьего FVG как диапазона между high индекса 3 и low индекса 1",
+   "quote": "A bullish imbalance is the range between the high of index 3 and the low of index 1."
+  },
+  {
+   "about": "Условие подтверждения бычьего FVG: high origin < low confirmation",
+   "quote": "If the high of the origin candle is strictly lower than the low of the confirmation candle, a bullish liquidity void is mathematically confirmed."
+  },
+  {
+   "about": "Определение индексов: 1 = наиболее недавно закрытая свеча, 2 = свеча смещения, 3 = исходная свеча",
+   "quote": "Define the indices as follows: 1 = most recently closed candle, 2 = displacement candle, 3 = origin candle."
+  },
+  {
+   "about": "Фильтрация заполненных зон: бычий FVG помечается как mitigated, если low последующей свечи <= origin_high",
+   "quote": "It marks a bullish gap as mitigated if a low touches the gap... if (rates[j].low <= origin_high) { is_mitigated = true; break; }"
+  },
+  {
+   "about": "Цель признака — служить зоной интереса, а не правилом исполнения",
+   "quote": "Once the scanner accurately maps an unmitigated liquidity void on the terminal chart, the execution engine must decide how to use this data for execution decisions... The system waits for the price action to penetrate the graphical rectangle and then actively monitors lower-timeframe microstructures..."
+  }
+ ],
+ "author_oos_metrics": "",
+ "summary": "Статья описывает детерминированный, чисто ценовой бинарный признак Fair Value Gap, вычисляемый по трём закрытым барам: бычий FVG возникает при условии high[i] < low[i-2], медвежий — при low[i] > high[i-2], с обязательной фильтрацией уже заполненных зон по последующим закрытым барам. Признак не требует будущих данных, не зависит от объёма или спреда, применим на любом таймфрейме и для любой валютной пары, и может быть использован как входной фильтр в алгоритмическую модель."
+}
