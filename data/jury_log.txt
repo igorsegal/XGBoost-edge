@@ -463,3 +463,17 @@
 2026-12-04 13:48:08 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 90): Fenwick Tree Money Management with 1D CNN in MQL5
 2026-12-04 13:48:41 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 91): Using Skip Lists and a Hopfield Network in a Custom Trailing Class
 2026-12-04 13:48:47 [JURY] обработано: 9
+2026-12-04 17:54:22 [JURY] в очереди: 12
+2026-12-04 17:54:45 [JURY] REJECT: Exploring Conformal Forecasting of Financial Time Series
+2026-12-04 17:55:14 [JURY] PASS [Strategy]: The MQL5 Standard Library Explorer (Part 11): How to Build a Matrix-Based Market Structure Indicator in MQL5
+2026-12-04 17:55:37 [JURY] REJECT: Beyond the Clock (Part 1): Building Activity and Imbalance Bars in Python and MQL5
+2026-12-04 17:56:14 [JURY] REJECT: Position Management: Safe Pyramiding with a Unified Stop in MQL5
+2026-12-04 17:56:43 [JURY] REJECT: From Novice to Expert: Creating an MTF CRT Overlay Indicator in MQL5
+2026-12-04 17:57:05 [JURY] REJECT: MQL5 Trading Tools (Part 31): Creating an Interactive Tools Palette in MQL5
+2026-12-04 17:57:39 [JURY] REJECT: MetaTrader 5 Machine Learning Blueprint (Part 15): How to Calibrate Profit-Taking and Stop-Loss Targets from Synthetic Data
+2026-12-04 17:58:10 [JURY] PASS [Feature_Or_Filter]: Three MACD Filters on US_TECH100: Five Years of Broker Data
+2026-12-04 17:58:37 [JURY] REJECT: MetaTrader 5 Machine Learning Blueprint (Part 14): Transaction Cost Modeling for Triple-Barrier Labels in MQL5
+2026-12-04 17:59:01 [JURY] REJECT: Beyond GARCH (Part I): Mandelbrot's MMAR versus Engle's GARCH
+2026-12-04 17:59:29 [JURY] REJECT: From Matrices to Models: How to Build an ML Pipeline in MQL5 and Export It to ONNX
+2026-12-04 17:59:57 [JURY] REJECT: Feature Engineering for ML (Part 3): Session-Aware Time Features for Forex Machine Learning
+2026-12-04 18:00:03 [JURY] обработано: 12
