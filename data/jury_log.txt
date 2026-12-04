@@ -439,3 +439,15 @@
 2026-12-04 05:54:22 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 71): Weekend Gap Structure Mapping in MQL5
 2026-12-04 05:55:02 [JURY] PASS [Feature_Or_Filter]: MQL5 Wizard Techniques you should know (Part 93): Using Suffix Automation and an Auto Encoder in a Custom Money Management Class
 2026-12-04 05:55:08 [JURY] обработано: 9
+2026-12-04 09:35:52 [JURY] в очереди: 10
+2026-12-04 09:36:16 [JURY] REJECT: Beyond GARCH (Part IV): Partition Analysis in MQL5
+2026-12-04 09:36:48 [JURY] REJECT: MQL5 Bootstrap (I): Reusable Functions for Working with Positions and Orders
+2026-12-04 09:37:12 [JURY] REJECT: Beyond the Clock (Part 2): Building Runs Bars in MQL5
+2026-12-04 09:37:30 [JURY] REJECT: MQL5 Trading Tools (Part 33): Building a Rich Content Markup Documentation System for MQL5 Programs
+2026-12-04 09:37:58 [JURY] REJECT: Integrating AI into 3 Smart Money Concepts (SMC): OB, BOS, and FVG
+2026-12-04 09:38:24 [JURY] REJECT: News Filtering with MetaTrader 5 Economic Calendar and CSV Fallback
+2026-12-04 09:38:52 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 70): Turning Flag Pattern Signals into Automated Trade Execution
+2026-12-04 09:39:20 [JURY] REJECT: Position Management: Scaling Into Winners With A Falling-Risk Pyramid
+2026-12-04 09:39:51 [JURY] REJECT: Formulating Dynamic Multi-Pair EA (Part 9): Market Microstructure Execution Noise Filtering
+2026-12-04 09:40:23 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 92): Using B-Tree Indexing and a Bayesian NN in a Custom Signal Class
+2026-12-04 09:40:29 [JURY] обработано: 10

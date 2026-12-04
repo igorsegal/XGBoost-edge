@@ -167,3 +167,8 @@ https://www.mql5.com/en/articles/18605	no_trading_logic	Exchange Market Algorith
 https://www.mql5.com/en/articles/17675	no_test_results	Neural Networks in Trading: Anomaly Detection in the Frequency Domain (Final Part)	len=45000 edge=12 proof=0 test=0 grid=0
 https://www.mql5.com/en/articles/22786	title:canvas	MQL5 Trading Tools (Part 34): Replacing Native Chart Objects with an Interactive Canvas Drawing Layer	len=45000 edge=20 proof=0 test=15 grid=0
 https://www.mql5.com/en/articles/18672	no_test_results	Seasonality Indicator by Hours, Days of the Week, and Days of the Month	len=19866 edge=135 proof=4 test=0 grid=0
+https://www.mql5.com/en/articles/22709	no_trading_logic	Encoding Candlestick Patterns (Part 2): Modeling Price Action as an Ordered Sequence	len=28198 edge=6 proof=6 test=6 grid=0
+https://www.mql5.com/en/articles/18553	no_test_results	Application of the Grey Model in Technical Analysis of Financial Time Series	len=11336 edge=89 proof=3 test=0 grid=0
+https://www.mql5.com/en/articles/18566	no_trading_logic	Detecting and Classifying Fractal Patterns Using Machine Learning	len=3119 edge=2 proof=0 test=0 grid=0
+https://www.mql5.com/en/articles/18453	no_test_results	An Introduction to the Study of Fractal Market Structures Using Machine Learning	len=21600 edge=70 proof=0 test=1 grid=0
+https://www.mql5.com/en/articles/22608	title:sqlite	Trading with the MQL5 Economic Calendar (Part 12): SQLite Storage and Deduplication	len=45000 edge=34 proof=11 test=27 grid=0
