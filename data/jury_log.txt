@@ -415,3 +415,16 @@
 2026-12-03 21:58:43 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 74): Building an MQL5 Expert Advisor from Indicator Buffers
 2026-12-03 21:59:15 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 97): Using Convex Hull and a miniature GRU Network in a Custom Trailing Stop Class
 2026-12-03 21:59:21 [JURY] обработано: 11
+2026-12-04 01:49:18 [JURY] в очереди: 11
+2026-12-04 01:49:42 [JURY] REJECT: Neural Networks in Trading: Skill Hierarchy for Adaptive Agent Behavior (Final Part)
+2026-12-04 01:50:18 [JURY] REJECT: Neural Networks in Trading: Actor—Director—Critic
+2026-12-04 01:50:56 [JURY] REJECT: Neural Networks in Trading: Actor—Director—Critic (Final Part)
+2026-12-04 01:51:17 [JURY] REJECT: Implementing Partial Position Closing in MQL5
+2026-12-04 01:52:00 [JURY] REJECT: Feature Engineering for ML (Part 5): Microstructural Features in Python
+2026-12-04 01:52:34 [JURY] REJECT: Swing Extremes and Pullbacks (Part 4): Dynamic Pullback Depth Using Volatility Models
+2026-12-04 01:53:01 [JURY] REJECT: Engineering Trading Discipline into Code (Part 7): Automating Equity Protection Through Governance Logic
+2026-12-04 01:53:26 [JURY] REJECT: Position Management: A Reusable Trade Journal with Live Maximum Adverse Excursion, Maximum Favorable Excursion, and R-Multiple Tracking in MQL5
+2026-12-04 01:54:07 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 94): Using Reservoir Sampling and Linear Regression in a Custom Trailing Stop Class
+2026-12-04 01:54:28 [JURY] REJECT: Implementing a Fluent Interface Builder Pattern for MQL5 Order Construction
+2026-12-04 01:55:03 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 95): Using Disjoint Set Union and Deep Belief Network in a Custom Signal Class
+2026-12-04 01:55:09 [JURY] обработано: 11

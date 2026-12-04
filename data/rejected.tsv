@@ -157,3 +157,7 @@ https://www.mql5.com/en/articles/18363	no_trading_logic	Trading Options Without 
 https://www.mql5.com/en/articles/22681	no_test_results	Beyond the Clock (Part 3): Building an Indicator Window for Alternative Bars in MQL5	len=28244 edge=33 proof=1 test=1 grid=0
 https://www.mql5.com/en/articles/13110	no_trading_logic	Market Simulation: Getting started with SQL in MQL5 (IV)	len=28980 edge=7 proof=0 test=3 grid=0
 https://www.mql5.com/en/articles/22923	title:canvas	MQL5 Trading Tools (Part 37): Adding a Per-Object Property-Editing Ribbon to the Canvas Drawing Layer	len=45000 edge=18 proof=0 test=5 grid=0
+https://www.mql5.com/en/articles/22856	title:canvas	MQL5 Trading Tools (Part 36): Adding Shape and Annotation Tools with In-Place Label Editing to the Canvas Drawing Layer	len=45000 edge=2 proof=0 test=43 grid=0
+https://www.mql5.com/en/articles/22947	no_test_results	A Generic Object Pool in MQL5: Eliminating Heap Fragmentation in High-Frequency Indicators	len=25717 edge=53 proof=0 test=0 grid=0
+https://www.mql5.com/en/articles/18755	no_trading_logic	Extremal Optimization (EO)	len=41879 edge=5 proof=3 test=19 grid=0
+https://www.mql5.com/en/articles/22838	title:canvas	MQL5 Trading Tools (Part 35): Adding Channel, Pitchfork, Gann, and Fibonacci Tools to the Canvas Drawing Layer	len=45000 edge=4 proof=0 test=50 grid=0
