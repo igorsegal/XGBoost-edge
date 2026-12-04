@@ -1,10 +1,10 @@
 {
  "status": "finished",
- "started_utc": "2026-12-04 09:32:34",
+ "started_utc": "2026-12-04 13:40:27",
  "batch": "15",
  "collected": 15,
- "dropped_by_filter1": 5,
- "sent_to_jury_queue": 10,
+ "dropped_by_filter1": 6,
+ "sent_to_jury_queue": 9,
  "blocked": false,
  "cursor": {
   "section_idx": 0,
@@ -13,10 +13,10 @@
   "backfill_completed": false,
   "order": 2
  },
- "finished_utc": "2026-12-04 09:40:29",
+ "finished_utc": "2026-12-04 13:48:47",
  "queue": {
   "pending": 0,
-  "passed": 35,
-  "rejected": 280
+  "passed": 36,
+  "rejected": 288
  }
 }

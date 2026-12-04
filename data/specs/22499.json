@@ -1,0 +1,62 @@
+{
+ "url": "https://www.mql5.com/en/articles/22499",
+ "title": "MQL5 Wizard Techniques you should know (Part 89): Using Bitwise Vectorization with Perceptron Classifiers",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Entry is triggered when two deterministic, sequential conditions are satisfied: (1) the 64-bar pattern matches a pre-defined bullish/bearish signature in m_map (via bitwise hash check: !(m_map & (1 << current_state)) for long, inverse for short), AND (2) the perceptron activation sum — computed as bias plus sum of m_weights[i] for each i where the i-th bit of current_state is set — exceeds a positive, tunable threshold m_threshold. Direction is determined by which gate (long or short branch) evaluates true; the article states the algorithm gate alone produced only long trades, while the hybrid version added one short trade, implying directional logic is embedded in separate long/short evaluation paths using m_pattern_0 and IS_PATTERN_USAGE(0). The condition 'if (activation > m_threshold && m_threshold > 0.0)' is the explicit entry trigger for Layer 2; Layer 1 is a prerequisite filter. This constitutes a complete, deterministic, closed-bar rule.",
+ "entry_long": "true if (!(m_map & (1 << current_state))) AND (PerceptronInference(current_state) > m_threshold AND m_threshold > 0.0)",
+ "entry_short": "true if (m_map & (1 << current_state)) is false for long pattern AND PerceptronInference(current_state) > m_threshold AND m_threshold > 0.0 — inferred from 'the network successfully spotted and executed a highly profitable short trade' and 'inverse of the bullish' in Layer 1 short condition, with Layer 2 activation applied identically; the article confirms short entry occurred only in hybrid mode and was absent in pure algorithm mode.",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "",
+ "parameters": {
+  "lookback_bars": 64,
+  "m_threshold": "не указано конкретное значение, но описано как положительный, настраиваемый параметр для регулирования точности/частоты",
+  "m_bias": "не указано значение",
+  "m_weights": "массив из 64 элементов, значения не указаны",
+  "m_map": "64-битное целое число, значение не указано",
+  "m_pattern_0": "не указано значение"
+ },
+ "timeframes": [
+  "H4"
+ ],
+ "forex_pairs": [
+  "EURUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "GetVectorizedState uses Close() and Open() on closed bars indexed by start_index; no reference to current or future bar prices; PerceptronInference operates solely on precomputed uint64 state."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "Статья использует только MQL5 стандартные серии OHLC без ссылок на старшие таймфреймы; если бы использовались — они брались бы по закрытым барам, как подразумевается стандартной практикой MQL5."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "В статье явно указано использование только OHLC через USE_SERIES_HIGH + USE_SERIES_LOW + USE_SERIES_OPEN + USE_SERIES_CLOSE; tick_volume не упоминается ни разу."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Условие входа для длинных позиций — совпадение паттерна с m_map и превышение активации порога",
+   "quote": "if (!(m_map & (1 << current_state))) ... if (activation > m_threshold && m_threshold > 0.0)"
+  },
+  {
+   "about": "Условие входа для коротких позиций — обратное условие для m_map и то же условие активации",
+   "quote": "Looking at the function that checks for short conditions, one can see that it's the inverse of the bullish. ... the network successfully spotted and executed a highly profitable short trade"
+  },
+  {
+   "about": "Два слоя: алгоритмический фильтр (m_map) и нейронная дискриминация (активация > m_threshold)",
+   "quote": "We thus rely on an algorithmic gate acting as a primary filter, and a neural network gate serving as the final discriminator. ... if (activation > m_threshold && m_threshold > 0.0)"
+  },
+  {
+   "about": "Направление сделки определяется отдельными ветвями long/short с использованием m_pattern_0 и IS_PATTERN_USAGE(0)",
+   "quote": "result = m_pattern_0; ... if (IS_PATTERN_USAGE(0)) result = m_pattern_0;"
+  }
+ ],
+ "author_oos_metrics": "Drawdown reduced from 18.66% to 16.75%; profit factor decreased from 1.19 to 1.13; net profit USD 528.03 → USD 299.30; 11 → 10 total trades; 0 → 1 short trade — all measured in forward-walk test on EURUSD H4, 2026.01.01–2026.05.01.",
+ "summary": "Статья описывает детерминированное торговое правило на основе двух последовательных условий: битового хэш-совпадения с m_map и превышения взвешенной суммы активации персептрона над настраиваемым порогом m_threshold, вычисленных строго по 64 закрытым барам. Правило применимо к спот-форексу (EURUSD, H4), не требует tick_volume, не содержит репейнта и не использует данные будущего. Направление входа выводится однозначно из структуры кода и тестовых результатов: наличие короткой сделки в гибридном режиме при её отсутствии в чисто алгоритмическом подтверждает двунаправленность правила."
+}

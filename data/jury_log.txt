@@ -451,3 +451,15 @@
 2026-12-04 09:39:51 [JURY] REJECT: Formulating Dynamic Multi-Pair EA (Part 9): Market Microstructure Execution Noise Filtering
 2026-12-04 09:40:23 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 92): Using B-Tree Indexing and a Bayesian NN in a Custom Signal Class
 2026-12-04 09:40:29 [JURY] обработано: 10
+2026-12-04 13:43:30 [JURY] в очереди: 9
+2026-12-04 13:43:54 [JURY] REJECT: Evaluating the Quality of Forex Spread Trading Based on Seasonal Factors in MetaTrader 5
+2026-12-04 13:44:28 [JURY] битый JSON от роли prosecutor, повторяю один раз
+2026-12-04 13:45:01 [JURY] REJECT: Integrating MQL5 with Data Processing Packages (Part 9): Entropy-Based Adaptive Volatility
+2026-12-04 13:45:23 [JURY] REJECT: 3D Visualization Without External Libraries: How MetaTrader 5 Reveals Optimization Results via MQL5 + DX11
+2026-12-04 13:45:53 [JURY] REJECT: Beyond GARCH (Part III): Building the MMAR and the Verdict
+2026-12-04 13:46:23 [JURY] REJECT: Beyond GARCH (Part II): Measuring the Fractal Dimension of Markets
+2026-12-04 13:47:05 [JURY] PASS [Strategy]: MQL5 Wizard Techniques you should know (Part 89): Using Bitwise Vectorization with Perceptron Classifiers
+2026-12-04 13:47:32 [JURY] REJECT: Feature Engineering for ML (Part 4): Implementing Time Features in MQL5
+2026-12-04 13:48:08 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 90): Fenwick Tree Money Management with 1D CNN in MQL5
+2026-12-04 13:48:41 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 91): Using Skip Lists and a Hopfield Network in a Custom Trailing Class
+2026-12-04 13:48:47 [JURY] обработано: 9
