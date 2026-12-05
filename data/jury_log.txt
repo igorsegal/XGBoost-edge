@@ -525,3 +525,16 @@
 2026-12-05 09:40:06 [JURY] REJECT: Creating Custom Indicators in MQL5 (Part 10): Enhancing the Footprint Chart with Per-Bar Volume Sentiment Information Box
 2026-12-05 09:40:29 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 65): Building an MQL5 System to Monitor and Analyze Manually Drawn Fibonacci Levels
 2026-12-05 09:40:35 [JURY] обработано: 10
+2026-12-05 13:53:53 [JURY] в очереди: 11
+2026-12-05 13:54:17 [JURY] REJECT: Neural Networks in Trading: Integrating Chaos Theory into Time Series Forecasting (Final Part)
+2026-12-05 13:54:48 [JURY] REJECT: Neural Networks in Trading: Dual Clustering of Multivariate Time Series (DUET)
+2026-12-05 13:55:13 [JURY] REJECT: MetaTrader 5 Machine Learning Blueprint (Part 8): Bayesian Hyperparameter Optimization with Purged Cross-Validation and Trial Pruning
+2026-12-05 13:55:45 [JURY] REJECT: Mastering PD Arrays: Optimizing Trading from Imbalances in PD Arrays
+2026-12-05 13:56:12 [JURY] REJECT: The MQL5 Standard Library Explorer (Part 9): Using ALGLIB to Filter Excessive MA Crossover Signals
+2026-12-05 13:56:45 [JURY] PASS [Strategy]: Larry Williams Market Secrets (Part 15): Trading Hidden Smash Day Reversals with Market Context
+2026-12-05 13:57:13 [JURY] REJECT: Formulating Dynamic Multi-Pair EA (Part 7): Cross-Pair Correlation Mapping for Real-Time Trade Filtering
+2026-12-05 13:57:33 [JURY] REJECT: Engineering Trading Discipline into Code (Part 3): Enforcing Symbol-Level Trading Boundaries with a Whitelist System in MQL5
+2026-12-05 13:58:02 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 63): Automating Rising and Falling Wedge Detection in MQL5
+2026-12-05 13:58:25 [JURY] REJECT: Low-Frequency Quantitative Strategies in Metatrader 5: (Part 1) Setting Up An OLAP-Friendly Data Store
+2026-12-05 13:58:55 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 64): Synchronizing Manually Drawn Trendlines with Automated Monitoring
+2026-12-05 13:59:01 [JURY] обработано: 11
