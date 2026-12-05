@@ -501,3 +501,15 @@
 2026-12-05 01:51:24 [JURY] REJECT: Building a Trade Analytics System (Part 1): Foundation and System Architecture
 2026-12-05 01:51:54 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 66): Developing a Structured Head and Shoulders Scanner in MQL5
 2026-12-05 01:52:00 [JURY] обработано: 10
+2026-12-05 05:29:45 [JURY] в очереди: 10
+2026-12-05 05:30:00 [JURY] REJECT: Developing a Multi-Currency Expert Advisor (Part 26): Informer for Trading Instruments
+2026-12-05 05:30:32 [JURY] REJECT: Pair Trading: Algorithmic Trading with Auto Optimization Based on Z-Score Differences
+2026-12-05 05:31:05 [JURY] REJECT: Forex Arbitrage Trading: A Matrix Trading System for Return to Fair Value with Risk Control
+2026-12-05 05:31:31 [JURY] REJECT: Low-Frequency Quantitative Strategies in Metatrader 5: (Part 2) Backtesting a Lead/Lag Analysis in SQL and in Metatrader 5
+2026-12-05 05:31:59 [JURY] REJECT: MetaTrader 5 Machine Learning Blueprint (Part 10): Bet Sizing for Financial Machine Learning
+2026-12-05 05:32:31 [JURY] REJECT: Swing Extremes and Pullbacks in MQL5 (Part 3): Defining Structural Validity Beyond Simple Highs/Lows
+2026-12-05 05:32:54 [JURY] REJECT: MetaTrader 5 Machine Learning Blueprint (Part 12): Probability Calibration for Financial Machine Learning
+2026-12-05 05:33:19 [JURY] REJECT: Building a Correlation-Aware Multi-EA Portfolio Scorer in MQL5
+2026-12-05 05:33:52 [JURY] REJECT: Formulating Dynamic Multi-Pair EA (Part 8): Time-of-Day Capital Rotation Approach
+2026-12-05 05:34:25 [JURY] REJECT: Creating Custom Indicators in MQL5 (Part 11): Enhancing the Footprint Chart with Market Structure and Order Flow Layers
+2026-12-05 05:34:31 [JURY] обработано: 10
