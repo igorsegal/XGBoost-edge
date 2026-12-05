@@ -1,0 +1,67 @@
+{
+ "url": "https://www.mql5.com/en/articles/21133",
+ "title": "From Novice to Expert: Extending a Liquidity Strategy with Trend Filters",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "formula_and_logic": "Buy-limit orders are placed only when a demand liquidity zone is detected and the low of its base candle is strictly greater than the EMA(50) value calculated on closed bars (shift=1); sell-limit orders are placed only when a supply liquidity zone is detected and the high of its base candle is strictly less than the EMA(50) value calculated on closed bars (shift=1). The EMA(50) is computed on closing prices using exponential method. Directional permission is deterministic: AllowBuy(price) = (price > EMA50[1]), AllowSell(price) = (price < EMA50[1]). Liquidity zone detection logic is external (defined in prior article), but the filter’s conditional gate is fully specified and operates solely on OHLC of closed bars.",
+ "entry_long": "Buy-limit order placed at demand liquidity zone level if low of base candle > EMA(50) value (calculated on closed bar, shift=1).",
+ "entry_short": "Sell-limit order placed at supply liquidity zone level if high of base candle < EMA(50) value (calculated on closed bar, shift=1).",
+ "exit_rule": "Profit targets are prioritized at recent swing highs (for long) or swing lows (for short) in direction of prevailing trend; not specified how swing points are identified — не указан в статье.",
+ "stop_rule": "Stop-loss levels are anchored structurally: for buys, sl = lowB − offset; for sells, sl = highB + offset; 'offset' is not defined in text — не указан в статье.",
+ "feature_output": "",
+ "parameters": {
+  "EMA_period": 50,
+  "EMA_method": "MODE_EMA",
+  "EMA_applied_price": "PRICE_CLOSE",
+  "base_candle_shift": "not specified — refers to externally detected liquidity setup (prior article)"
+ },
+ "timeframes": [
+  "not explicitly listed, but implementation uses _Period from chart context — implied to be any timeframe supported by MQL5"
+ ],
+ "forex_pairs": [
+  "not explicitly listed, but testing used 'the same symbol... as in previous article' and code uses _Symbol — compatible with spot forex pairs"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "EMA value is read with shift=1 from closed bar via CopyBuffer, preventing use of incomplete current bar data."
+  },
+  "higher_tf": {
+   "status": "нет",
+   "note": "EMA is calculated on current chart's _Period and _Symbol — no reference to higher timeframes in filter logic."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Filter uses only OHLC and standard iMA — no tick volume, bid/ask, or order book data required."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Entry condition for buy orders",
+   "quote": "Buy-limit orders are allowed only when a demand liquidity zone is detected above the EMA 50."
+  },
+  {
+   "about": "Entry condition for sell orders",
+   "quote": "Sell-limit orders are allowed only when a supply liquidity zone is detected below the EMA 50."
+  },
+  {
+   "about": "Pseudocode defining exact entry logic",
+   "quote": "If a bullish liquidity setup is detected (demand zone): If low of the base candle > EMA value: Place a buy limit order at the zone."
+  },
+  {
+   "about": "EMA calculation uses closed bar (shift=1)",
+   "quote": "The default shift of 1 ensures the value comes from a fully closed candle. This avoids acting on incomplete data from the current bar and keeps the filter behavior stable during live trading and backtesting."
+  },
+  {
+   "about": "Permission logic definition",
+   "quote": "bool AllowBuy(double price) { return (price > Value(1)); }"
+  },
+  {
+   "about": "Implementation enforces directional alignment using EMA(50)",
+   "quote": "This logic effectively forces the system to participate only in trend-aligned pullbacks. Liquidity zones are no longer treated as reversal points, but as continuation opportunities."
+  }
+ ],
+ "author_oos_metrics": "не указан в статье",
+ "summary": "Статья описывает детерминированное торговое правило входа, расширяющее базовую ликвидностную стратегию с помощью фильтра тренда на основе EMA(50), рассчитанной по закрытым барам. Правило разрешает лимитные ордера только при совпадении направления ликвидностной зоны и положения её базового свечного экстремума относительно EMA. Статья не определяет, как вычисляются сами ликвидностные зоны, но это явно отнесено к предыдущей публикации, а текущий фильтр полностью самодостаточен и точно формализован для применения на закрытых барах спот-форекса."
+}

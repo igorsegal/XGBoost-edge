@@ -1,0 +1,69 @@
+{
+ "url": "https://www.mql5.com/en/articles/21228",
+ "title": "Larry Williams Market Secrets (Part 12): Context Based Trading of Smash Day Reversals",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Smash Day Buy reversal is triggered when the most recent closed bar (index 1) closes below the lows of the previous 'smashBuyLookbackBars' bars (indices 2 to lookbackBars+1), and is not an outside bar (i.e., its high > prior bar's high AND its low < prior bar's low). Smash Day Sell reversal is symmetric: most recent closed bar closes above the highs of the previous 'smashSellLookbackBars' bars and is not an outside bar. A setup remains valid for exactly 'smashSetupValidityBars' subsequent bars. Entry occurs either on first minute-bar close above (Buy) or below (Sell) the respective Smash Day bar’s high/low, or on immediate price cross of that level — both confirmed using only closed M1 bars. Supertrend filter requires lowerBandValues[1] ≠ EMPTY_VALUE for Buy, upperBandValues[1] ≠ EMPTY_VALUE for Sell. TDW filter permits trade only if IsTradingDayAllowed() returns true based on current bar’s day_of_week and user-configured booleans.",
+ "entry_long": "Price crosses above high of the Smash Day bar (index 1), optionally confirmed by full M1 bar close above it; allowed only if: (a) a valid Smash Day Buy setup exists, (b) setup has not expired (barsSinceSmash ≤ smashSetupValidityBars), (c) Supertrend filter is disabled OR lowerBandValues[1] ≠ EMPTY_VALUE, (d) IsTradingDayAllowed(iTime(_Symbol, timeframe, 0)) is true.",
+ "entry_short": "Price crosses below low of the Smash Day bar (index 1), optionally confirmed by full M1 bar close below it; allowed only if: (a) a valid Smash Day Sell setup exists, (b) setup has not expired (barsSinceSmash ≤ smashSetupValidityBars), (c) Supertrend filter is disabled OR upperBandValues[1] ≠ EMPTY_VALUE, (d) IsTradingDayAllowed(iTime(_Symbol, timeframe, 0)) is true.",
+ "exit_rule": "Take profit is set at entry ± (|entry − stop loss| × riskRewardRatio); not specified whether trailing or partial exits are used — не указан в статье",
+ "stop_rule": "Stop loss placed at low of Smash Day bar for Buy, at high of Smash Day bar for Sell.",
+ "feature_output": "",
+ "parameters": {
+  "smashBuyLookbackBars": 1,
+  "smashSellLookbackBars": 1,
+  "smashSetupValidityBars": 3,
+  "supertrendAtrPeriod": 10,
+  "supertrendAtrMultiplier": 1.5,
+  "riskRewardRatio": 3.0,
+  "riskPerTradePercent": 1.0
+ },
+ "timeframes": [
+  "PERIOD_CURRENT"
+ ],
+ "forex_pairs": [],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "All pattern detection, Supertrend evaluation, and entry logic use only closed bars (index ≥1 for D1, index ≥2 in lookback loop, index 1 in Supertrend bands, index 0/1 in M1 close array with ArraySetAsSeries(true)). No reference to current unconfirmed bar."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "Supertrend timeframe is configurable via supertrendTimeframe input and uses iCustom with that timeframe; article states 'Supertrend timeframe ... is configurable', and code confirms it's passed to iCustom — so higher TF values are taken from last closed bar of that TF, which is standard and correct."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "No tick volume, bid/ask spread, or order book data is used or required; only OHLC and indicator buffers."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Smash Day Buy definition: close below lows of previous bars",
+   "quote": "A Smash Day Buy setup is identified when a bar closes below the lows of a user-defined number of previous bars. This lookback depth is configurable and allows testing how different breakdown intensities influence reversals."
+  },
+  {
+   "about": "Smash Day Sell definition: close above highs of previous bars",
+   "quote": "A Smash Day Sell setup follows the same logic in reverse. The bar must close above the highs of a user-defined number of previous bars and must also not be an outside bar."
+  },
+  {
+   "about": "Outside bar exclusion logic",
+   "quote": "The bar must not be an outside bar, as it can expand in both directions and often represents noise rather than directional intent."
+  },
+  {
+   "about": "Setup validity window",
+   "quote": "Each detected setup is assigned a limited lifespan defined by a user-specified number of future bars. If the price fails to trigger an entry within this window, the setup is automatically discarded."
+  },
+  {
+   "about": "Entry condition for Buy",
+   "quote": "For Buy reversals, the price must move above the Smash Day bar's high."
+  },
+  {
+   "about": "Entry condition for Sell",
+   "quote": "For Sell reversals, the price must move below the low of the Smash Day bar."
+  }
+ ],
+ "author_oos_metrics": "",
+ "summary": "Статья описывает полностью детерминированную торговую стратегию на основе паттерна Smash Day с чёткими правилами входа, фильтрами контекста (Supertrend, день недели), управлением сроком действия сигнала и риском. Все расчёты основаны исключительно на закрытых барах без заглядывания вперёд. Стратегия применима к любым инструментам, включая спот-форекс, и может быть автоматизирована в MQL5 без изменений."
+}
