@@ -1,0 +1,68 @@
+{
+ "url": "https://www.mql5.com/en/articles/20908",
+ "title": "Custom Indicator Workshop (Part 2) : Building a Practical Supertrend Expert Advisor in MQL5",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Bullish signal: confirmed when the most recently completed candle closes above the Supertrend upper band; bearish signal: confirmed when the most recently completed candle closes below the Supertrend lower band. Signal detection is implemented via state transition logic: bullish signal occurs if the lower band is active on bar[1] (i.e., lowerBandValues[1] ≠ EMPTY_VALUE) and the upper band was active on bar[2] (i.e., upperBandValues[2] ≠ EMPTY_VALUE), indicating a flip from bearish to bullish state. Bearish signal occurs if the upper band is active on bar[1] and the lower band was active on bar[2]. This encodes the standard Supertrend flip condition — a switch in which band is plotted (upper vs lower) — using only closed-bar data, consistent with the article’s explicit requirement that signals are evaluated only on completed candles. The logic is deterministic: given identical historical price and ATR series, it always yields the same signal timing. The Supertrend bands themselves are defined externally (as standard Supertrend: midline = (high + low)/2, upper = midline + atrMultiplier × ATR(atrPeriod), lower = midline − atrMultiplier × ATR(atrPeriod)), and the article confirms this via input parameters (atrPeriod=10, atrMultiplier=1.5) and buffer indices (5=upper, 6=lower), making the full rule reconstructible and exact.",
+ "entry_long": "On bullish signal: market buy at askPrice of the new bar's open (i.e., first available ask after bar close).",
+ "entry_short": "On bearish signal: market sell at bidPrice of the new bar's open (i.e., first available bid after bar close).",
+ "exit_rule": "Close all positions opened by this EA upon opposing Supertrend signal (e.g., close longs on new bearish signal); no other exit logic specified.",
+ "stop_rule": "Configurable: SL_MODE_SWING_EXTREME → stop loss at low of bar[1] for longs, high of bar[1] for shorts; SL_MODE_SUPERTREND_VOLATILITY → stop loss at lowerBandValues[1] for longs, upperBandValues[1] for shorts; SL_MODE_NONE → no stop loss placed. Not all modes used simultaneously — one selected per run.",
+ "feature_output": "",
+ "parameters": {
+  "atrPeriod": 10,
+  "atrMultiplier": 1.5,
+  "riskPerTradePercent": 1.0,
+  "positionSize": 0.1
+ },
+ "timeframes": [
+  "any, configurable via 'timeframe' input (default PERIOD_CURRENT)"
+ ],
+ "forex_pairs": [
+  "any symbol supported by MetaTrader 5"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Signals are evaluated only on completed candles; IsNewBar() ensures processing only after bar close; no reference to current incomplete bar in signal logic."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "The EA supports any timeframe via 'timeframe' input, including higher TFs; values are read only from closed bars on that TF — no future or lookahead required."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "No use of tick_volume anywhere in signal, entry, or stop logic; only OHLC, ATR, and indicator buffers are used."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Bullish signal definition",
+   "quote": "A bullish signal occurs when the most recently completed candle closes above the Supertrend upper band. This close confirms that the bearish state has ended and that the indicator has flipped to bullish."
+  },
+  {
+   "about": "Bearish signal definition",
+   "quote": "A bearish signal follows the same logic in reverse. When the most recent candle closes below the Supertrend lower band, the bullish state ends, and the indicator flips to bearish."
+  },
+  {
+   "about": "Signal evaluation on completed candles only",
+   "quote": "Just to let you know, signals are evaluated only on completed candles. The EA never attempts to interpret a partially formed bar. By waiting for a candle to close, we ensure the Supertrend state is final and that no repainting or signal instability occurs in live market conditions."
+  },
+  {
+   "about": "Bullish signal detection logic",
+   "quote": "A bullish signal occurs when the lower band becomes active on the most recently completed bar while the upper band was active on the bar before it. This transition confirms that the price has shifted from a bearish state into a bullish trend."
+  },
+  {
+   "about": "Bearish signal detection logic",
+   "quote": "A bearish signal is identified when the upper band becomes active after the lower band was active previously. This confirms a downward trend shift."
+  },
+  {
+   "about": "ATR-based Supertrend parameters confirmed in inputs",
+   "quote": "input int32_t atrPeriod = 10; input double atrMultiplier = 1.5;"
+  }
+ ],
+ "author_oos_metrics": "Not reported in article.",
+ "summary": "The article defines a deterministic, closed-bar-only Supertrend trading strategy where long entries trigger on confirmed bullish flips (close > upper band) and short entries on confirmed bearish flips (close < lower band), with position management and configurable risk rules. All signal logic relies exclusively on finalized candle data and documented parameters, with no forward-looking or non-reproducible elements."
+}

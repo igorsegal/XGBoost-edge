@@ -550,3 +550,15 @@
 2026-12-05 17:49:01 [JURY] битый JSON от роли prosecutor, повторяю один раз
 2026-12-05 17:49:27 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 62): Building an Adaptive Parallel Channel Detection and Breakout System in MQL5
 2026-12-05 17:49:33 [JURY] обработано: 9
+2026-12-05 21:44:27 [JURY] в очереди: 10
+2026-12-05 21:44:57 [JURY] REJECT: Risk Management (Part 5): Integrating the Risk Management System into an Expert Advisor
+2026-12-05 21:45:25 [JURY] REJECT: Algorithmic Trading Strategies: AI and Its Road to Golden Pinnacles
+2026-12-05 21:45:53 [JURY] REJECT: Quantitative Analysis of Trends: Collecting Statistics in Python
+2026-12-05 21:46:28 [JURY] PASS [Strategy]: Custom Indicator Workshop (Part 2) : Building a Practical Supertrend Expert Advisor in MQL5
+2026-12-05 21:46:50 [JURY] REJECT: Python-MetaTrader 5 Strategy Tester (Part 05): Multi-Symbols and Timeframes Strategy Tester
+2026-12-05 21:47:10 [JURY] REJECT: The MQL5 Standard Library Explorer (Part 8) : The Hybrid Trades Journal Logging with CFile
+2026-12-05 21:47:38 [JURY] REJECT: Optimizing Liquidity Raids: Mastering the Difference Between Liquidity Raids and Market Structure Shifts
+2026-12-05 21:48:06 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 60): Objective Swing-Based Trendlines for Structural Analysis
+2026-12-05 21:48:41 [JURY] REJECT: Automating Market Memory Zones Indicator: Where Price is Likely to Return
+2026-12-05 21:49:16 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 61): Structural Slanted Trendline Breakouts with 3-Swing Validation
+2026-12-05 21:49:22 [JURY] обработано: 10
