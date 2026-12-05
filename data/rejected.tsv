@@ -186,3 +186,8 @@ https://www.mql5.com/en/articles/22139	title:canvas	MQL5 Trading Tools (Part 29)
 https://www.mql5.com/en/articles/18131	no_trading_logic	Trading Options Without Options (Part 1): Basic Theory and Emulation Through Underlying Assets	len=3523 edge=3 proof=2 test=2 grid=0
 https://www.mql5.com/en/articles/22216	title:json	Building a Trade Analytics System (Part 2): How to Capture Closed Trades and Send JSON in MQL5	len=37446 edge=45 proof=30 test=10 grid=0
 https://www.mql5.com/en/articles/17649	no_test_results	Neural Networks in Trading: Detecting Anomalies in the Frequency Domain (CATCH)	len=35259 edge=34 proof=1 test=2 grid=0
+https://www.mql5.com/en/articles/22129	no_trading_logic	MQL5 Trading Tools (Part 28): Filling Sweep Polygons for Butterfly Curve in MQL5	len=45000 edge=2 proof=0 test=6 grid=0
+https://www.mql5.com/en/articles/18192	no_trading_logic	Self-Learning Expert Advisor with a Neural Network Based on a Markov State-Transition Matrix	len=3450 edge=6 proof=3 test=4 grid=0
+https://www.mql5.com/en/articles/18103	no_test_results	Integrating Computer Vision into Trading in MQL5 (Part 2): Extending the Architecture to 2D RGB Image Analysis	len=12939 edge=33 proof=0 test=1 grid=0
+https://www.mql5.com/en/articles/18057	no_trading_logic	Camel Algorithm (CA)	len=39895 edge=4 proof=3 test=22 grid=0
+https://www.mql5.com/en/articles/22105	title:canvas	MQL5 Trading Tools (Part 27): Rendering Parametric Butterfly Curve on Canvas	len=45000 edge=10 proof=0 test=1 grid=0

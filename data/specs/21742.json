@@ -1,0 +1,78 @@
+{
+ "url": "https://www.mql5.com/en/articles/21742",
+ "title": "Automating Market Entropy Indicator: Trading System Based on Information Theory",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Buy signal is triggered if: (1) fast entropy crosses above slow entropy (fastEntropyBuffer[i] > slowEntropyBuffer[i] && fastEntropyBuffer[i-1] <= slowEntropyBuffer[i-1]), OR (2) compression breakout (compressionState[i] == 1 AND entropyBuffer[i] > 0.20 AND entropyBuffer[i] < 0.50), OR (3) decompression end with positive momentum (compressionState[i-1] == -1 AND compressionState[i] != -1 AND momentumBuffer[i] > 0); additionally, for crossover-only triggers, entropy must be < 0.70. Sell signal is triggered if: (1) fast entropy crosses below slow entropy (fastEntropyBuffer[i] < slowEntropyBuffer[i] && fastEntropyBuffer[i-1] >= slowEntropyBuffer[i-1]), OR (2) chaotic regime entry (regime[i] == 2 AND regime[i-1] != 2), OR (3) strong negative divergence (divergenceBuffer[i] < -SignalThreshold AND abs(divergenceBuffer[i]) > abs(divergenceBuffer[i-1])), OR (4) compression end with negative momentum (compressionState[i-1] == 1 AND compressionState[i] != 1 AND momentumBuffer[i] < 0); additionally, for crossover-only triggers, entropy must be > 0.50. All conditions use only closed-bar data (i and i−1 indices), no forward-looking windows or future bars.",
+ "entry_long": "fastEntropyBuffer[i] > slowEntropyBuffer[i] && fastEntropyBuffer[i-1] <= slowEntropyBuffer[i-1] || compressionState[i] == 1 && entropyBuffer[i] > 0.20 && entropyBuffer[i] < 0.50 || compressionState[i-1] == -1 && compressionState[i] != -1 && momentumBuffer[i] > 0",
+ "entry_short": "fastEntropyBuffer[i] < slowEntropyBuffer[i] && fastEntropyBuffer[i-1] >= slowEntropyBuffer[i-1] || regime[i] == 2 && regime[i-1] != 2 || divergenceBuffer[i] < -SignalThreshold && MathAbs(divergenceBuffer[i]) > MathAbs(divergenceBuffer[i-1]) || compressionState[i-1] == 1 && compressionState[i] != 1 && momentumBuffer[i] < 0",
+ "exit_rule": "not specified in article",
+ "stop_rule": "StopLoss points from entry (fixed value, not adaptive)",
+ "feature_output": "",
+ "parameters": {
+  "EntropyPeriod": 50,
+  "SmoothingPeriod": 10,
+  "MomentumPeriod": 5,
+  "FastEntropyPeriod": 20,
+  "SlowEntropyPeriod": 100,
+  "PriceStep": 1,
+  "SignalThreshold": 0.15,
+  "CompressionZone": 0.3,
+  "DecompressionZone": 0.5,
+  "CompressionBars": 5,
+  "MinSignalGap": 10,
+  "StopLoss": 100,
+  "TakeProfit": 200,
+  "UseDailyReset": true
+ },
+ "timeframes": [
+  "any"
+ ],
+ "forex_pairs": [
+  "any"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "All calculations use only indices ≤ i and i−1; no forward-looking windows or recalculation after bar close — no repaint."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "No higher time frame values are used in signal logic; all buffers computed from current _Period bars only."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "No tick volume used anywhere in calculations or signals."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Buy signal crossover condition",
+   "quote": "bool crossUp = (fastEntropyBuffer[i] > slowEntropyBuffer[i] && fastEntropyBuffer[i-1] <= slowEntropyBuffer[i-1]);"
+  },
+  {
+   "about": "Buy signal compression breakout condition",
+   "quote": "bool compressionBreakout = (compressionState[i] == 1 && entropyBuffer[i] > 0.20 && entropyBuffer[i] < 0.50);"
+  },
+  {
+   "about": "Buy signal decompression end condition",
+   "quote": "bool decompressionEnd = (compressionState[i-1] == -1 && compressionState[i] != -1 && momentumBuffer[i] > 0);"
+  },
+  {
+   "about": "Sell signal crossover condition",
+   "quote": "bool crossDown = (fastEntropyBuffer[i] < slowEntropyBuffer[i] && fastEntropyBuffer[i-1] >= slowEntropyBuffer[i-1]);"
+  },
+  {
+   "about": "Sell signal chaotic regime entry condition",
+   "quote": "bool chaoticEntry = (regime[i] == 2 && regime[i-1] != 2);"
+  },
+  {
+   "about": "Sell signal strong negative divergence condition",
+   "quote": "bool strongDivergence = (divergenceBuffer[i] < -SignalThreshold && MathAbs(divergenceBuffer[i]) > MathAbs(divergenceBuffer[i-1]));"
+  }
+ ],
+ "author_oos_metrics": "",
+ "summary": "Статья описывает полностью детерминированную торговую стратегию на основе энтропии рынка, реализованную как MQL5 Expert Advisor. Все сигналы входа определены через точные булевы условия над закрытыми барами, использующие только исторические значения буферов (индексы i и i−1), без заглядывания вперёд, без перерисовки и без неприменимых данных. Стратегия применима на любом таймфрейме и валютной паре спот-форекса."
+}

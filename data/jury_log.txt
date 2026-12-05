@@ -489,3 +489,15 @@
 2026-12-04 21:50:21 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 87): Volatility-Scaled Money Management with Monotonic Queue in MQL5
 2026-12-04 21:50:54 [JURY] REJECT: MQL5 Wizard Techniques you should know (Part 88): Using Blooms Filter with a Custom Trailing Class
 2026-12-04 21:51:00 [JURY] обработано: 10
+2026-12-05 01:47:08 [JURY] в очереди: 10
+2026-12-05 01:47:31 [JURY] REJECT: Hidden Markov Models in Machine Learning-Based Trading Systems
+2026-12-05 01:48:00 [JURY] REJECT: Price Movement: Mathematical Models and Technical Analysis
+2026-12-05 01:48:32 [JURY] REJECT: Markov Chain-Based Matrix Forecasting Model
+2026-12-05 01:49:00 [JURY] REJECT: Engineering Trading Discipline into Code (Part 4): Enforcing Trading Hours and News Disabling in MQL5
+2026-12-05 01:49:18 [JURY] REJECT: Overcoming Accessibility Problems in MQL5 Trading Tools (Part III): Bidirectional Speech Communication Between a Trader and an Expert Advisor
+2026-12-05 01:49:58 [JURY] PASS [Strategy]: Automating Market Entropy Indicator: Trading System Based on Information Theory
+2026-12-05 01:50:29 [JURY] REJECT: From Novice to Expert: Automating Base-Candle Geometry for Liquidity Zones in MQL5
+2026-12-05 01:51:02 [JURY] PASS [Feature_Or_Filter]: How to Detect Round-Number Liquidity in MQL5
+2026-12-05 01:51:24 [JURY] REJECT: Building a Trade Analytics System (Part 1): Foundation and System Architecture
+2026-12-05 01:51:54 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 66): Developing a Structured Head and Shoulders Scanner in MQL5
+2026-12-05 01:52:00 [JURY] обработано: 10

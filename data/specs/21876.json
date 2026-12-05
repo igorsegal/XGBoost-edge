@@ -1,0 +1,74 @@
+{
+ "url": "https://www.mql5.com/en/articles/21876",
+ "title": "How to Detect Round-Number Liquidity in MQL5",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Feature_Or_Filter",
+ "reject_reason": "",
+ "formula_and_logic": "ZeroSize is a deterministic, integer-valued market feature computed per price level (not per bar time-series) as the count of trailing zeros in the string representation of the normalized price. Normalization: round(price / tick_size) * tick_size, where tick_size = SYMBOL_TRADE_TICK_SIZE. String conversion: DoubleToString(price, _Digits), then decimal point removed; trailing zeros counted from rightmost character until non-zero digit. ZeroSize quantifies institutional liquidity strength at a given price level and serves as a static filter: only levels with ZeroSize ≥ minZero (user-configurable threshold) are considered valid for trading or visualization. The article explicitly states this metric is usable as a 'quality criterion', 'numeric measure of level strength', and 'filter' — and that it enables 'objective historical backtesting'.",
+ "entry_long": "",
+ "entry_short": "",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "ZeroSize: integer in range [0,5], representing the count of trailing zeros in the normalized price string; used as a binary filter — levels with ZeroSize ≥ minZero are active (e.g., minZero=3 for intraday), others are discarded. Not a time-series signal itself, but a discrete, computable property of price that can be precomputed for all candidate levels and used to define confluence zones or trigger downstream logic (e.g., 'if current bar’s high/low crosses a ZeroSize≥4 level AND RSI>70 → candidate signal').",
+ "parameters": {
+  "InpMinZeroCount": 3,
+  "minZero": "не указано имя параметра в тексте, но значение по умолчанию 3 приведено в коде как InpMinZeroCount"
+ },
+ "timeframes": [
+  "M1",
+  "M15",
+  "M30",
+  "H4",
+  "Daily",
+  "Weekly",
+  "MN1"
+ ],
+ "forex_pairs": [
+  "AUDUSD",
+  "GBPUSD",
+  "USDJPY"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "GetZeroCount operates on iClose(_Symbol, _Period, 0) — the last closed bar’s close price — which is fixed at bar close and does not change; no future data or recalculation on same bar."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "Article states higher-timeframe levels (e.g., MN1) carry more authority and confluence matters, but the core GetZeroCount function itself uses only current symbol and timeframe; any higher-TF level must be sourced separately — however, the article does not require higher-TF values *within* the ZeroSize computation, so no dependency exists in the formula."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "ZeroSize depends solely on price, _Digits, and SYMBOL_TRADE_TICK_SIZE; no tick volume, order book, or microstructure data beyond standard quote fields is used."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "ZeroSize definition and computation via trailing zero count after string normalization",
+   "quote": "The centerpiece of this indicator is the GetZeroCount function. It iterates backward through the price string, counting how many consecutive trailing zeros are present. This value directly correlates to the level's psychological and institutional significance."
+  },
+  {
+   "about": "Normalization step using SYMBOL_TRADE_TICK_SIZE to avoid floating-point errors",
+   "quote": "1. Align the price with the symbol's tick size to handle precision artifacts double tickSize = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE); if (tickSize > 0) price = MathRound(price / tickSize) * tickSize;"
+  },
+  {
+   "about": "String conversion using DoubleToString with _Digits to ensure UI-consistent representation",
+   "quote": "2. Convert to string with the symbol's specific digits string priceStr = DoubleToString(price, _Digits); 3. Remove decimal point to analyze the sequence of digits StringReplace(priceStr, \".\", \"\");"
+  },
+  {
+   "about": "Trailing zero counting logic",
+   "quote": "4. Count trailing zeros from right to left for (int i = len - 1; i >= 0; i--) { if (StringSubstr(priceStr, i, 1) == \"0\") zeroCount++; else break; }"
+  },
+  {
+   "about": "ZeroSize used as a filter for level rendering and strategy filtering",
+   "quote": "Filtering: Apply the minZero threshold to determine if the level should be rendered on the chart. ... Focus primarily on ZeroSize of 4 (Major Psych Levels) for significant trend reversals."
+  },
+  {
+   "about": "ZeroSize is a numeric, testable, reproducible metric enabling backtesting",
+   "quote": "We formalize a quality criterion for 'correct detection' across instruments and timeframes. We introduce the ZeroSize metric as a numeric measure of level strength. ... This package can be integrated into indicators, alert systems or EAs and validated across symbols and Digits/TickSize configurations."
+  }
+ ],
+ "author_oos_metrics": "не указано в статье",
+ "summary": "Статья определяет ZeroSize как точный, детерминированный рыночный признак — целочисленную метрику силы уровня ликвидности, вычисляемую по закрытому бару через нормализацию цены по тик-сайзу и подсчёт конечных нулей в строковом представлении. Признак применим на всех спот-форекс парах и таймфреймах, не требует данных будущего, не зависит от объёма и не содержит фатальных пороков. Он служит фильтром для уровней, а не правилом входа, что соответствует типу Feature_Or_Filter."
+}
