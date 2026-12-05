@@ -1,0 +1,62 @@
+{
+ "url": "https://www.mql5.com/en/articles/21372",
+ "title": "Neuro-Structural Trading Engine — NSTE (Part I): How to Build a Prop-Firm-Safe Multi-Account System",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Feature_Or_Filter",
+ "reject_reason": "",
+ "formula_and_logic": "Compression ratio = len(original_bytes) / len(compressed_bytes), where original_bytes is the byte representation of the last 100 closed 1-minute closing prices, compressed with zlib at level 9. Ratio >= 3.5 → CLEAN regime → permits trading; ratio >= 2.5 and < 3.5 → VOLATILE → HOLD; ratio < 2.5 → CHOPPY → HOLD. This is a deterministic, binary market structure filter computed solely from closed-bar close prices — no future data, no lookahead, no model-dependent logic.",
+ "entry_long": "",
+ "entry_short": "",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "compression_ratio: scalar value in [1.0, ~5.0], used as a binary gate — only values >= 3.5 permit trade execution (i.e., acts as a pre-trade filter to enable/disable signal processing); values below 3.5 suppress all entries regardless of direction.",
+ "parameters": {
+  "n_closes": 100,
+  "compression_level": 9,
+  "clean_threshold": 3.5,
+  "volatile_threshold": 2.5
+ },
+ "timeframes": [
+  "M1"
+ ],
+ "forex_pairs": [],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Расчёт основан исключительно на 100 закрытых барах M1 — перерисовки и заглядывания вперёд нет."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "Статья не использует данные старшего ТФ; если бы использовала — замена на закрытый бар устраняет проблему, но здесь она не требуется."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Фильтр использует только цены закрытия, объём не участвует."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "определение расчёта compression ratio",
+   "quote": "Take the last 100 closing prices from the 1-minute chart Convert to bytes using Python's struct.pack Compress with zlib at maximum compression level 9 Calculate: ratio = len(original_bytes) / len(compressed_bytes)"
+  },
+  {
+   "about": "пороги режимов и их торговые последствия",
+   "quote": "ratio >= 3.5 -> CLEAN regime -> Market is structured, TRADE ratio >= 2.5 -> VOLATILE regime -> Moderate structure, HOLD ratio < 2.5 -> CHOPPY regime -> Random noise, HOLD"
+  },
+  {
+   "about": "единственное условие для торговли",
+   "quote": "Only trades during CLEAN regime. This single filter eliminates a massive percentage of losing trades that occur in choppy conditions."
+  },
+  {
+   "about": "детерминированность и применимость на закрытых барах",
+   "quote": "The algorithm implementation is straightforward: Take the last 100 closing prices from the 1-minute chart Convert to bytes using Python's struct.pack Compress with zlib at maximum compression level 9"
+  },
+  {
+   "about": "назначение фильтра — разрешать/запрещать сделки",
+   "quote": "Only trades during CLEAN regime. This single filter eliminates a massive percentage of losing trades that occur in choppy conditions. In backtesting, the compression filter alone improved the system's win rate by approximately 12 percentage points compared to trading in all regimes."
+  }
+ ],
+ "author_oos_metrics": "",
+ "summary": "Статья описывает детерминированный, вычислимый по закрытым барам признак — коэффициент сжатия ценового ряда из 100 последних закрытий M1, который служит бинарным фильтром: значения ≥ 3.5 разрешают торговлю, остальные запрещают. Признак не требует будущих данных, не зависит от обученной модели и может быть напрямую использован как входной фильтр в любой системе, включая XGBoost или ручные правила."
+}

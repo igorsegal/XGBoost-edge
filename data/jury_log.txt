@@ -513,3 +513,15 @@
 2026-12-05 05:33:52 [JURY] REJECT: Formulating Dynamic Multi-Pair EA (Part 8): Time-of-Day Capital Rotation Approach
 2026-12-05 05:34:25 [JURY] REJECT: Creating Custom Indicators in MQL5 (Part 11): Enhancing the Footprint Chart with Market Structure and Order Flow Layers
 2026-12-05 05:34:31 [JURY] обработано: 10
+2026-12-05 09:35:53 [JURY] в очереди: 10
+2026-12-05 09:36:15 [JURY] REJECT: Neural Networks in Trading: Dual Clustering of Multivariate Time Series (Final Part)
+2026-12-05 09:36:41 [JURY] REJECT: Neural Networks in Trading: Adaptive Detection of Market Anomalies (DADA)
+2026-12-05 09:37:11 [JURY] REJECT: MQL5 Trading Tools (Part 26): Integrating Frequency Binning, Entropy, and Chi-Square in Visual Analyzer
+2026-12-05 09:37:47 [JURY] REJECT: Neuro-Structural Trading Engine — NSTE (Part II): Jardine's Gate Six-Gate Quantum Filter
+2026-12-05 09:38:17 [JURY] PASS [Feature_Or_Filter]: Neuro-Structural Trading Engine — NSTE (Part I): How to Build a Prop-Firm-Safe Multi-Account System
+2026-12-05 09:38:45 [JURY] REJECT: The MQL5 Standard Library Explorer (Part 10): Polynomial Regression Channel
+2026-12-05 09:39:16 [JURY] REJECT: From Novice to Expert: Adaptive Risk Management for Liquidity Strategies
+2026-12-05 09:39:39 [JURY] REJECT: Creating Custom Indicators in MQL5 (Part 9): Order Flow Footprint Chart with Price Level Volume Tracking
+2026-12-05 09:40:06 [JURY] REJECT: Creating Custom Indicators in MQL5 (Part 10): Enhancing the Footprint Chart with Per-Bar Volume Sentiment Information Box
+2026-12-05 09:40:29 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 65): Building an MQL5 System to Monitor and Analyze Manually Drawn Fibonacci Levels
+2026-12-05 09:40:35 [JURY] обработано: 10

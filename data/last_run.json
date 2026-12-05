@@ -1,6 +1,6 @@
 {
  "status": "finished",
- "started_utc": "2026-12-05 05:26:29",
+ "started_utc": "2026-12-05 09:32:43",
  "batch": "15",
  "collected": 15,
  "dropped_by_filter1": 5,
@@ -13,10 +13,10 @@
   "backfill_completed": false,
   "order": 2
  },
- "finished_utc": "2026-12-05 05:34:31",
+ "finished_utc": "2026-12-05 09:40:35",
  "queue": {
   "pending": 0,
-  "passed": 41,
-  "rejected": 325
+  "passed": 42,
+  "rejected": 334
  }
 }
