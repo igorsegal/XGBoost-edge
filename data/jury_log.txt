@@ -562,3 +562,17 @@
 2026-12-05 21:48:41 [JURY] REJECT: Automating Market Memory Zones Indicator: Where Price is Likely to Return
 2026-12-05 21:49:16 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 61): Structural Slanted Trendline Breakouts with 3-Swing Validation
 2026-12-05 21:49:22 [JURY] обработано: 10
+2026-12-06 01:37:38 [JURY] в очереди: 12
+2026-12-06 01:38:04 [JURY] REJECT: Swap Arbitrage in Forex: Building a Synthetic Portfolio and Generating a Consistent Swap Flow
+2026-12-06 01:38:31 [JURY] REJECT: Employing Game Theory Approaches in Trading Algorithms
+2026-12-06 01:38:59 [JURY] REJECT: Exploring Machine Learning in Unidirectional Trend Trading Using Gold as a Case Study
+2026-12-06 01:39:26 [JURY] REJECT: Integrating Computer Vision into Trading in MQL5 (Part 1): Creating Basic Functions
+2026-12-06 01:39:56 [JURY] REJECT: Formulating Dynamic Multi-Pair EA (Part 6): Adaptive Spread Sensitivity for High-Frequency Symbol Switching
+2026-12-06 01:40:16 [JURY] REJECT: Integrating External Applications with MQL5 Community OAuth
+2026-12-06 01:40:54 [JURY] REJECT: Graph Theory: Traversal Breadth-First Search (BFS) Applied in Trading
+2026-12-06 01:41:32 [JURY] PASS [Feature_Or_Filter]: From Novice to Expert: Statistical Validation of Supply and Demand Zones
+2026-12-06 01:42:08 [JURY] PASS [Strategy]: Larry Williams Market Secrets (Part 9): Patterns to Profit
+2026-12-06 01:42:41 [JURY] сбой на https://www.mql5.com/en/articles/21109: bad verdict - останется в очереди
+2026-12-06 01:43:07 [JURY] PASS [Strategy]: From Novice to Expert: Developing a Liquidity Strategy
+2026-12-06 01:43:48 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 59): Using Geometric Asymmetry to Identify Precision Breakouts from Fractal Consolidation
+2026-12-06 01:43:54 [JURY] обработано: 11

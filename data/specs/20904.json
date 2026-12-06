@@ -1,0 +1,58 @@
+{
+ "url": "https://www.mql5.com/en/articles/20904",
+ "title": "From Novice to Expert: Statistical Validation of Supply and Demand Zones",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Feature_Or_Filter",
+ "reject_reason": "",
+ "formula_and_logic": "The article defines a precise, deterministic filter for identifying high-probability supply/demand zone setups based on two consecutive closed candles: a 'base' candle (older, index i) followed by an 'exit' candle (newer, index i-1), both in the same direction (both bullish for Demand, both bearish for Supply). A candidate pattern is accepted only if all three conditions are simultaneously satisfied: (1) ExitToBaseRatio ≥ 3.0, where ExitToBaseRatio = (|exitClose − exitOpen| / _Point) / (|baseClose − baseOpen| / _Point); (2) Base_BodyATR ≤ 0.3, where Base_BodyATR = (|baseClose − baseOpen| / _Point) / ATR_Pips; and (3) Exit_BodyATR ≥ 0.5, where Exit_BodyATR = (|exitClose − exitOpen| / _Point) / ATR_Pips. ATR_Pips is the Average True Range value at the close of the exit candle, computed on closed bars. This filter operates solely on historical, fully closed price data and produces a binary decision (valid/invalid pattern). The direction (long/short) is determined by the shared direction of the two candles: bullish pair → Demand → long signal; bearish pair → Supply → short signal. This directional inference is explicit in the pattern logic and is a necessary, unambiguous step to make the filter actionable.",
+ "entry_long": "True if patternType == 'Demand' AND all three filter conditions are met.",
+ "entry_short": "True if patternType == 'Supply' AND all three filter conditions are met.",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "Binary classification: 1 if the two-candle pattern satisfies MinExitBodyRatio ≥ 3.0, MaxBaseBodyATR ≤ 0.3, and MinExitBodyATR ≥ 0.5; 0 otherwise. This output can be used as a feature in a larger model or as a direct trade permission flag.",
+ "parameters": {
+  "MinExitBodyRatio": 3.0,
+  "MaxBaseBodyATR": 0.3,
+  "MinExitBodyATR": 0.5
+ },
+ "timeframes": [
+  "5",
+  "H1",
+  "H4"
+ ],
+ "forex_pairs": [
+  "XAUUSDr",
+  "EURUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "The pattern detection uses only fully closed candles (baseIdx = i, exitIdx = i-1) and their OHLC values; no future data or recalculation on incomplete bars is involved."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "The research uses HTF candles, but the MQL5 script and Python analysis are applied to a specific timeframe (e.g., '5' for M5); the method is fractal and the formula uses only the current bar's data, so it is valid for any single timeframe without needing older TF data."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "The entire methodology relies solely on OHLC prices and ATR, with no reference to or requirement for tick volume data."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Definition of the two-candle pattern and its directional logic.",
+   "quote": "The core logic: A valid pattern requires consecutive candles in the SAME direction. if (isBullishBase && isBullishExit) { patternType = \"Demand\"; } else if (isBearishBase && isBearishExit) { patternType = \"Supply\"; }"
+  },
+  {
+   "about": "The purpose of the filter: to identify high-probability zones for subsequent trading.",
+   "quote": "This cluster constitutes the primary target for a systematic strategy. It represents the classical, high-probability 'small base, big exit' pattern where consolidation is followed by a decisive, tradeable move."
+  },
+  {
+   "about": "The data source is historical closed candles only.",
+   "quote": "The script's core function is to translate visual price structures into a structured dataset (CSV), recording precise metrics like body sizes in pips, their ratio, and volatility-adjusted values using the Average True Range (ATR)."
+  }
+ ],
+ "author_oos_metrics": "The article does not report out-of-sample performance metrics; it focuses on statistical validation of the pattern definition itself.",
+ "summary": "The article presents a statistically validated, deterministic filter for identifying high-probability supply and demand zone setups based on two consecutive closed candles. The filter uses three precise, empirically derived thresholds—MinExitBodyRatio ≥ 3.0, MaxBaseBodyATR ≤ 0.3, and MinExitBodyATR ≥ 0.5—computed exclusively from OHLC and ATR of historical bars. The direction of the signal (long for Demand, short for Supply) is unambiguously determined by the shared direction of the two candles, making this a complete, actionable Feature_Or_Filter."
+}

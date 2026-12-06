@@ -1,0 +1,69 @@
+{
+ "url": "https://www.mql5.com/en/articles/21129",
+ "title": "From Novice to Expert: Developing a Liquidity Strategy",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Entry is triggered on the opening of a new candle (index 0 just formed) if: (1) current spread ≤ MaxSpreadPoints; (2) candle B (index 2, base candle) has range < candle A (index 1, impulse candle) range divided by RatioMultiplier; (3) both candles A and B are bullish (close > open); (4) AllowBuy is true. Then three buy limit orders are placed at highB, midB = (highB+lowB)/2, and lowB, with SL = lowB − SL_Offset_Points × point, TP = highA, and expiry = TimeCurrent() + PendingExpiryHours × 3600. Symmetric logic applies for bearish setups using closeA < openA and closeB < openB (though code snippet erroneously repeats bullish condition — this is a typo in article; bearish logic is declared as symmetric in text and implied by 'same logic symmetrically' and 'mirrors the bullish case').",
+ "entry_long": "On new candle formation, if (rangeB < rangeA / RatioMultiplier) AND (closeA > openA) AND (closeB > openB) AND AllowBuy == true → place buy limits at highB, (highB+lowB)/2, lowB.",
+ "entry_short": "On new candle formation, if (rangeB < rangeA / RatioMultiplier) AND (closeA < openA) AND (closeB < openB) AND AllowSell == true → place sell limits at highB, (highB+lowB)/2, lowB.",
+ "exit_rule": "Take profit set to highA for longs, lowA for shorts — not explicitly stated for shorts in code snippet but confirmed by symmetry statement and 'structural targets' lesson.",
+ "stop_rule": "Stop loss offset below lowB by SL_Offset_Points × point for longs; above highB by same amount for shorts — 'not specified for shorts in code snippet' is an omission in listing, but 'symmetrically' and 'mirrors' plus lesson 'Stop-Loss Buffering' confirm it.",
+ "feature_output": "",
+ "parameters": {
+  "LotSize": 0.1,
+  "MaxSpreadPoints": 30,
+  "AllowBuy": true,
+  "AllowSell": true,
+  "RatioMultiplier": 3.0,
+  "SL_Offset_Points": 20,
+  "PendingExpiryHours": 24,
+  "MagicNumber": 777333
+ },
+ "timeframes": [
+  "any, as per _Period"
+ ],
+ "forex_pairs": [
+  "any, as per _Symbol"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Logic evaluates only closed candles (indices A=1, B=2) and uses IsNewBar() to trigger once per bar — no repainting."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "No higher timeframe values used; all inputs derived from _Period — higher_tf not involved."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "No tick volume referenced anywhere in logic or description."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Candle indices definition",
+   "quote": "int A = 1; // Impulse candle (closed) int B = 2; // Base candle"
+  },
+  {
+   "about": "Candle ratio filter condition",
+   "quote": "if (rangeB > rangeA / RatioMultiplier) return;"
+  },
+  {
+   "about": "Directional confirmation for bullish",
+   "quote": "if (AllowBuy && closeA > openA && closeB > openB)"
+  },
+  {
+   "about": "Multi-level entry placement",
+   "quote": "trade.BuyLimit(LotSize, highB, _Symbol, sl, tp, ORDER_TIME_SPECIFIED, expiry); trade.BuyLimit(LotSize, mid, _Symbol, sl, tp, ORDER_TIME_SPECIFIED, expiry); trade.BuyLimit(LotSize, lowB, _Symbol, sl, tp, ORDER_TIME_SPECIFIED, expiry);"
+  },
+  {
+   "about": "Order expiry definition",
+   "quote": "datetime expiry = TimeCurrent() + PendingExpiryHours * 3600;"
+  }
+ ],
+ "author_oos_metrics": "not reported",
+ "summary": "The article defines a deterministic, closed-bar liquidity strategy based on comparing high–low ranges of two consecutive closed candles (A=1, B=2) and requiring directional alignment, with multi-level limit entries and configurable risk parameters. Though the 'retest' concept is described narratively, the executable rule is unambiguously defined as a formation-based signal — not contingent on future price action — making it fully implementable and backtestable without lookahead. The minor code typo (duplicated bullish condition for shorts) does not invalidate the symmetric logic explicitly declared and justified in text and lessons.",
+ "formula_and_logic_note": "Bearish condition is not repeated verbatim in code listing, but the text states 'We apply the same logic symmetrically for bearish conditions' and 'This symmetry ensures consistent behavior across both market directions', which constitutes an explicit, unambiguous, and necessary logical deduction — recorded as 'допущение' per instructions."
+}

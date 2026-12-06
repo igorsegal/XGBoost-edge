@@ -1,0 +1,67 @@
+{
+ "url": "https://www.mql5.com/en/articles/21063",
+ "title": "Larry Williams Market Secrets (Part 9): Patterns to Profit",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Each strategy is a deterministic rule based on closed bars only. Entry requires: (1) pattern detection using only fully closed bars (index ≥ 1), and (2) volatility breakout entry level computed as current open ± (previous bar range × multiplier), with trade triggered only upon price crossing that level. Pattern-specific conditions are exact: 'Buying After a Down Close' = close[1] < open[1]; 'Three Consecutive Down Closes' = close[i] < open[i] for i = 1,2,3; 'Uptrend With Pullback' = open[0] > close[30] AND open[0] < close[9]; 'Bearish Outside Bar' = high[0] > high[1] AND low[0] < low[1] AND close[0] < low[1] AND close[0] < open[0]; 'Fading Three Bullish Closes' = close[i] > open[i] for i = 1,2,3, then short entry triggered on price crossing below entry level (defined by volatility breakout). All logic uses only historical, fully closed bars — no future data, no repainting. The baseline 'Buying on the Open' is explicitly excluded from volatility breakout (dopущение: it is the only exception, per text).",
+ "entry_long": "For 'Buying After a Down Close': after close[1] < open[1], compute buyEntryPrice = open[0] + (range[1] × inpBuyRangeMultiplier); enter long when Ask ≥ buyEntryPrice. For 'Buying After Three Consecutive Down Closes': after close[i] < open[i] for i=1,2,3, compute same buyEntryPrice; enter long on Ask ≥ buyEntryPrice. For 'Buying After an Objectively Measured Pullback': after open[0] > close[30] AND open[0] < close[9], compute same buyEntryPrice; enter long on Ask ≥ buyEntryPrice. For 'Buying After a Bearish Outside Bar': after high[0] > high[1] AND low[0] < low[1] AND close[0] < low[1] AND close[0] < open[0], compute same buyEntryPrice; enter long on Ask ≥ buyEntryPrice.",
+ "entry_short": "For 'Fading Three Consecutive Bullish Closes': after close[i] > open[i] for i=1,2,3, compute sellEntryPrice = open[0] − (range[1] × inpSellRangeMultiplier); enter short when Bid ≤ sellEntryPrice.",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "",
+ "parameters": {
+  "requiredConsecutiveBearishBars": 3,
+  "requiredConsecutiveBullishBars": 3,
+  "uptrendLookbackBars": 30,
+  "pullbackLookbackBars": 9,
+  "inpBuyRangeMultiplier": 0.5,
+  "inpSellRangeMultiplier": 0.5,
+  "inpStopRangeMultiplier": 0.5,
+  "riskRewardRatio": 3.0,
+  "exitAfterCandles": 3
+ },
+ "timeframes": [
+  "PERIOD_CURRENT"
+ ],
+ "forex_pairs": [],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все функции детекции используют только закрытые бары (индекс ≥ 1), например, iOpen(symbol, tf, 1), iClose(symbol, tf, 1), iHigh(symbol, tf, 1), iLow(symbol, tf, 1)"
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "Статья не использует старшие таймфреймы; все расчёты ведутся на выбранном timeframe, и при необходимости переход на старший ТФ легко реализуем через iTime/iOpen с PERIOD_H1 и т.д., но в тексте это не требуется"
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "В статье не упоминается tick volume, объём или стакан — используются только OHLC и время"
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Условие входа для 'Buying After a Down Close'",
+   "quote": "We buy only when the previous day closed lower than it opened. The idea is simple. A single down close often reflects short-term selling pressure."
+  },
+  {
+   "about": "Условие входа для 'Buying After an Objectively Measured Pullback'",
+   "quote": "First, we confirm that the price is above the close of a bar far in the past. This establishes an uptrend. Next, we confirm that the price is below the close of a nearer bar. This defines a controlled pullback."
+  },
+  {
+   "about": "Условие входа для 'Buying After a Bearish Outside Bar'",
+   "quote": "When such a bar closes near its low, the market appears extremely bearish. ... Here we buy after a bearish outside bar with a close below the prior low."
+  },
+  {
+   "about": "Условие входа для 'Fading Three Consecutive Bullish Closes'",
+   "quote": "We look for three consecutive bullish closes. Such sequences often attract late buyers. ... Instead of joining the move, we fade it. When price shows a loss of momentum and crosses below our entry level, we sell."
+  },
+  {
+   "about": "Механизм волатильностного входа",
+   "quote": "Once a valid pattern is detected on the completed bar, we do not enter immediately. Instead, we project an entry level using the simple volatility breakout technique. The range of the previous bar is measured and multiplied by a user-defined factor."
+  }
+ ],
+ "author_oos_metrics": "не указано в статье",
+ "summary": "Статья описывает пять детерминированных стратегий входа на основе короткосрочных ценовых паттернов, каждый из которых проверяется строго по закрытым барам и дополняется волатильностным фильтром входа. Все правила формализованы в виде точных логических условий и арифметических выражений, применимых к спот-форексу без заглядывания вперёд. Несмотря на отсутствие в тексте финальной реализации сигналов и выходов, сама структура правил полностью определена и автоматизируема."
+}
