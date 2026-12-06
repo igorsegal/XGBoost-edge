@@ -1,0 +1,68 @@
+{
+ "url": "https://www.mql5.com/en/articles/20996",
+ "title": "Price Action Analysis Toolkit Development (Part 57): Developing a Market State Classification Module in MQL5",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Feature_Or_Filter",
+ "reject_reason": "",
+ "formula_and_logic": "The article defines a set of deterministic, closed-bar–only price-action features that can serve as numeric inputs for ML models (e.g., XGBoost): (1) Candle Range (High − Low) per bar; (2) Closing Location Value: CLV = (2×Close − High − Low)/(High − Low); (3) Average candle range over configurable lookback (InpLookbackBars); (4) Relative contraction ratio: recentAvg / prevAvg; (5) Swing Score = Sign(HH_last − HH_prev) + Sign(LL_last − LL_prev), computed from swing highs/lows detected strictly on closed candles. Though the final state output is categorical (enum), these underlying features are numeric, reproducible, bounded to closed bars, and explicitly computable from price series — thus qualifying as Feature_Or_Filter. The CLV and Swing Score are particularly suitable as model inputs: CLV ∈ [−1, 1], interpretable as directional bias strength; Swing Score ∈ {−2, −1, 0, 1, 2}, quantifying structural alignment.",
+ "entry_long": "",
+ "entry_short": "",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "CLV ∈ [−1, 1] — normalized close location within candle range; usable as directional bias feature or expansion filter. Swing Score ∈ {−2, −1, 0, 1, 2} — integer structural consistency metric; usable to gate trend entries or weight volatility states. Relative range contraction ratio (recentAvg/prevAvg) ∈ [0, ∞) — adaptive volatility compression signal; values ≤ InpRangeShrinkRatio indicate Compression state.",
+ "parameters": {
+  "InpLookbackBars": 60,
+  "InpTrendBars": 20,
+  "InpCompressionBars": 16,
+  "InpSwingLeftRight": 3,
+  "InpRangeShrinkRatio": 0.7,
+  "InpExpansionMult": 1.8,
+  "InpCLVStrong": 0.6
+ },
+ "timeframes": [
+  "any"
+ ],
+ "forex_pairs": [
+  "any"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "All calculations gated by strict closed-candle check using bar index 1; EA executes only after new candle fully closes, ensuring non-repainting behavior."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "Article does not use higher timeframes; all logic operates on current symbol/period — no dependency on higher TF data."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "No tick volume used in any feature calculation; only OHLC from closed candles."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "CLV formula definition",
+   "quote": "Closing Location Value measures where the candle close occurs within its range and is calculated as: CLV = (2 × Close − High − Low) / (High − Low)"
+  },
+  {
+   "about": "Swing Score computation logic",
+   "quote": "int Sign(double v) { if (v > 0) return 1; if (v < 0) return -1; return 0; } double ComputeSwingScore(int prevHigh, int lastHigh, int prevLow, int lastLow) { double score = 0; score += Sign(iHigh(_Symbol, _Period, lastHigh) - iHigh(_Symbol, _Period, prevHigh)); score += Sign(iLow(_Symbol, _Period, lastLow) - iLow(_Symbol, _Period, prevLow)); return score; }"
+  },
+  {
+   "about": "Closed-candle gating guaranteeing non-repainting",
+   "quote": "To begin with, all calculations in the EA are gated by a strict closed-candle check. On every tick, the EA inspects the timestamp of bar index 1, which represents the most recently completed candle. If this timestamp has not changed since the previous tick, execution halts immediately."
+  },
+  {
+   "about": "Relative contraction condition for Compression",
+   "quote": "Compression is identified when recent volatility contracts relative to the immediately preceding window: recentAvg ≤ prevAvg × InpRangeShrinkRatio"
+  },
+  {
+   "about": "Features computed exclusively from closed candles",
+   "quote": "At the heart of the classifier is a small set of price-derived features computed exclusively from closed candles. These measures are intentionally simple and transparent, making the logic easy to audit and reason about."
+  }
+ ],
+ "author_oos_metrics": "не указан в статье",
+ "summary": "Статья описывает набор строго детерминированных, вычислимых по закрытым барам рыночных признаков: CLV, Swing Score и относительное сжатие диапазона — все они представлены точными формулами и могут служить числовыми входами для моделей машинного обучения. Несмотря на то, что финальный вывод — категориальный enum состояния рынка, сами признаки полностью удовлетворяют критериям Feature_Or_Filter: они скалярные, воспроизводимые, не требуют будущих данных и не зависят от незакрытых баров.",
+ "author": "не указан"
+}

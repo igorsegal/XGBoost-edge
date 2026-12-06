@@ -576,3 +576,16 @@
 2026-12-06 01:43:07 [JURY] PASS [Strategy]: From Novice to Expert: Developing a Liquidity Strategy
 2026-12-06 01:43:48 [JURY] REJECT: Price Action Analysis Toolkit Development (Part 59): Using Geometric Asymmetry to Identify Precision Breakouts from Fractal Consolidation
 2026-12-06 01:43:54 [JURY] обработано: 11
+2026-12-06 05:50:31 [JURY] в очереди: 11
+2026-12-06 05:50:48 [JURY] REJECT: Neural Networks in Trading: Hybrid Graph Sequence Models (GSM++)
+2026-12-06 05:51:14 [JURY] REJECT: Neural Networks in Trading: Hybrid Graph Sequence Models (Final Part)
+2026-12-06 05:51:45 [JURY] REJECT: Data Science and ML (Part 48): Are Transformers a Big Deal for Trading?
+2026-12-06 05:52:29 [JURY] PASS [Strategy]: Larry Williams Market Secrets (Part 6): Measuring Volatility Breakouts Using Market Swings
+2026-12-06 05:52:50 [JURY] REJECT: Python-MetaTrader 5 Strategy Tester (Part 04): Tester 101
+2026-12-06 05:53:19 [JURY] REJECT: Statistical Arbitrage Through Cointegrated Stocks (Part 10): Detecting Structural Breaks
+2026-12-06 05:53:46 [JURY] PASS [Strategy]: Price Action Analysis Toolkit Development (Part 56): Reading Session Acceptance and Rejection with CPI
+2026-12-06 05:54:18 [JURY] PASS [Feature_Or_Filter]: Price Action Analysis Toolkit Development (Part 57): Developing a Market State Classification Module in MQL5
+2026-12-06 05:54:57 [JURY] REJECT: Larry Williams Market Secrets (Part 8): Combining Volatility, Structure and Time Filters
+2026-12-06 05:55:23 [JURY] REJECT: Automating Trading Strategies in MQL5 (Part 47): Nick Rypock Trailing Reverse (NRTR) with Hedging Features
+2026-12-06 05:55:55 [JURY] PASS [Feature_Or_Filter]: Price Action Analysis Toolkit Development (Part 58): Range Contraction Analysis and Maturity Classification Module
+2026-12-06 05:56:01 [JURY] обработано: 11

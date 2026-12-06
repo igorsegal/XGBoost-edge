@@ -1,0 +1,82 @@
+{
+ "url": "https://www.mql5.com/en/articles/21109",
+ "title": "Price Action Analysis Toolkit Development (Part 58): Range Contraction Analysis and Maturity Classification Module",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Feature_Or_Filter",
+ "reject_reason": "",
+ "formula_and_logic": "Статья не содержит детерминированного правила входа, но определяет несколько точных, вычислимых по закрытым барам рыночных признаков. Один из них — коэффициент сжатия волатильности: contraction = recentAvg / prevAvg, где recentAvg — средний размер свечи за текущее окно (по умолчанию 30 баров), prevAvg — средний размер свечи за предшествующее окно (по умолчанию 30 баров). Этот коэффициент лежит в диапазоне [0, ∞), интерпретируется как мера относительного сжатия диапазона цен; значения < InpContractionMax (параметр, не указанный в статье численно) указывают на наличие структурного сжатия. Признак применим как фильтр: например, для разрешения сделок только при contraction ≤ 0.6. Другие признаки — overlap_ratio (среднее перекрытие между последовательными свечами), mean_CLV (среднее значение Close Location Value за InpCLVMeanBars баров), количество тестов границы (topTests, bottomTests), количество отторжений (topRejects, bottomRejects) — также точно вычислимы, но статья выделяет contraction как ключевой количественный индикатор сжатия, используемый напрямую в логике классификации и доступный как самостоятельная величина.",
+ "entry_long": "",
+ "entry_short": "",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "contraction = recentAvg / prevAvg — безразмерный коэффициент сжатия диапазона, вычисляемый по закрытым барам; лежит в [0, ∞); значения меньше порога InpContractionMax (параметр, не указан численно) сигнализируют о наличии структурного сжатия; может использоваться как фильтр для включения/исключения торговых сигналов или как входной признак в ML-модель.",
+ "parameters": {
+  "InpWindowBars": 30,
+  "InpPrevWindowBars": 30,
+  "InpContractionMax": "не указан в статье",
+  "InpOverlapMin": "не указан в статье",
+  "InpBoxTightMaxPts": "не указан в статье",
+  "InpTestTolerancePts": "не указан в статье",
+  "InpRejectionMinPts": "не указан в статье",
+  "InpMinTestsForEarly": "не указан в статье",
+  "InpMinTestsForMature": "не указан в статье",
+  "InpScoreNeedEarly": "не указан в статье",
+  "InpScoreNeedBuilding": "не указан в статье",
+  "InpScoreNeedMature": "не указан в статье",
+  "InpCLVMeanBars": "не указан в статье",
+  "InpSmoothBias": "не указан в статье",
+  "InpBiasSmoothBars": "не указан в статье",
+  "InpUseTrimmedBox": "не указан в статье",
+  "InpTrimCount": "не указан в статье",
+  "InpInvalidateOnCloseOut": "не указан в статье",
+  "InpFilterDeadDrift": "не указан в статье",
+  "InpMinBoxToAvgRange": "не указан в статье",
+  "InpUseBodyBoxForTests": "не указан в статье"
+ },
+ "timeframes": [
+  "все таймфреймы, поддерживаемые MQL5"
+ ],
+ "forex_pairs": [
+  "EURUSD",
+  "все пары, поддерживаемые MQL5"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все расчёты выполняются строго по закрытым барам, что гарантирует стабильное, неперерисовывающееся поведение."
+  },
+  "higher_tf": {
+   "status": "нет",
+   "note": "Статья не использует данные старшего таймфрейма."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Расчёты основаны исключительно на OHLC и не требуют объёма тиков."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Определение коэффициента сжатия как ratio recentAvg/prevAvg",
+   "quote": "contraction= (prevAvg>0 ? recentAvg/prevAvg : 1.0);"
+  },
+  {
+   "about": "Вычисление recentAvg как среднего размера свечи за текущее окно",
+   "quote": "double recentAvg=AvgRange(1, InpWindowBars);"
+  },
+  {
+   "about": "Вычисление prevAvg как среднего размера свечи за предшествующее окно",
+   "quote": "double prevAvg=AvgRange(1+InpWindowBars, InpPrevWindowBars);"
+  },
+  {
+   "about": "Указание, что все расчёты выполняются по закрытым барам",
+   "quote": "All calculations are performed on closed bars only, ensuring stable, non-repainting behavior in both historical and live chart environments."
+  },
+  {
+   "about": "Описание contraction как ключевого измерения сжатия",
+   "quote": "Range contraction is assessed by measuring the current high–low envelope relative to the reference window; a meaningful reduction—governed by InpContractionMax—contributes positively to overall compression quality."
+  }
+ ],
+ "author_oos_metrics": "не указано в статье",
+ "summary": "Статья описывает индикатор Compression Readiness, формализующий анализ сжатия диапазона цен на основе закрытых баров. Он вычисляет точные, воспроизводимые признаки, включая коэффициент сжатия volatility contraction = recentAvg / prevAvg, среднее перекрытие свечей и асимметрию отторжений. Индикатор не является торговым правилом с входом, но предоставляет строго определённый, вычислимый рыночный признак — коэффициент сжатия, который может служить фильтром или входным признаком в моделях машинного обучения."
+}

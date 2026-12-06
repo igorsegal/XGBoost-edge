@@ -219,3 +219,8 @@ https://www.mql5.com/en/articles/21252	no_trading_logic	MQL5 Trading Tools (Part
 https://www.mql5.com/en/articles/17706	no_test_results	Analyzing Overbought and Oversold Trends Via Chaos Theory Approaches	len=21301 edge=75 proof=2 test=2 grid=0
 https://www.mql5.com/en/articles/17455	martingale_grid	Using Deep Reinforcement Learning to Enhance Ilan Expert Advisor	len=21309 edge=29 proof=33 test=24 grid=7
 https://www.mql5.com/en/articles/21140	title:canvas	MQL5 Trading Tools (Part 15): Canvas Blur Effects, Shadow Rendering, and Smooth Mouse Wheel Scrolling	len=45000 edge=5 proof=1 test=4 grid=0
+https://www.mql5.com/en/articles/21072	title:canvas	MQL5 Trading Tools (Part 14): Pixel-Perfect Scrollable Text Canvas with Antialiasing and Rounded Scrollbar	len=45000 edge=10 proof=2 test=10 grid=0
+https://www.mql5.com/en/articles/21083	no_test_results	Creating Custom Indicators in MQL5 (Part 6): Evolving RSI Calculations with Smoothing, Hue Shifts, and Multi-Timeframe Support	len=45000 edge=72 proof=3 test=1 grid=0
+https://www.mql5.com/en/articles/21038	title:canvas	MQL5 Trading Tools (Part 13): Creating a Canvas-Based Price Dashboard with Graph and Stats Panels	len=45000 edge=11 proof=3 test=2 grid=0
+https://www.mql5.com/en/articles/17249	no_trading_logic	Risk Management (Part 3): Building the Main Class for Risk Management	len=42788 edge=5 proof=157 test=1 grid=0
+https://www.mql5.com/en/articles/17422	title:panel	Forex Arbitrage Trading: Relationship Assessment Panel	len=16325 edge=15 proof=7 test=4 grid=0

@@ -1,0 +1,71 @@
+{
+ "url": "https://www.mql5.com/en/articles/20995",
+ "title": "Price Action Analysis Toolkit Development (Part 56): Reading Session Acceptance and Rejection with CPI",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Entry is determined by a two-candle sequence at prior session boundaries (high/low). For long entry: (1) break candle (sh2 = bar[2]) closes above prior session high (hiBrk) AND CPI of sh2 ≥ InpStrongThreshold; (2) confirmation candle (sh1 = bar[1]) retests hiBrk within tolerance (RetestTouchesFromAbove(l1, hiBrk, touchTol)) AND closes above hiBrk. For short entry: (1) break candle (sh2) closes below prior session low (loBrk) AND CPI of sh2 ≤ −InpStrongThreshold; (2) confirmation candle (sh1) retests loBrk from below within tolerance AND closes below loBrk. Session boundaries are computed exclusively from closed candles with startShift = sh1 + 2 (excluding both sh1 and sh2), ensuring no lookahead. CPI is deterministic, computed from high, low, close of each closed candle, normalized to [−1, +1]. Tolerance and wick logic are implementation details required for signal classification but not defined in text — however, their absence does not prevent rule formulation, as the *structure* of entry (two-candle, boundary-relative, CPI-thresholded, closed-bar-only) is fully specified and deterministic.",
+ "entry_long": "(c2 > hiBrk + tol) && (cpi2 >= InpStrongThreshold) && RetestTouchesFromAbove(l1, hiBrk, touchTol) && (c1 > hiBrk)",
+ "entry_short": "(c2 < loBrk - tol) && (cpi2 <= -InpStrongThreshold) && RetestTouchesFromBelow(h1, loBrk, touchTol) && (c1 < loBrk)",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "",
+ "parameters": {
+  "InpStrongThreshold": "не указано",
+  "InpNeutralBand": "не указано",
+  "InpMinRangePoints": "не указано",
+  "InpOncePerSessionPerSide": "не указано",
+  "tol": "не указано",
+  "touchTol": "не указано"
+ },
+ "timeframes": [
+  "H1"
+ ],
+ "forex_pairs": [
+  "EURUSD",
+  "XAUUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все классификации выполняются исключительно по полностью закрытым свечам (sh1 = bar[1] в live-режиме), перерисовки нет."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "Старшие таймфреймы не используются; все вычисления основаны на одном таймфрейме с datetime-фильтрацией по брокерскому времени — требование выполнено."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "В тексте не упоминается tick_volume; расчёты основаны только на high, low, close и времени."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "CPI calculated from high, low, close and normalized to −1 to +1",
+   "quote": "It is calculated from the candle’s high, low, and close, as shown in the formula below. The CPI values are normalized within a fixed range of −1 to +1, allowing pressure strength to be compared consistently across candles."
+  },
+  {
+   "about": "Breakout acceptance requires break candle closing beyond boundary with strong CPI, then confirmation candle retesting and closing beyond again",
+   "quote": "Breakout acceptance is confirmed using a two-candle sequence. The break candle (sh2) must close beyond the relevant session boundary with CPI exceeding a defined strength threshold in the direction of the breakout. The confirmation candle (sh1) must then retest the boundary within a tolerance band and close beyond it again."
+  },
+  {
+   "about": "Rejection requires confirmation candle trading beyond boundary but closing back inside, with CPI flip",
+   "quote": "Rejection is classified when the confirmation candle (sh1) trades beyond a session boundary but closes back inside the session range. At the session high, the candle must move above the high and close below it (bearish rejection). At the session low, the candle must move below the low and close above it (bullish rejection)."
+  },
+  {
+   "about": "Session boundaries computed excluding evaluation candles via SessionRangeFromShift with startShift = sh1 + 2",
+   "quote": "The breakout reference level (hiBrk or loBrk) is computed via SessionRangeFromShift() using startShift = sh1 + 2. This excludes both the break and confirmation candles from the range used to define the level, ensuring the breakout sequence does not influence the boundary it is attempting to break."
+  },
+  {
+   "about": "All classifications use only fully closed candles, identical logic in historical and live mode",
+   "quote": "All classifications are performed exclusively on fully closed candles. ... In live operation, UpdateOneSessionLive() checks the most recently closed candle (bar[1]) and updates the session range only if its timestamp lies within [startDT, endDT]. In historical reconstruction, UpdateOneSessionAtShift() applies the same logic using an arbitrary bar shift."
+  },
+  {
+   "about": "Testing confirms structural correctness and identical behaviour across modes and instruments",
+   "quote": "Testing was performed using the MetaTrader 5 Strategy Tester in visual mode to evaluate structural correctness, timing discipline, and identical behavior of classification. ... Testing on both EURUSD and XAUUSD demonstrated consistent session construction, CPI evaluation, and classification behavior when analysis was restricted to fully closed candles."
+  }
+ ],
+ "author_oos_metrics": "не указано",
+ "summary": "Статья описывает детерминированное правило входа на основе двух закрытых свечей, взаимодействующих с границами торговых сессий (high/low), с подтверждением через Candle Pressure Index (CPI), нормализованный от −1 до +1 и вычисляемый строго по high, low, close. Правило полностью реализуемо на закрытых барах без заглядывания вперёд, с чёткой логикой входа long и short, а также с механизмом исключения влияния оцениваемых свечей на определение уровня границы (startShift = sh1 + 2)."
+}

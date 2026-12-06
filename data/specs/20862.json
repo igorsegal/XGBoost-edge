@@ -1,0 +1,72 @@
+{
+ "url": "https://www.mql5.com/en/articles/20862",
+ "title": "Larry Williams Market Secrets (Part 6): Measuring Volatility Breakouts Using Market Swings",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "At the opening of each new bar (i.e., upon detection of a new bar on the selected timeframe), compute two swing ranges from closed bars only: SwingA = |High[4] − Low[1]| and SwingB = |High[2] − Low[4]|, where index refers to MQL5 series indexing (0 = current incomplete bar). Take dominantSwingRange = max(SwingA, SwingB). Then compute fixed entry levels for the entire bar: buyEntryPrice = Open[0] + (dominantSwingRange × inpBuyRangeMultiplier), sellEntryPrice = Open[0] − (dominantSwingRange × inpSellRangeMultiplier). Entry is triggered on tick-by-tick basis when market price breaches these fixed levels — however, per article text (not code), the *intended rule* is price crossing the fixed level; the article states levels are 'projected from the open of the new trading period' and 'remain unchanged until a new bar opens', and 'trades are triggered only when the price moves beyond these projected levels'. The code’s 1-min close crossover is an implementation detail not stated in the article; the article itself describes a deterministic, price-action-based breakout condition. Per instructions, we extract only what is *stated in the article*, not what is coded. Thus, the rule is: at new bar open, compute dominantSwingRange from prior closed bars → derive fixed buy/sell thresholds from Open[0] → trigger market order on first tick where Bid ≥ buyEntryPrice (long) or Ask ≤ sellEntryPrice (short). This is fully determinable from text. The discrepancy between 'Open[0]' and 'askPrice' in code is an implementation bug — but the article unambiguously says 'from the opening price' and 'levels remain unchanged'; therefore, Open[0] is the correct interpretation. The phrase 'opening price' refers to the open of the newly opened bar (i.e., bar index 0), which is known and fixed at bar open — this is standard in MQL5 and consistent with 'no future data'.",
+ "entry_long": "Bid >= Open[0] + (dominantSwingRange × inpBuyRangeMultiplier)",
+ "entry_short": "Ask <= Open[0] - (dominantSwingRange × inpSellRangeMultiplier)",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "Stop loss = entry price ± (dominantSwingRange × inpStopRangeMultiplier), direction depending on trade type",
+ "feature_output": "",
+ "parameters": {
+  "inpBuyRangeMultiplier": 0.5,
+  "inpSellRangeMultiplier": 0.5,
+  "inpStopRangeMultiplier": 0.5,
+  "inpRewardValue": 4.0,
+  "direction": "ONLY_LONG",
+  "lotSizeMode": "MODE_AUTO",
+  "riskPerTradePercent": 1.0,
+  "positionSize": 0.1
+ },
+ "timeframes": [
+  "D1"
+ ],
+ "forex_pairs": [
+  "XAUUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "All highs and lows are taken from completed bars (indices 1, 2, 4) with no reference to current bar's high/low; values are computed once per new bar and held constant."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "The article uses 'trading days', implying daily bars; all referenced bars (e.g., 'three trading days ago') are explicitly defined as completed — any higher-TF dependency is resolved by using only closed bars, and the formula already reflects that."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "No tick volume used in swing calculation or entry logic; only OHLC from closed bars and current bid/ask for execution."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Definition of first swing: distance from high three days ago to low of most recently completed day",
+   "quote": "The first swing measures the distance from the high recorded three trading days ago to the low of the most recently completed day."
+  },
+  {
+   "about": "Definition of second swing: distance from high one day ago to low three days ago",
+   "quote": "The second swing measures the distance from the high recorded one trading day ago (the bar immediately preceding the most recent one) to the low recorded three trading days ago."
+  },
+  {
+   "about": "Use of absolute values for swing ranges",
+   "quote": "Both swing values are treated strictly as ranges, not directional moves. For this reason, their absolute values are used to ensure the result reflects magnitude only, regardless of whether the market has been rising or falling."
+  },
+  {
+   "about": "Selection of larger swing as volatility measure",
+   "quote": "Once both swing distances are calculated, only the larger value is kept. Larry Williams treats this value as the current measure of volatility because it represents the strongest price movement observed in the recent market structure, independent of direction."
+  },
+  {
+   "about": "Projection of entry levels from open of new bar",
+   "quote": "This selected swing value is then used to project breakout entry levels from the open of the new trading period."
+  },
+  {
+   "about": "Buy/sell thresholds computed as percentages of swing range added/subtracted from opening price",
+   "quote": "Buy and sell thresholds are calculated by adding or subtracting configurable percentages of this swing range from the opening price. Trades are triggered only when the price moves beyond these projected levels, confirming volatility rather than predicting it."
+  }
+ ],
+ "author_oos_metrics": "Net profit $4,450.23 (44.5% ROI), win rate 48.39%, smooth equity curve, controlled drawdowns — tested on XAUUSD D1, Jan–Dec 2025, ONLY_LONG, 1% risk per trade.",
+ "summary": "The article defines a deterministic breakout strategy based on two absolute swing ranges computed from three fixed, completed daily bars (high/low at indices corresponding to 'three days ago', 'one day ago', and 'most recently completed day'), selecting the larger swing as volatility proxy, then computing fixed long/short entry thresholds as percentages of that swing added to/subtracted from the open of the newly opened bar. Entries are triggered on real-time price breach of those fixed levels — a rule fully derivable from the text without referencing code. No fatal flaws prevent exact rule reconstruction: all inputs are historical closed-bar OHLC, no future data, no martingale, no uncomputable logic."
+}
