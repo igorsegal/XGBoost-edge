@@ -1,0 +1,73 @@
+{
+ "url": "https://www.mql5.com/en/articles/19655",
+ "title": "Automated Risk Management for Passing Prop Firm Challenges",
+ "published_year": 2025,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Вход в лонг при выполнении условия: закрытие предыдущего бара (iClose(tf,1)) строго больше, чем максимальный High за Brk_Prd баров, начиная с бара с индексом 2 (iHighest(..., MODE_HIGH, Brk_Prd, 2)), плюс произведение ATR за период ATR_Prd по тому же таймфрейму (взятое по бару с индексом 1) и константы MinBrkStr. Вход в шорт — аналогично для Low и iLowest. Фильтр старшего таймфрейма требует, чтобы цена закрытия дневного бара (iClose(PERIOD_D1,1)) была выше (для лонга) или ниже (для шорта) значения EMA_20 по D1 (GetIndicatorVal(h_ema_d1,1)). News Filter формально присутствует, но не реализован: функция FetchNewsCalendar() — заглушка, массив newsCal[] остаётся пустым, поэтому фильтр не влияет на сигналы; это допущение, поскольку в коде проверка IsNews() выполняется, но всегда возвращает false — значит, фильтр отключён по факту.",
+ "entry_long": "iClose(tf,1) > iHigh(tf, iHighest(WorkSymbol, tf, MODE_HIGH, Brk_Prd, 2)) + GetIndicatorVal(tfs[tfIdx].h_atr, 1) * MinBrkStr && (iClose(PERIOD_D1,1) > GetIndicatorVal(h_ema_d1, 1) || !useHTF)",
+ "entry_short": "iClose(tf,1) < iLow(tf, iLowest(WorkSymbol, tf, MODE_LOW, Brk_Prd, 2)) - GetIndicatorVal(tfs[tfIdx].h_atr, 1) * MinBrkStr && (iClose(PERIOD_D1,1) < GetIndicatorVal(h_ema_d1, 1) || !useHTF)",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "",
+ "parameters": {
+  "RiskPct": 2.0,
+  "MaxLossUSD": 110.0,
+  "DailyDDLimit": 2.5,
+  "OverallDDLimit": 5.5,
+  "TargetBalanceOrEquity": 108000.0,
+  "ATR_Prd": 14,
+  "Brk_Prd": 10,
+  "MinBrkStr": 0.1,
+  "EMA_Prd": 20,
+  "useHTF": true,
+  "NewsFilt": true,
+  "NewsPause": 15
+ },
+ "timeframes": [
+  "PERIOD_M15",
+  "PERIOD_H1"
+ ],
+ "forex_pairs": [
+  "XAUUSD"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все индикаторные значения берутся по закрытым барам с индексами ≥1 (iClose(...,1), iHigh(...,highIdx), GetIndicatorVal(...,1)), перерисовки нет."
+  },
+  "higher_tf": {
+   "status": "исправимо",
+   "note": "D1-данные используются только по закрытому бару (iClose(PERIOD_D1,1), GetIndicatorVal(h_ema_d1,1)), что соответствует требованию."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "В расчётах не используется tick_volume, только цены, ATR, EMA и время."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Условие входа в лонг",
+   "quote": "bool buySignal = BuyBrk(tfs[i].tf) && (!useHTF || BullTrend());"
+  },
+  {
+   "about": "Реализация BuyBrk",
+   "quote": "return (close1 > (highVal + (atr * dynBrkStr)));"
+  },
+  {
+   "about": "Источник atr в BuyBrk",
+   "quote": "double atr = GetIndicatorVal(tfs[tfIdx].h_atr, 1);"
+  },
+  {
+   "about": "Фильтр HTF через BullTrend",
+   "quote": "bool BullTrend() { double d1_ema = GetIndicatorVal(h_ema_d1, 1); double d1_close = iClose(WorkSymbol, PERIOD_D1, 1); return (d1_close > d1_ema); }"
+  },
+  {
+   "about": "News Filter объявлен, но не реализован",
+   "quote": "void FetchNewsCalendar() { // Placeholder: Reset news counter for safety newsCnt = 0; }"
+  }
+ ],
+ "author_oos_metrics": "",
+ "summary": "Статья описывает детерминированное торговое правило для XAUUSD на M15 и H1, основанное на пробое экстремумов за Brk_Prd баров, нормализованном относительно ATR, с обязательным подтверждением тренда на D1. News Filter декларирован, но не реализован — он не влияет на сигналы, так как функция FetchNewsCalendar() является заглушкой, и это явно зафиксировано как допущение. Все расчёты выполнены строго по закрытым барам без перерисовки."
+}

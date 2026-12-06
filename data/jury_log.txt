@@ -603,3 +603,14 @@
 2026-12-06 09:31:34 [JURY] PASS [Strategy]: Price Action Analysis Toolkit Development (Part 54): Filtering Trends with EMA and Smoothed Price Action
 2026-12-06 09:32:15 [JURY] REJECT: Reimagining Classic Strategies (Part 21): Bollinger Bands And RSI Ensemble Strategy Discovery
 2026-12-06 09:32:21 [JURY] обработано: 12
+2026-12-06 13:45:25 [JURY] в очереди: 9
+2026-12-06 13:45:54 [JURY] REJECT: Developing a multi-currency Expert Advisor (Part 24): Adding a new strategy (I)
+2026-12-06 13:46:39 [JURY] PASS [Strategy]: Automated Risk Management for Passing Prop Firm Challenges
+2026-12-06 13:47:12 [JURY] REJECT: Adaptive Smart Money Architecture (ASMA): Merging SMC Logic With Market Sentiment for Dynamic Strategy Switching
+2026-12-06 13:47:53 [JURY] REJECT: Larry Williams Market Secrets (Part 2): Automating a Market Structure Trading System
+2026-12-06 13:48:26 [JURY] REJECT: Overcoming The Limitation of Machine Learning (Part 9): Correlation-Based Feature Learning in Self-Supervised Finance
+2026-12-06 13:48:56 [JURY] REJECT: Codex Pipelines: From Python to MQL5 for Indicator Selection — A Multi-Quarter Analysis of the FXI ETF
+2026-12-06 13:49:36 [JURY] REJECT: Automating Trading Strategies in MQL5 (Part 46): Liquidity Sweep on Break of Structure (BoS)
+2026-12-06 13:50:06 [JURY] REJECT: Data Science and ML (Part 47): Forecasting the Market Using the DeepAR model in Python
+2026-12-06 13:50:33 [JURY] REJECT: Statistical Arbitrage Through Cointegrated Stocks (Part 9): Backtesting Portfolio Weights Updates
+2026-12-06 13:50:39 [JURY] обработано: 9
