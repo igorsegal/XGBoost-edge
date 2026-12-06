@@ -1,0 +1,64 @@
+{
+ "url": "https://www.mql5.com/en/articles/20811",
+ "title": "Creating Custom Indicators in MQL5 (Part 4): Smart WaveTrend Crossover with Dual Oscillators",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Вход в длинную позицию происходит при выполнении двух условий на одном закрытом баре i: (1) сигнал-осциллятор даёт бычий кросс — wt1_signal[i] > wt2_signal[i] и (wt1_signal[i-1] <= wt2_signal[i-1] или i == 0); (2) либо фильтр тренда отключён (use_trend_filter == false), либо тренд-осциллятор подтверждает восходящее направление — wt1_trend[i] > wt2_trend[i]. Вход в короткую позицию симметричен: медвежий кросс сигнала (wt1_signal[i] < wt2_signal[i] и (wt1_signal[i-1] >= wt2_signal[i-1] или i == 0)) при отключённом фильтре или подтверждённом нисходящем тренде (wt1_trend[i] < wt2_trend[i]). Все расчёты выполняются строго по закрытым барам: src_wt = (high[i] + low[i] + close[i]) / 3.0; далее последовательно вычисляются ESA, D, CI, WT1, WT2 для обоих осцилляторов с использованием только прошлых значений и экспоненциальных скользящих средних (CalcEMA). Кросс — дискретное событие, определяемое сравнением текущего и предыдущего состояния двух линий — это детерминированное правило входа.",
+ "entry_long": "wt1_signal[i] > wt2_signal[i] && (i == 0 || wt1_signal[i-1] <= wt2_signal[i-1]) && (!use_trend_filter || wt1_trend[i] > wt2_trend[i])",
+ "entry_short": "wt1_signal[i] < wt2_signal[i] && (i == 0 || wt1_signal[i-1] >= wt2_signal[i-1]) && (!use_trend_filter || wt1_trend[i] < wt2_trend[i])",
+ "exit_rule": "не указан в статье",
+ "stop_rule": "не указан в статье",
+ "feature_output": "",
+ "parameters": {
+  "wt_channel_len": 5,
+  "wt_average_len": 10,
+  "wt_ma_len": 4,
+  "wt_trend_channel_len": 10,
+  "wt_trend_average_len": 100,
+  "wt_trend_ma_len": 10,
+  "use_trend_filter": true,
+  "base_offset": 10
+ },
+ "timeframes": [
+  "любой, по закрытым барам"
+ ],
+ "forex_pairs": [
+  "любая"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Все условия входа вычисляются исключительно по данным закрытого бара i и предыдущего бара i-1, без заглядывания в будущее."
+  },
+  "higher_tf": {
+   "status": "нет",
+   "note": "Статья не использует данные старшего таймфрейма — оба осциллятора рассчитываются по одному и тому же таймфрейму."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "Расчёт не зависит от tick_volume — используется только цена (high, low, close)."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Определение бычьего кросса сигнала",
+   "quote": "signal_bull_cross[i] = (wt1_signal[i] > wt2_signal[i] && (i == 0 || wt1_signal[i-1] <= wt2_signal[i-1])) ? 1 : 0"
+  },
+  {
+   "about": "Определение медвежьего кросса сигнала",
+   "quote": "signal_bear_cross[i] = (wt1_signal[i] < wt2_signal[i] && (i == 0 || wt1_signal[i-1] >= wt2_signal[i-1])) ? 1 : 0"
+  },
+  {
+   "about": "Источник цены для обоих осцилляторов",
+   "quote": "double src_wt = (high[i] + low[i] + close[i]) / 3.0;"
+  },
+  {
+   "about": "Логика трендового фильтра: bull trend определяется как wt1_trend[i] > wt2_trend[i]",
+   "quote": "trend_is_bull[i] = (wt1_trend[i] > wt2_trend[i]) ? 1 : 0;"
+  }
+ ],
+ "author_oos_metrics": "",
+ "summary": "Статья описывает детерминированное торговое правило входа на основе кроссов двух WaveTrend-осцилляторов: быстрого (сигнального) и медленного (тренового), с обязательным подтверждением направления тренда. Правило полностью формализовано в коде и может быть точно воспроизведено по закрытым барам без использования данных будущего. Все параметры и логика расчёта (ESA, D, CI, WT1, WT2) строго заданы и не требуют интерпретации."
+}

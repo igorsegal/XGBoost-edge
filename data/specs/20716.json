@@ -1,0 +1,71 @@
+{
+ "url": "https://www.mql5.com/en/articles/20716",
+ "title": "Larry Williams Market Secrets (Part 4): Automating Short-Term Swing Highs and Lows in MQL5",
+ "published_year": 2026,
+ "verdict": "PASS",
+ "edge_type": "Strategy",
+ "reject_reason": "",
+ "formula_and_logic": "Entry is triggered on the opening of a new bar (i.e., after bar index 0 forms) when a validated 3-bar short-term swing pattern is detected using only closed bars: for long, bar index 2 must be a swing low (low[2] < low[1] AND low[2] < low[3]), not an outside bar relative to bar 3 (NOT (high[2] > high[3] AND low[2] < low[3])), and bar 1 must not be an inside bar relative to bar 2 (NOT (high[1] < high[2] AND low[1] > low[2])); for short, bar index 2 must be a swing high (high[2] > high[1] AND high[2] > high[3]), with identical outside/inside filters. Entry execution uses market order at current ask (for long) or bid (for short) — this is a deterministic rule based solely on prior closed bars and observable market prices at bar open.",
+ "entry_long": "On new bar open, if IsLarryWilliamsShortTermLow(symbol, tf) returns true AND direction allows long AND no active position exists → execute market buy at askPrice.",
+ "entry_short": "On new bar open, if IsLarryWilliamsShortTermHigh(symbol, tf) returns true AND direction allows short AND no active position exists → execute market sell at bidPrice.",
+ "exit_rule": "Either (a) close all positions on next new bar (TP_HOLD_ONE_BAR mode), or (b) use take-profit level calculated as entry ± stop_distance × reward_value (where reward_value = 1.0, 1.5, 2.0, or 3.0 per selected TP mode).",
+ "stop_rule": "Stop loss placed at lwShortTermSwingLevel — i.e., for long trades at the swing low price (low[2]), for short trades at the swing high price (high[2]).",
+ "feature_output": "",
+ "parameters": {
+  "timeframe": "PERIOD_CURRENT (configurable by user, default is chart's current timeframe)",
+  "magicNumber": 254700680002,
+  "riskPerTradePercent": 1.0,
+  "positionSize": 0.01,
+  "direction": "TRADE_BOTH (default, configurable to ONLY_LONG or ONLY_SHORT)",
+  "lotSizeMode": "MODE_AUTO (default, configurable to MODE_MANUAL)",
+  "takeProfitMode": "TP_HOLD_ONE_BAR (default, configurable to fixed RRR modes)"
+ },
+ "timeframes": [
+  "any MQL5 ENUM_TIMEFRAMES, including but not limited to M1, M5, M15, M30, H1, H4, D1"
+ ],
+ "forex_pairs": [
+  "all symbols supported by broker, explicitly tested on at least one major forex pair (stated in 'Putting the EA to the Test')"
+ ],
+ "checks": {
+  "repaint": {
+   "status": "нет",
+   "note": "Signal detection uses only bars with indices 1, 2, 3 — all fully closed before evaluation; no reference to bar 0 high/low in pivot logic."
+  },
+  "higher_tf": {
+   "status": "нет",
+   "note": "No reliance on higher timeframes; all logic operates solely on the configured timeframe’s closed bars."
+  },
+  "tick_volume": {
+   "status": "не нужен",
+   "note": "No use of tick volume anywhere in signal detection, filtering, or execution logic."
+  }
+ },
+ "source_quotes": [
+  {
+   "about": "Definition of short-term swing low: three-bar pivot with central bar low lower than both adjacent lows.",
+   "quote": "a valid short-term swing low occurs when price forms a clear pivot: a bar whose low is flanked by higher lows on both sides."
+  },
+  {
+   "about": "Exclusion of outside bars for swing validity.",
+   "quote": "Any swing candidate formed by an outside bar is immediately disqualified."
+  },
+  {
+   "about": "Exclusion of inside bars adjacent to swing candidate.",
+   "quote": "When a swing candidate forms on or adjacent to an inside bar, the structure lacks market participants' commitment. In keeping with Larry Williams' original principles, such formations are filtered out..."
+  },
+  {
+   "about": "Signal detection timing: only on new bar open, using bars 1–3 (all closed).",
+   "quote": "To detect them reliably, we must wait until all required bars have fully closed. For this reason, signal detection is performed only when a new bar opens. When a new bar appears, it occupies index zero in the price series. The three completed bars immediately before it are at indices 1, 2, and 3."
+  },
+  {
+   "about": "Entry execution: market buy at askPrice, market sell at bidPrice.",
+   "quote": "if (IsLarryWilliamsShortTermLow(_Symbol, timeframe) && !IsThereAnActiveBuyPosition(magicNumber) && !IsThereAnActiveSellPosition(magicNumber)){ OpenBuy(askPrice, positionSize); }"
+  },
+  {
+   "about": "Stop placement: at swing bar’s extreme (low for long, high for short).",
+   "quote": "A hard stop loss protects every trade executed by the EA. This stop is placed at the extreme of the swing bar that defines the short-term high or low."
+  }
+ ],
+ "author_oos_metrics": "Not reported — article states backtest period (Jan 2024–Nov 2025) but omits all performance metrics (profit factor, drawdown, win rate, etc.).",
+ "summary": "The article defines a deterministic, closed-bar-only trading strategy based on Larry Williams’ short-term swing highs and lows, with precise entry conditions (3-bar pivot + outside/inside bar filters), market-order execution at bid/ask, stop loss at swing extremes, and two exit modes (time-based or RRR-based). All logic is implementable from historical OHLC data without lookahead, future data, or uncomputable inputs."
+}

@@ -589,3 +589,17 @@
 2026-12-06 05:55:23 [JURY] REJECT: Automating Trading Strategies in MQL5 (Part 47): Nick Rypock Trailing Reverse (NRTR) with Hedging Features
 2026-12-06 05:55:55 [JURY] PASS [Feature_Or_Filter]: Price Action Analysis Toolkit Development (Part 58): Range Contraction Analysis and Maturity Classification Module
 2026-12-06 05:56:01 [JURY] обработано: 11
+2026-12-06 09:26:49 [JURY] в очереди: 12
+2026-12-06 09:27:11 [JURY] REJECT: Neural Networks in Trading: Multi-Task Learning Based on the ResNeXt Model (Final Part)
+2026-12-06 09:27:36 [JURY] REJECT: Neural Networks in Trading: Two-Dimensional Connection Space Models (Chimera)
+2026-12-06 09:28:03 [JURY] REJECT: Neural Networks in Trading: Two-Dimensional Connection Space Models (Final Part)
+2026-12-06 09:28:28 [JURY] REJECT: Forex arbitrage trading: A simple synthetic market maker bot to get started
+2026-12-06 09:28:59 [JURY] REJECT: Optimizing Trend Strength: Trading in Trend Direction and Strength
+2026-12-06 09:29:23 [JURY] REJECT: Larry Williams Market Secrets (Part 3): Proving Non-Random Market Behavior with MQL5
+2026-12-06 09:29:52 [JURY] PASS [Strategy]: Larry Williams Market Secrets (Part 4): Automating Short-Term Swing Highs and Lows in MQL5
+2026-12-06 09:30:13 [JURY] REJECT: Building AI-Powered Trading Systems in MQL5 (Part 8): UI Polish with Animations, Timing Metrics, and Response Management Tools
+2026-12-06 09:30:32 [JURY] REJECT: Python-MetaTrader 5 Strategy Tester (Part 03): MetaTrader 5-Like Trading Operations — Handling and Managing
+2026-12-06 09:31:05 [JURY] PASS [Strategy]: Creating Custom Indicators in MQL5 (Part 4): Smart WaveTrend Crossover with Dual Oscillators
+2026-12-06 09:31:34 [JURY] PASS [Strategy]: Price Action Analysis Toolkit Development (Part 54): Filtering Trends with EMA and Smoothed Price Action
+2026-12-06 09:32:15 [JURY] REJECT: Reimagining Classic Strategies (Part 21): Bollinger Bands And RSI Ensemble Strategy Discovery
+2026-12-06 09:32:21 [JURY] обработано: 12

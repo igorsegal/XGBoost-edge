@@ -224,3 +224,6 @@ https://www.mql5.com/en/articles/21083	no_test_results	Creating Custom Indicator
 https://www.mql5.com/en/articles/21038	title:canvas	MQL5 Trading Tools (Part 13): Creating a Canvas-Based Price Dashboard with Graph and Stats Panels	len=45000 edge=11 proof=3 test=2 grid=0
 https://www.mql5.com/en/articles/17249	no_trading_logic	Risk Management (Part 3): Building the Main Class for Risk Management	len=42788 edge=5 proof=157 test=1 grid=0
 https://www.mql5.com/en/articles/17422	title:panel	Forex Arbitrage Trading: Relationship Assessment Panel	len=16325 edge=15 proof=7 test=4 grid=0
+https://www.mql5.com/en/articles/20815	title:canvas	Creating Custom Indicators in MQL5 (Part 5): WaveTrend Crossover Evolution Using Canvas for Fog Gradients, Signal Bubbles, and Risk Management	len=45000 edge=191 proof=10 test=1 grid=0
+https://www.mql5.com/en/articles/20695	no_trading_logic	Implementing Practical Modules from Other Languages in MQL5 (Part 06): Python-Like File IO operations in MQL5	len=36255 edge=0 proof=0 test=42 grid=0
+https://www.mql5.com/en/articles/20719	no_test_results	Creating Custom Indicators in MQL5 (Part 3): Multi-Gauge Enhancements with Sector and Round Styles	len=45000 edge=62 proof=2 test=1 grid=0
